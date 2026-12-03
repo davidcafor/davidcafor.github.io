@@ -1,7 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitch from './LangSwitch.astro';
-import { site } from '../data/site';
 import { t, localePath, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -17,9 +16,9 @@ const is = (p: string) => path.startsWith(localePath(lang, p));
 ---
 
 <header class="wrap header">
-  <a href={home} class="name"><span class="mark" aria-hidden="true"></span>{site.handle}</a>
+  <a href={home} class="name"><span class="mark" aria-hidden="true"></span>{ui.home}</a>
   <nav aria-label="Main">
-    <a href={`${home}#apps`}>{ui.apps}</a>
+    <a href={localePath(lang, '/apps/')} aria-current={is('/apps') ? 'page' : undefined}>{ui.apps}</a>
     <a href={localePath(lang, '/blog/')} aria-current={is('/blog') ? 'page' : undefined}>{ui.blog}</a>
     <a href={localePath(lang, '/bio/')} aria-current={is('/bio') ? 'page' : undefined}>{ui.bio}</a>
     <LangSwitch lang={lang} alt={alt} />
@@ -94,10 +93,6 @@ const is = (p: string) => path.startsWith(localePath(lang, p));
     nav {
       gap: 0.7rem;
       font-size: 0.9rem;
-    }
-    /* The home page is one scroll away, so the anchor link makes way on small screens. */
-    nav a[href$='#apps'] {
-      display: none;
     }
   }
 </style>

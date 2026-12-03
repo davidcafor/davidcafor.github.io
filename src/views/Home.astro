@@ -44,10 +44,9 @@ const jsonLd = [
 <BaseLayout jsonLd={jsonLd} lang={lang} alt={localePath(otherLang(lang), '/')}>
   <section class="intro">
     <p class="greet reveal" style="--i: 0"><span id="greeting" data-words={JSON.stringify(ui.greetings)}>{ui.greetings[0]}</span><span class="comma">,</span></p>
-    <h1 class="reveal" style="--i: 1" aria-label={site.handle}><span id="typed">{site.handle}</span><span class="caret" aria-hidden="true"></span></h1>
+    <h1 class="reveal" style="--i: 1"><span id="typed">{ui.headline}</span><span class="caret" aria-hidden="true"></span></h1>
     <p class="lead reveal" style="--i: 2">{ui.role}</p>
     <p class="muted reveal" style="--i: 3">{ui.intro}</p>
-    <p class="clock reveal" style="--i: 4"><span class="pulse" aria-hidden="true"></span><span id="clock" data-day={ui.clockDay} data-night={ui.clockNight}></span></p>
   </section>
 
   <section id="apps" aria-labelledby="apps-title">
@@ -87,7 +86,7 @@ const jsonLd = [
   }
   h1 {
     margin: 0 0 0.75rem;
-    font-size: clamp(2.2rem, 7vw, 3.25rem);
+    font-size: clamp(2rem, 6.5vw, 3rem);
     letter-spacing: -0.03em;
     min-height: 1.25em;
   }
@@ -109,37 +108,6 @@ const jsonLd = [
   }
   .lead {
     font-size: 1.15rem;
-  }
-  .clock {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-top: 1.25rem !important;
-    font-size: 0.85rem;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .pulse {
-    position: relative;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #3fb27f;
-  }
-  .pulse::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: inherit;
-    animation: ping 2.2s ease-out infinite;
-  }
-  .night .pulse,
-  .night .pulse::after {
-    background: #8c8fd6;
-  }
-  @keyframes ping {
-    to { transform: scale(3.2); opacity: 0; }
   }
   #apps {
     margin-bottom: 4.5rem;
@@ -206,19 +174,4 @@ const jsonLd = [
     }, 2600);
   }
 
-  // 3. A live clock for A Coruña.
-  const clock = document.getElementById('clock');
-  const section = document.querySelector('.clock');
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false });
-    const update = () => {
-      const time = fmt.format(new Date());
-      const hour = Number(time.slice(0, 2));
-      const awake = hour >= 8 && hour < 23;
-      section?.classList.toggle('night', !awake);
-      clock.textContent = `${time} ${awake ? clock.dataset.day : clock.dataset.night}`;
-    };
-    update();
-    setInterval(update, 15000);
-  }
 </script>

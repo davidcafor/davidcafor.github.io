@@ -35,7 +35,8 @@ const { title, pubDate, sample } = post.data;
     text-decoration: none;
   }
   .arrow {
-    display: inline-block;
+    /* Out of the flow, so showing it never rewraps the title. */
+    position: absolute;
     margin-left: 0.4rem;
     color: var(--accent);
     opacity: 0;
