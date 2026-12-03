@@ -15,22 +15,10 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
 <article class:list={['card', { secret }]}>
   {
     secret && icon && cover ? (
-      // A secret app's icon peeks out from behind something. The file itself is already a blur.
+      // A secret app's icon shows through a mist that thins on hover. The file itself is already soft.
       <span class:list={['icon', 'peek', `peek-${cover}`]} role="img" aria-label="Secret app">
         <Image class="peek-img" src={icon} alt="" width={64} height={64} densities={[1, 2, 3]} />
-        {cover === 'curtain' && (
-          <>
-            <span class="drape left" aria-hidden="true" />
-            <span class="drape right" aria-hidden="true" />
-            <span class="valance" aria-hidden="true" />
-          </>
-        )}
-        {cover === 'fog' && (
-          <>
-            <span class="steam" aria-hidden="true" />
-            <span class="drops" aria-hidden="true" />
-          </>
-        )}
+                <span class="mist" aria-hidden="true" />
       </span>
     ) : secret || !icon ? (
       <span class="icon placeholder" aria-hidden="true">?</span>
@@ -93,7 +81,8 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
     min-width: 0;
   }
 
-  /* Secret apps: the icon hides behind a stage curtain or a steamed-up mirror. */
+  /* Secret apps: the icon shows through a mist, thicker at the edges. On hover the
+     mist thins a little, but the icon never comes out fully sharp. */
   .peek {
     position: relative;
     display: block;
@@ -105,93 +94,45 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: blur(2px) saturate(0.9);
-    transform: scale(1.15);
+    filter: blur(1.5px) saturate(0.85);
+    transform: scale(1.08);
+    transition: filter 0.9s ease, transform 0.9s ease;
   }
-  .peek span {
+  .mist {
     position: absolute;
+    inset: -20%;
     pointer-events: none;
-  }
-
-  /* Theatre curtain, half open; it opens a touch more on hover. */
-  .drape {
-    top: 0;
-    bottom: 0;
-    width: 47%;
+    --mist: 238, 241, 243;
     background:
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 18%, transparent 80%, rgba(0, 0, 0, 0.4)),
-      repeating-linear-gradient(90deg, #7d0f17 0 3px, #b3202a 3px 6px, #d63a3f 6px 7px, #9a1620 7px 10px);
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
-    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+      radial-gradient(ellipse at 50% 50%, rgba(var(--mist), 0.15) 0 25%, rgba(var(--mist), 0.6) 75%),
+      radial-gradient(ellipse at 25% 30%, rgba(var(--mist), 0.35), transparent 45%),
+      radial-gradient(ellipse at 75% 70%, rgba(var(--mist), 0.3), transparent 50%);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    animation: drift 9s ease-in-out infinite alternate;
+    transition: opacity 0.9s ease;
   }
-  .drape.left {
-    left: -12%;
-    border-bottom-right-radius: 60% 18%;
-    transform-origin: left top;
-    transform: skewX(4deg);
+  @keyframes drift {
+    from { transform: translate(-4%, 2%) rotate(-2deg); }
+    to { transform: translate(4%, -2%) rotate(2deg); }
   }
-  .drape.right {
-    right: -12%;
-    border-bottom-left-radius: 60% 18%;
-    transform-origin: right top;
-    transform: skewX(-4deg);
+  .card:hover .mist {
+    opacity: 0.45;
   }
-  .valance {
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 18%;
-    background: repeating-linear-gradient(90deg, #8d121b 0 8px, #c22a33 8px 12px);
-    border-bottom: 2px solid #d9a441;
-    border-radius: 0 0 40% 40% / 0 0 60% 60%;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  .card:hover .peek :global(.peek-img) {
+    filter: blur(0.8px) saturate(1);
+    transform: scale(1.03);
   }
-  .card:hover .drape.left {
-    transform: skewX(4deg) translateX(-14%);
-  }
-  .card:hover .drape.right {
-    transform: skewX(-4deg) translateX(14%);
-  }
-
-  /* Steamed-up bathroom mirror, with a couple of drips running down. */
-  .steam {
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.35), transparent 60%),
-      rgba(236, 240, 242, 0.5);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    /* Two drips wipe thin clear trails through the steam. */
-    -webkit-mask:
-      linear-gradient(#000, #000),
-      linear-gradient(to bottom, transparent 0 25%, #000 25% 100%) 30% 0 / 3px 100% no-repeat,
-      linear-gradient(to bottom, transparent 0 45%, #000 45% 100%) 68% 0 / 4px 100% no-repeat;
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000, #000) exclude,
-      linear-gradient(to bottom, transparent 0 25%, #000 25% 100%) 30% 0 / 3px 100% no-repeat exclude,
-      linear-gradient(to bottom, transparent 0 45%, #000 45% 100%) 68% 0 / 4px 100% no-repeat;
-  }
-  .drops {
-    inset: 0;
-    background:
-      radial-gradient(circle at 30.5% 24%, rgba(255, 255, 255, 0.95) 0 1px, rgba(180, 195, 205, 0.9) 1.5px 3px, transparent 3.5px),
-      radial-gradient(circle at 68.5% 44%, rgba(255, 255, 255, 0.95) 0 1px, rgba(180, 195, 205, 0.9) 1.5px 3.5px, transparent 4px),
-      radial-gradient(circle at 18% 70%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
-      radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
-      radial-gradient(circle at 52% 82%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px);
-  }
-  :global(:root[data-theme='dark']) .steam {
-    background:
-      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.12), transparent 60%),
-      rgba(70, 76, 82, 0.5);
+  :global(:root[data-theme='dark']) .mist {
+    --mist: 74, 80, 86;
   }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .steam {
-      background:
-        radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.12), transparent 60%),
-        rgba(70, 76, 82, 0.5);
+    :global(:root:not([data-theme='light'])) .mist {
+      --mist: 74, 80, 86;
     }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mist { animation: none; }
   }
   h3 {
     margin: 0.1rem 0 0.15rem;

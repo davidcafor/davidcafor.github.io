@@ -25,7 +25,7 @@ const apps = defineCollection({
       /** Shown as "Secret app": no name, icon or links on the page. */
       secret: z.boolean().default(false),
       /** For a secret app with an icon: what hides it. */
-      cover: z.enum(['curtain', 'fog']).optional(),
+      cover: z.enum(['fog']).optional(),
       category: z.string().default('GameApplication'),
     }),
 });
