@@ -16,11 +16,10 @@ const is = (p: string) => path.startsWith(localePath(lang, p));
 ---
 
 <header class="wrap header">
-  <a href={home} class="name"><span class="mark" aria-hidden="true"></span>{ui.home}</a>
+  <a href={home} class="name">{ui.home}</a>
   <nav aria-label="Main">
     <a href={localePath(lang, '/apps/')} aria-current={is('/apps') ? 'page' : undefined}>{ui.apps}</a>
     <a href={localePath(lang, '/blog/')} aria-current={is('/blog') ? 'page' : undefined}>{ui.blog}</a>
-    <a href={localePath(lang, '/bio/')} aria-current={is('/bio') ? 'page' : undefined}>{ui.bio}</a>
     <LangSwitch lang={lang} alt={alt} />
     <ThemeToggle lang={lang} />
   </nav>
@@ -35,30 +34,22 @@ const is = (p: string) => path.startsWith(localePath(lang, p));
     padding-top: 2rem;
     padding-bottom: 2rem;
   }
+  .name,
+  nav a:not(.lang-switch) {
+    /* One line box for the brand and the links, so they sit on the same baseline. */
+    display: inline-block;
+    line-height: 1.5;
+    font-size: 0.95rem;
+  }
   .name {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
     font-weight: 600;
     text-decoration: none;
     letter-spacing: -0.01em;
-  }
-  /* A small coral dot that breathes: the one bit of colour in the header. */
-  .mark {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: breathe 3.2s ease-in-out infinite;
-  }
-  @keyframes breathe {
-    50% { transform: scale(0.65); opacity: 0.6; }
   }
   nav {
     display: flex;
     align-items: center;
     gap: 1.1rem;
-    font-size: 0.95rem;
   }
   nav a:not(.lang-switch) {
     position: relative;
@@ -91,8 +82,7 @@ const is = (p: string) => path.startsWith(localePath(lang, p));
       gap: 0.5rem;
     }
     nav {
-      gap: 0.7rem;
-      font-size: 0.9rem;
+      gap: 0.8rem;
     }
   }
 </style>

@@ -1,50 +1,42 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Pill from '../components/Pill.astro';
+// The "about me" text: a few lines with highlighted words that open a small card on hover.
+import Pill from './Pill.astro';
 import { bio } from '../data/bio';
-import { t, localePath, otherLang, type Lang } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  /** First reveal step, so the lines enter after the title. */
+  from?: number;
 }
 
-const { lang } = Astro.props;
-const ui = t(lang);
+const { lang, from = 0 } = Astro.props;
 const b = bio[lang];
-const alt = localePath(otherLang(lang), '/bio/');
-let n = 0;
+let n = from;
 ---
 
-<BaseLayout title={b.title} description={b.description} lang={lang} alt={alt}>
-  <section class="about">
-    <h1 class="reveal" style="--i: 0">{b.title}</h1>
-    {
-      b.paragraphs.map((p) => (
-        <p class="reveal" style={`--i: ${++n}`}>
-          {p.map((seg) => (typeof seg === 'string' ? seg : <Pill id={seg.pill} {...b.pills[seg.pill]}>{seg.label}</Pill>))}
-        </p>
-      ))
-    }
-  </section>
-
+<div class="about">
+  {
+    b.paragraphs.map((p) => (
+      <p class="reveal" style={`--i: ${++n}`}>
+        {p.map((seg) => (typeof seg === 'string' ? seg : <Pill id={seg.pill} {...b.pills[seg.pill]}>{seg.label}</Pill>))}
+      </p>
+    ))
+  }
   <p class="closing muted reveal" style={`--i: ${++n}`}>{b.closing}</p>
-</BaseLayout>
+</div>
 
 <style>
-  .about {
-    margin: 1.5rem 0 3.5rem;
-  }
-  h1 {
-    margin: 0 0 1.5rem;
-    font-size: clamp(2rem, 6vw, 2.75rem);
-  }
   .about p {
     margin: 0 0 1.1rem;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     line-height: 1.75;
     max-width: 36rem;
   }
-
+  .about .closing {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
 </style>
 
 <script>

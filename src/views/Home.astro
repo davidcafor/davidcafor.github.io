@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppCard from '../components/AppCard.astro';
 import PostItem from '../components/PostItem.astro';
+import AboutText from '../components/AboutText.astro';
 import { site } from '../data/site';
 import { getApps, getPosts } from '../lib/posts';
 import { t, localePath, otherLang, type Lang } from '../i18n/ui';
@@ -43,10 +44,9 @@ const jsonLd = [
 
 <BaseLayout jsonLd={jsonLd} lang={lang} alt={localePath(otherLang(lang), '/')}>
   <section class="intro">
-    <p class="greet reveal" style="--i: 0"><span id="greeting" data-words={JSON.stringify(ui.greetings)}>{ui.greetings[0]}</span><span class="comma">,</span></p>
+    <p class="greet reveal" style="--i: 0">{ui.greeting},</p>
     <h1 class="reveal" style="--i: 1"><span id="typed">{ui.headline}</span><span class="caret" aria-hidden="true"></span></h1>
-    <p class="lead reveal" style="--i: 2">{ui.role}</p>
-    <p class="muted reveal" style="--i: 3">{ui.intro}</p>
+    <AboutText lang={lang} from={1} />
   </section>
 
   <section id="apps" aria-labelledby="apps-title">
@@ -76,16 +76,8 @@ const jsonLd = [
     font-weight: 500;
     min-height: 1.65em;
   }
-  #greeting {
-    display: inline-block;
-    transition: opacity 0.35s, transform 0.45s var(--ease);
-  }
-  #greeting.out {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
   h1 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 1.5rem;
     font-size: clamp(2rem, 6.5vw, 3rem);
     letter-spacing: -0.03em;
     min-height: 1.25em;
@@ -101,13 +93,6 @@ const jsonLd = [
   }
   @keyframes blink {
     50% { opacity: 0; }
-  }
-  .intro p {
-    margin: 0 0 0.35rem;
-    max-width: 34rem;
-  }
-  .lead {
-    font-size: 1.15rem;
   }
   #apps {
     margin-bottom: 4.5rem;
@@ -143,7 +128,7 @@ const jsonLd = [
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const first = document.documentElement.classList.contains('first');
 
-  // 1. The name types itself in on the first visit of a session.
+  // The headline types itself in on the first visit of a session.
   const typed = document.getElementById('typed');
   const caret = document.querySelector<HTMLElement>('.caret');
   if (typed && first && !reduced) {
@@ -158,20 +143,5 @@ const jsonLd = [
   }
   // The caret stops blinking and fades a few seconds after load.
   if (caret) setTimeout(() => (caret.style.transition = 'opacity 0.6s', caret.style.opacity = '0'), first ? 4200 : 1800);
-
-  // 2. The greeting cycles through a few languages.
-  const greeting = document.getElementById('greeting');
-  const words: string[] = greeting ? JSON.parse(greeting.dataset.words ?? '[]') : [];
-  if (greeting && words.length > 1 && !reduced) {
-    let n = 0;
-    setInterval(() => {
-      greeting.classList.add('out');
-      setTimeout(() => {
-        n = (n + 1) % words.length;
-        greeting.textContent = words[n];
-        greeting.classList.remove('out');
-      }, 380);
-    }, 2600);
-  }
 
 </script>
