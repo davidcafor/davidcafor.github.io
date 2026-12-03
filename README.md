@@ -25,7 +25,7 @@ Every app follows the same pattern, with other languages under `/<app>/<lang>/`:
 | Rolo | `/rolo/` | `/rolo/privacy/` | `/rolo/terms/` | es |
 | Oruvi | `/oruvi/` | `/oruvi/privacy/` | (Apple EULA) | es |
 
-Each site keeps its own design: templates in `src/components/sites/` (Oraia: `src/pages/oraia/`), styles in `src/styles/sites-*.css`. Old URLs still opened by published app builds are listed in `src/data/sites/redirects.ts`.
+Each site keeps its own design: templates in `src/components/sites/` (Oraia: `src/pages/oraia/`), styles in `src/styles/sites-*.css`. Old URLs (`/hue9-legal`, `/hue9-accessibility`, `/oraia-legal`, `/rolo-legal`, `/oruvi-legal`) temporarily redirect to the new ones; the list is in `src/data/sites/redirects.ts`. Delete entries once nothing links to them.
 
 ## Other
 

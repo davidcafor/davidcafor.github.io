@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     // Rolo and Oruvi are not announced yet, and redirects are not pages.
-    sitemap({ filter: (page) => !/\/(rolo|oruvi|hue9-legal)\//.test(page) }),
+    sitemap({ filter: (page) => !/\/(rolo|oruvi|hue9-legal|hue9-accessibility|oraia-legal|rolo-legal|oruvi-legal)\//.test(page) }),
     htmlFiles(),
   ],
 });
