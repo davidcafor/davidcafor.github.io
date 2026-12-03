@@ -1,0 +1,59 @@
+---
+// The "about me" text: a few lines with highlighted words that open a small card on hover.
+import Pill from './Pill.astro';
+import { bio } from '../data/bio';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** First reveal step, so the lines enter after the title. */
+  from?: number;
+}
+
+const { lang, from = 0 } = Astro.props;
+const b = bio[lang];
+let n = from;
+---
+
+<div class="about">
+  {
+    b.paragraphs.map((p) => (
+      <p class="reveal" style={`--i: ${++n}`}>
+        {p.map((seg) => (typeof seg === 'string' ? seg : <Pill id={seg.pill} {...b.pills[seg.pill]}>{seg.label}</Pill>))}
+      </p>
+    ))
+  }
+  <p class="closing muted reveal" style={`--i: ${++n}`}>{b.closing}</p>
+</div>
+
+<style>
+  .about p {
+    margin: 0 0 1.1rem;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    max-width: 36rem;
+  }
+  .about .closing {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
+</style>
+
+<script>
+  // Keep the hover cards inside the screen.
+  document.querySelectorAll<HTMLElement>('.pw').forEach((pw) => {
+    const tip = pw.querySelector<HTMLElement>('.tip');
+    if (!tip) return;
+    const fit = () => {
+      tip.style.setProperty('--shift', '0px');
+      const r = tip.getBoundingClientRect();
+      const margin = 12;
+      let shift = 0;
+      if (r.right > innerWidth - margin) shift = innerWidth - margin - r.right;
+      if (r.left + shift < margin) shift = margin - r.left;
+      tip.style.setProperty('--shift', `${shift}px`);
+    };
+    pw.addEventListener('pointerenter', fit);
+    pw.addEventListener('focusin', fit);
+  });
+</script>

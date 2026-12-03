@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+import { getApps } from '../lib/posts';
+import { t, localePath, otherLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = t(lang);
+const apps = await getApps();
+---
+
+<BaseLayout title={ui.apps} description={ui.appsDesc} lang={lang} alt={localePath(otherLang(lang), '/apps/')}>
+  <h1 class="reveal">{ui.apps}</h1>
+  <p class="muted intro reveal" style="--i: 1">{ui.appsIntro}</p>
+  <div class="grid">
+    {apps.map((app, i) => <div class="reveal" style={`--i: ${i % 2 + 2}`}><AppCard app={app} lang={lang} /></div>)}
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 2rem;
+  }
+  .intro {
+    margin: 0 0 2.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .grid > :global(div) {
+    display: flex;
+  }
+  .grid > :global(div > .card) {
+    flex: 1;
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

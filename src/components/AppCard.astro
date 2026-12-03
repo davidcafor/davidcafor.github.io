@@ -2,17 +2,23 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
+import { t, type Lang } from '../i18n/ui';
+
 interface Props {
   app: CollectionEntry<'apps'>;
+  lang?: Lang;
 }
 
-const { app } = Astro.props;
-const { name, tagline, icon, platform, pricing, site, appStoreUrl, privacyUrl, secret, cover } = app.data;
+const { app, lang = 'en' } = Astro.props;
+const ui = t(lang);
+const { name, icon, platform, site, appStoreUrl, privacyUrl, secret, cover } = app.data;
+const tagline = (lang === 'es' && app.data.es?.tagline) || app.data.tagline;
+const pricing = (lang === 'es' && app.data.es?.pricing) || app.data.pricing;
 // Apps with their own site link there; the rest get /apps/[slug].
 const href = secret ? null : (site ?? `/apps/${app.id}/`);
 ---
 
-<article class:list={['card', { secret }]}>
+<article class:list={['card', { secret }]} data-spot>
   {
     secret && icon && cover ? (
       // A secret app's icon shows through a mist that thins on hover. The file itself is already soft.
@@ -41,8 +47,8 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
     {
       !secret && (
         <p class="links">
-          {appStoreUrl ? <a href={appStoreUrl} target="_blank" rel="noopener">App Store ↗</a> : <span class="badge">Coming soon</span>}
-          {privacyUrl && <a href={privacyUrl}>Privacy</a>}
+          {appStoreUrl ? <a href={appStoreUrl} target="_blank" rel="noopener">{ui.appStore} ↗</a> : <span class="badge">{ui.comingSoon}</span>}
+          {privacyUrl && <a href={privacyUrl}>{ui.privacy}</a>}
         </p>
       )
     }
@@ -114,10 +120,19 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    transition: border-color 0.15s;
+    transition: border-color 0.2s, transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
   }
   .card:not(.secret):hover {
     border-color: var(--muted);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--fg) 40%, transparent);
+  }
+  /* The icon leans in a little when its card is under the pointer. */
+  .card:not(.secret):hover > :global(.icon) {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  .icon {
+    transition: transform 0.5s var(--ease);
   }
   .icon {
     flex: none;

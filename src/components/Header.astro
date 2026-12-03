@@ -1,16 +1,27 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
-import { site } from '../data/site';
+import LangSwitch from './LangSwitch.astro';
+import { t, localePath, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang?: Lang;
+  alt?: string;
+}
+
+const { lang = 'en', alt } = Astro.props;
+const ui = t(lang);
 const path = Astro.url.pathname;
+const home = localePath(lang, '/');
+const is = (p: string) => path.startsWith(localePath(lang, p));
 ---
 
 <header class="wrap header">
-  <a href="/" class="name">{site.handle}</a>
+  <a href={home} class="name">{ui.home}</a>
   <nav aria-label="Main">
-    <a href="/#apps">Apps</a>
-    <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
-    <ThemeToggle />
+    <a href={localePath(lang, '/apps/')} aria-current={is('/apps') ? 'page' : undefined}>{ui.apps}</a>
+    <a href={localePath(lang, '/blog/')} aria-current={is('/blog') ? 'page' : undefined}>{ui.blog}</a>
+    <LangSwitch lang={lang} alt={alt} />
+    <ThemeToggle lang={lang} />
   </nav>
 </header>
 
@@ -23,6 +34,13 @@ const path = Astro.url.pathname;
     padding-top: 2rem;
     padding-bottom: 2rem;
   }
+  .name,
+  nav a:not(.lang-switch) {
+    /* One line box for the brand and the links, so they sit on the same baseline. */
+    display: inline-block;
+    line-height: 1.5;
+    font-size: 0.95rem;
+  }
   .name {
     font-weight: 600;
     text-decoration: none;
@@ -31,15 +49,40 @@ const path = Astro.url.pathname;
   nav {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    font-size: 0.95rem;
+    gap: 1.1rem;
   }
-  nav a {
+  nav a:not(.lang-switch) {
+    position: relative;
     color: var(--muted);
     text-decoration: none;
+    transition: color 0.2s;
   }
-  nav a:hover,
+  nav a:not(.lang-switch)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+  nav a:not(.lang-switch):hover,
   nav a[aria-current='page'] {
     color: var(--fg);
+  }
+  nav a:not(.lang-switch):hover::after,
+  nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  @media (max-width: 480px) {
+    .header {
+      gap: 0.5rem;
+    }
+    nav {
+      gap: 0.8rem;
+    }
   }
 </style>

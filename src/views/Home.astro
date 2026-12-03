@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+import PostItem from '../components/PostItem.astro';
+import AboutText from '../components/AboutText.astro';
+import { site } from '../data/site';
+import { getApps, getPosts } from '../lib/posts';
+import { t, localePath, otherLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = t(lang);
+const apps = await getApps();
+const posts = await getPosts(lang);
+const latest = posts.slice(0, 5);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    alternateName: site.handle,
+    url: Astro.site?.href,
+    jobTitle: 'Indie developer',
+    sameAs: site.links.map((l) => l.href),
+  },
+  ...apps
+    .filter((a) => !a.data.secret)
+    .map(({ data }) => ({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: data.name,
+      description: (lang === 'es' && data.es?.tagline) || data.tagline,
+      applicationCategory: data.category,
+      operatingSystem: data.platform,
+      url: new URL(data.site ?? '/', Astro.site).href,
+      ...(data.appStoreUrl && { downloadUrl: data.appStoreUrl }),
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })),
+];
+---
+
+<BaseLayout jsonLd={jsonLd} lang={lang} alt={localePath(otherLang(lang), '/')}>
+  <section class="intro">
+    <p class="greet reveal" style="--i: 0">{ui.greeting},</p>
+    <h1 class="reveal" style="--i: 1"><span id="typed">{ui.headline}</span><span class="caret" aria-hidden="true"></span></h1>
+    <AboutText lang={lang} from={1} />
+  </section>
+
+  <section id="apps" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="section-title reveal">{ui.apps}</h2>
+    <div class="grid">
+      {apps.map((app, i) => <div class="reveal" style={`--i: ${i % 2}`}><AppCard app={app} lang={lang} /></div>)}
+    </div>
+  </section>
+
+  <section id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title" class="section-title reveal">{ui.writing}</h2>
+    <ul class="posts reveal">
+      {latest.map((post) => <PostItem post={post} lang={lang} />)}
+    </ul>
+    {posts.length > latest.length && <p class="all"><a class="u" href={localePath(lang, '/blog/')}>{ui.allPosts} →</a></p>}
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    margin: 2.5rem 0 4rem;
+  }
+  .greet {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 500;
+    min-height: 1.65em;
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 6.5vw, 3rem);
+    letter-spacing: -0.03em;
+    min-height: 1.25em;
+  }
+  .caret {
+    display: inline-block;
+    width: 0.09em;
+    height: 0.85em;
+    margin-left: 0.06em;
+    vertical-align: -0.06em;
+    background: var(--accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  #apps {
+    margin-bottom: 4.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .grid > :global(div) {
+    display: flex;
+  }
+  .grid > :global(div > .card) {
+    flex: 1;
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .all {
+    margin-top: 1.25rem;
+  }
+</style>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const first = document.documentElement.classList.contains('first');
+
+  // The headline types itself in on the first visit of a session.
+  const typed = document.getElementById('typed');
+  const caret = document.querySelector<HTMLElement>('.caret');
+  if (typed && first && !reduced) {
+    const full = typed.textContent ?? '';
+    typed.textContent = '';
+    let i = 0;
+    const tick = () => {
+      typed.textContent = full.slice(0, ++i);
+      if (i < full.length) setTimeout(tick, 70 + Math.random() * 60);
+    };
+    setTimeout(tick, 450);
+  }
+  // The caret stops blinking and fades a few seconds after load.
+  if (caret) setTimeout(() => (caret.style.transition = 'opacity 0.6s', caret.style.opacity = '0'), first ? 4200 : 1800);
+
+</script>

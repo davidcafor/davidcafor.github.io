@@ -10,5 +10,8 @@ featured: true
 category: "GameApplication"
 site: "/hue9/"
 privacyUrl: "/hue9/privacy/"
+es:
+  tagline: "Sudoku con nueve colores en lugar de números."
+  pricing: "Gratis · Desbloqueo único"
 ---
 Sudoku with nine colors instead of digits. Symbol Mode, VoiceOver and calmer motion make sure color is never the only way to play.
