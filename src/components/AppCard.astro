@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  app: CollectionEntry<'apps'>;
+}
+
+const { app } = Astro.props;
+const { name, tagline, icon, platform, pricing, site, appStoreUrl, privacyUrl, secret } = app.data;
+// Apps with their own site link there; the rest get /apps/[slug].
+const href = secret ? null : (site ?? `/apps/${app.id}/`);
+---
+
+<article class:list={['card', { secret }]}>
+  {
+    secret || !icon ? (
+      <span class="icon placeholder" aria-hidden="true">?</span>
+    ) : (
+      <Image class="icon" src={icon} alt={`${name} app icon`} width={64} height={64} densities={[1, 2, 3]} />
+    )
+  }
+  <div class="body">
+    <h3>{href ? <a href={href} class="stretched">{name}</a> : name}</h3>
+    <p class="tagline">{tagline}</p>
+    {
+      !secret && (
+        <p class="meta muted">
+          {[platform, pricing].filter(Boolean).join(' · ')}
+        </p>
+      )
+    }
+    {
+      !secret && (
+        <p class="links">
+          {appStoreUrl ? <a href={appStoreUrl} target="_blank" rel="noopener">App Store ↗</a> : <span class="badge">Coming soon</span>}
+          {privacyUrl && <a href={privacyUrl}>Privacy</a>}
+        </p>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.15s;
+  }
+  .card:not(.secret):hover {
+    border-color: var(--muted);
+  }
+  .icon {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 22%;
+    border: 1px solid var(--line);
+  }
+  .placeholder {
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--muted);
+    border-style: dashed;
+  }
+  .body {
+    min-width: 0;
+  }
+  h3 {
+    margin: 0.1rem 0 0.15rem;
+    font-size: 1.05rem;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  /* The whole card opens the app page; inner links sit above it. */
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .tagline {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .secret .tagline {
+    color: var(--muted);
+  }
+  .meta {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+  }
+  .links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+  }
+  .links a {
+    color: var(--muted);
+  }
+  .links a:hover {
+    color: var(--fg);
+  }
+</style>

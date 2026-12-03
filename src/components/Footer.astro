@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="wrap footer">
+  <span class="muted">© {new Date().getFullYear()} {site.handle} · {site.location}</span>
+  <nav aria-label="Elsewhere">
+    {site.links.map((l) => <a href={l.href} rel="me noopener" target="_blank">{l.label}</a>)}
+    <a href="/rss.xml">RSS</a>
+  </nav>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 5rem;
+    padding-top: 1.75rem;
+    padding-bottom: 2.5rem;
+    /* Rule only as wide as the content, not the side padding. */
+    background: linear-gradient(var(--line), var(--line)) 1.5rem 0 / calc(100% - 3rem) 1px no-repeat;
+    font-size: 0.875rem;
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+  a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--fg);
+  }
+</style>

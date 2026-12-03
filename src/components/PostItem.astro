@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/posts';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, pubDate, sample } = post.data;
+---
+
+<li class="item">
+  <time datetime={pubDate.toISOString()} class="muted">{formatDate(pubDate)}</time>
+  <a href={`/blog/${post.id}/`}>{title}</a>
+  {sample && <span class="badge">Sample</span>}
+</li>
+
+<style>
+  .item {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  time {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+  }
+  @media (max-width: 520px) {
+    .item {
+      grid-template-columns: 1fr auto;
+    }
+    time {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+    }
+  }
+</style>
