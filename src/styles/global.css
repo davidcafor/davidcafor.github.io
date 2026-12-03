@@ -59,6 +59,10 @@ html {
   background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
 body {
   position: relative;
   margin: 0;
