@@ -1,6 +1,8 @@
 ---
-name: "Secret app"
-tagline: "Already out. Not announced here yet."
+name: "Qiroak"
+tagline: "Coming soon. Name still untangling."
 secret: true
+icon: "../../assets/apps/secret-2.webp"
+cover: "fog"
 order: 12
 ---

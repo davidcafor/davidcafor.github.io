@@ -12,7 +12,7 @@ import { sectionsOf, type SitePage } from '../../lib/sites';
 import { LANG_LABELS, ORAIA_LANGS } from '../../data/sites/langs';
 
 // App Store page, once it is public.
-const APP_STORE: string | null = null;
+const APP_STORE: string | null = 'https://apps.apple.com/app/id6819606251';
 
 export async function getStaticPaths() {
   const pages = await getCollection('sites', ({ data }) => data.app === 'oraia');

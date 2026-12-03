@@ -7,21 +7,29 @@ interface Props {
 }
 
 const { app } = Astro.props;
-const { name, tagline, icon, platform, pricing, site, appStoreUrl, privacyUrl, secret } = app.data;
+const { name, tagline, icon, platform, pricing, site, appStoreUrl, privacyUrl, secret, cover } = app.data;
 // Apps with their own site link there; the rest get /apps/[slug].
 const href = secret ? null : (site ?? `/apps/${app.id}/`);
 ---
 
 <article class:list={['card', { secret }]}>
   {
-    secret || !icon ? (
+    secret && icon && cover ? (
+      // A secret app's icon shows through a mist that thins on hover. The file itself is already soft.
+      <span class:list={['icon', 'peek', `peek-${cover}`]} role="img" aria-label="Secret app">
+        <Image class="peek-img" src={icon} alt="" width={64} height={64} densities={[1, 2, 3]} />
+                <span class="mist" aria-hidden="true" />
+      </span>
+    ) : secret || !icon ? (
       <span class="icon placeholder" aria-hidden="true">?</span>
     ) : (
       <Image class="icon" src={icon} alt={`${name} app icon`} width={64} height={64} densities={[1, 2, 3]} />
     )
   }
   <div class="body">
-    <h3>{href ? <a href={href} class="stretched">{name}</a> : name}</h3>
+    <h3>
+      {href ? <a href={href} class="stretched">{name}</a> : secret ? <span class="scramble" aria-label="Secret app">{name}</span> : name}
+    </h3>
     <p class="tagline">{tagline}</p>
     {
       !secret && (
@@ -40,6 +48,24 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
     }
   </div>
 </article>
+
+<script>
+  // Secret names are anagrams that reshuffle on every page load.
+  document.querySelectorAll<HTMLElement>('.scramble').forEach((el) => {
+    const original = (el.textContent ?? '').trim().toLowerCase();
+    if (original.length < 3) return;
+    const letters = original.split('');
+    let out = original;
+    for (let tries = 0; tries < 8 && out === original; tries++) {
+      for (let i = letters.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [letters[i], letters[j]] = [letters[j], letters[i]];
+      }
+      out = letters.join('');
+    }
+    el.textContent = out.charAt(0).toUpperCase() + out.slice(1);
+  });
+</script>
 
 <style>
   .card {
@@ -73,10 +99,72 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
   }
   .body {
     min-width: 0;
+    flex: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Secret apps: the icon shows through a mist, thicker at the edges. On hover the
+     mist thins a little, but the icon never comes out fully sharp. */
+  .peek {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .peek :global(.peek-img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(1.5px) saturate(0.85);
+    transform: scale(1.08);
+    transition: filter 0.9s ease, transform 0.9s ease;
+  }
+  .mist {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    --mist: 238, 241, 243;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(var(--mist), 0.3) 0 25%, rgba(var(--mist), 0.72) 75%),
+      radial-gradient(ellipse at 25% 30%, rgba(var(--mist), 0.45), transparent 45%),
+      radial-gradient(ellipse at 75% 70%, rgba(var(--mist), 0.4), transparent 50%);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    animation: drift 9s ease-in-out infinite alternate;
+    transition: opacity 0.9s ease;
+  }
+  @keyframes drift {
+    from { transform: translate(-4%, 2%) rotate(-2deg); }
+    to { transform: translate(4%, -2%) rotate(2deg); }
+  }
+  .card:hover .mist {
+    opacity: 0.35;
+  }
+  .card:hover .peek :global(.peek-img) {
+    filter: blur(0.8px) saturate(1);
+    transform: scale(1.03);
+  }
+  :global(:root[data-theme='dark']) .mist {
+    --mist: 74, 80, 86;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .mist {
+      --mist: 74, 80, 86;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mist { animation: none; }
   }
   h3 {
     margin: 0.1rem 0 0.15rem;
     font-size: 1.05rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   h3 a {
     text-decoration: none;
@@ -91,6 +179,8 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
   .tagline {
     margin: 0;
     font-size: 0.95rem;
+    line-height: 1.5;
+    min-height: 3em; /* always two lines, so cards line up */
   }
   .secret .tagline {
     color: var(--muted);
@@ -98,6 +188,8 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
   .meta {
     margin: 0.35rem 0 0;
     font-size: 0.8rem;
+    line-height: 1.5;
+    min-height: 3em; /* reserve two lines */
   }
   .links {
     position: relative;
@@ -106,7 +198,8 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 1rem;
-    margin: 0.75rem 0 0;
+    margin: auto 0 0;
+    padding-top: 0.75rem;
     font-size: 0.85rem;
   }
   .links a {

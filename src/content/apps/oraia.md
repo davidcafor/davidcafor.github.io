@@ -2,8 +2,7 @@
 name: "Oraia"
 tagline: "A few quiet minutes of prayer each day."
 icon: "../../assets/apps/oraia.png"
-# App Store link not public yet: the card shows "Coming soon" until this is set.
-appStoreUrl: null
+appStoreUrl: "https://apps.apple.com/app/id6819606251"
 platform: "iOS"
 pricing: "Free · Premium"
 order: 2
