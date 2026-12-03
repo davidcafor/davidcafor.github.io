@@ -1,167 +1,97 @@
 ---
-import Base from '../layouts/Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from '../components/AppCard.astro';
+import PostItem from '../components/PostItem.astro';
 import { site } from '../data/site';
-import { apps, secretApps } from '../data/apps';
+import { getApps, getPosts } from '../lib/posts';
+
+const apps = await getApps();
+const posts = await getPosts();
+const latest = posts.slice(0, 5);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    alternateName: site.handle,
+    url: Astro.site?.href,
+    jobTitle: 'Indie developer',
+    sameAs: site.links.map((l) => l.href),
+  },
+  ...apps
+    .filter((a) => !a.data.secret)
+    .map(({ data }) => ({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: data.name,
+      description: data.tagline,
+      applicationCategory: data.category,
+      operatingSystem: data.platform,
+      url: new URL(data.site ?? '/', Astro.site).href,
+      ...(data.appStoreUrl && { downloadUrl: data.appStoreUrl }),
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })),
+];
 ---
 
-<Base>
-  <section class="hero">
-    <p class="mono muted cmd" aria-hidden="true"><span class="prompt">$</span> whoami</p>
-    <h1>{site.name}<span class="cursor" aria-hidden="true">_</span></h1>
-    <p class="muted">{site.role}</p>
+<BaseLayout jsonLd={jsonLd}>
+  <section class="intro">
+    <h1>{site.handle}</h1>
+    <p class="lead">{site.role}</p>
+    <p class="muted">{site.intro}</p>
   </section>
 
-  <section class="block">
-    <h2 class="label">Apps</h2>
-    <ul class="apps">
-      {
-        apps.map((app) => (
-          <li class="app">
-            <img class="icon" src={app.icon} alt="" width="48" height="48" loading="lazy" />
-            <div>
-              <h3>
-                <a href={app.appStore} target="_blank" rel="noopener noreferrer">
-                  {app.name}
-                </a>
-                <span class="mono muted"> · {app.tagline} · {app.platforms}</span>
-              </h3>
-              <p>{app.description}</p>
-            </div>
-          </li>
-        ))
-      }
-      {
-        Array.from({ length: secretApps }, () => (
-          <li class="app secret">
-            <span class="icon placeholder mono" aria-hidden="true">
-              ?
-            </span>
-            <div>
-              <h3>
-                Secret app<span class="mono muted"> · classified</span>
-              </h3>
-              <p class="redacted" aria-label="Details hidden">
-                <span style="width: 70%" />
-                <span style="width: 45%" />
-              </p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+  <section id="apps" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="section-title">Apps</h2>
+    <div class="grid">
+      {apps.map((app) => <AppCard app={app} />)}
+    </div>
   </section>
 
-  <section class="block">
-    <h2 class="label">Contact</h2>
-    <ul class="contact">
-      {
-        site.links.map((link) => (
-          <li>
-            <a href={link.href} target="_blank" rel="noopener noreferrer">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
+  <section id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title" class="section-title">Writing</h2>
+    <ul class="posts">
+      {latest.map((post) => <PostItem post={post} />)}
     </ul>
+    {posts.length > latest.length && <p class="all"><a href="/blog/">All posts →</a></p>}
   </section>
-</Base>
+</BaseLayout>
 
 <style>
-  .hero {
-    padding: 72px 0 8px;
-  }
-  .cmd {
-    margin: 0 0 10px;
-  }
-  .prompt {
-    color: var(--accent);
+  .intro {
+    margin: 2.5rem 0 4rem;
   }
   h1 {
-    font-size: 30px;
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    margin: 0 0 8px;
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 6vw, 2.75rem);
   }
-  .cursor {
-    font-family: var(--mono);
-    font-weight: 400;
-    color: var(--accent);
-    margin-left: 2px;
-    animation: blink 1.1s steps(1) infinite;
+  .intro p {
+    margin: 0 0 0.35rem;
+    max-width: 34rem;
   }
-  @keyframes blink {
-    50% {
-      opacity: 0;
+  .lead {
+    font-size: 1.15rem;
+  }
+  #apps {
+    margin-bottom: 4.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
     }
   }
-  .hero p {
-    margin: 0;
-  }
-  .block {
-    margin-top: 72px;
-  }
-  .apps {
+  .posts {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 36px;
+    border-top: 1px solid var(--line);
   }
-  .app {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 18px;
-    align-items: start;
-  }
-  .icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 11px;
-    border: 1px solid var(--line);
-  }
-  .placeholder {
-    display: grid;
-    place-items: center;
-    color: var(--muted);
-  }
-  h3 {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 0;
-  }
-  h3 .mono {
-    font-weight: 400;
-  }
-  h3 a {
-    text-decoration: none;
-  }
-  h3 a:hover {
-    color: var(--accent);
-  }
-  .app p {
-    margin: 4px 0 0;
-  }
-  .redacted {
-    display: grid;
-    gap: 8px;
-    padding-top: 6px;
-  }
-  .redacted span {
-    display: block;
-    height: 12px;
-    border-radius: 2px;
-    background: var(--line);
-  }
-  .contact {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 24px;
-  }
-  .contact a:hover {
-    color: var(--accent);
+  .all {
+    margin-top: 1.25rem;
   }
 </style>

@@ -1,0 +1,126 @@
+:root {
+  --bg: #f0ece3;
+  --fg: #2b2b28;
+  --muted: #6c6962;
+  --line: #dcd7cc;
+  --accent: #e06a52;
+  --pin: #2b2b28;
+  --land: #aaa598;
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #21211f;
+    --fg: #f0ece3;
+    --muted: #a6a39d;
+    --line: #34342f;
+    --accent: #f4866f;
+    --pin: #f0ece3;
+    --land: #5c5a55;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #21211f;
+  --fg: #f0ece3;
+  --muted: #a6a39d;
+  --line: #34342f;
+  --accent: #f4866f;
+  --pin: #f0ece3;
+  --land: #5c5a55;
+  color-scheme: dark;
+}
+
+/* App pages swap the accent for the app's own colour. */
+:root.branded {
+  --accent: var(--app-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root.branded:not([data-theme='light']) {
+    --accent: var(--app-dark);
+  }
+}
+:root.branded[data-theme='dark'] {
+  --accent: var(--app-dark);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.7 var(--mono);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  /* One width for every page, so the header path and footer never move. */
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mono {
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 20px;
+  font-weight: 400;
+}
+
+.label::before {
+  content: '// ';
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,18 @@
+---
+// One page per app that has no site of its own. Hue9 and Oraia already have /hue9 and /oraia,
+// and secret apps get no page, so today this builds nothing; new apps get one automatically.
+import { getCollection, render } from 'astro:content';
+import AppLayout from '../../layouts/AppLayout.astro';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps', ({ data }) => !data.secret && !data.site);
+  return apps.map((app) => ({ params: { slug: app.id }, props: { app } }));
+}
+
+const { app } = Astro.props;
+const { Content } = await render(app);
+---
+
+<AppLayout app={app}>
+  <Content />
+</AppLayout>

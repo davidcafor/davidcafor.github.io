@@ -1,0 +1,22 @@
+---
+// Privacy policy from the app's frontmatter, for apps that have no privacy URL of their own.
+// Hue9 and Oraia keep theirs (/hue9-legal/privacy.html, /oraia/privacy/), which the apps link to.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps', ({ data }) => !data.secret && !data.site && !data.privacyUrl && !!data.privacyPolicy);
+  return apps.map((app) => ({ params: { slug: app.id }, props: { app } }));
+}
+
+const { app } = Astro.props;
+const { name, privacyPolicy } = app.data;
+---
+
+<BaseLayout title={`${name} privacy policy`} description={`How ${name} handles your data.`}>
+  <article>
+    <h1>{name} privacy policy</h1>
+    {privacyPolicy!.trim().split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+    <p><a href={`/apps/${app.id}/`}>← {name}</a></p>
+  </article>
+</BaseLayout>

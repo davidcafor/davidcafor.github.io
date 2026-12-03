@@ -44,7 +44,7 @@ const { eyebrow, title, intro, chips = [], summary = [], notice, tocLabel, secti
       <ol>
         {sections.map((s, i) => (
           <li>
-            <a href={`#s${i + 1}`}>{s.title}</a>
+            <a href={`#s${i + 1}`} set:html={s.title} />
           </li>
         ))}
       </ol>
@@ -55,7 +55,7 @@ const { eyebrow, title, intro, chips = [], summary = [], notice, tocLabel, secti
           <section id={`s${i + 1}`}>
             <h2>
               <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
-              {s.title}
+              <Fragment set:html={s.title} />
             </h2>
             <div class="prose" set:html={s.html} />
           </section>

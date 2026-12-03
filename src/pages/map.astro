@@ -1,5 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import '@fontsource-variable/jetbrains-mono';
+import Base from '../layouts/BaseLayout.astro';
 import { buildGrid, COLS, countryName, toCell } from '../lib/worldGrid';
 import sales from '../data/sales.json';
 import { appStoreCountries } from '../data/appStoreCountries';
@@ -57,7 +58,8 @@ const mapHtml = rows
 
 ---
 
-<Base title="Sales map · David Cardeña" description="Every country where someone has bought one of my apps.">
+<Base title="Sales map" description="Every country where someone has bought one of my apps." wide>
+  <div class="salesmap">
   <section class="intro">
     <h1 class="label">Sales map</h1>
     <p>Every <span class="on">#</span> is a country where someone has bought one of my apps. The map redraws itself as new countries join.</p>
@@ -104,9 +106,47 @@ const mapHtml = rows
       </dl>
     </aside>
   </div>
+  </div>
 </Base>
 
 <style define:vars={{ cols: COLS }}>
+  /* The map keeps its own monospace look inside the site's minimal layout. */
+  .salesmap {
+    --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+    --accent: #e06a52;
+    --land: #b9b9b9;
+    --pin: var(--fg);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .salesmap {
+      --accent: #f4866f;
+      --land: #4a4a4a;
+    }
+  }
+  :global(:root[data-theme='dark']) .salesmap {
+    --accent: #f4866f;
+    --land: #4a4a4a;
+  }
+  .salesmap .mono {
+    font-size: 13px;
+  }
+  .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 20px;
+    font-weight: 400;
+  }
+  .prompt {
+    color: var(--accent);
+  }
+  .label::before {
+    content: '// ';
+    color: var(--accent);
+  }
   .intro {
     max-width: 640px;
     padding-top: 40px;

@@ -1,0 +1,30 @@
+---
+// Pages of the apps' own sites (Hue9, Rolo, Oruvi) from src/content/sites/**: each Markdown file
+// says the URL it is served at (`path`). Oraia has its own route in src/pages/oraia/.
+// Every URL follows /<app>/, /<app>/privacy/, /<app>/terms/, with other languages under /<app>/<lang>/.
+import { getCollection } from 'astro:content';
+import Hue9Home from '../components/sites/Hue9Home.astro';
+import Hue9Legal from '../components/sites/Hue9Legal.astro';
+import RoloSite from '../components/sites/RoloSite.astro';
+import OruviSite from '../components/sites/OruviSite.astro';
+import Redirect from '../components/sites/Redirect.astro';
+import { REDIRECTS } from '../data/sites/redirects';
+import type { SitePage } from '../lib/sites';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('sites', ({ data }) => data.app !== 'oraia');
+  return [
+    ...pages.map((entry) => ({ params: { path: entry.data.path }, props: { entry } })),
+    ...Object.entries(REDIRECTS).map(([path, to]) => ({ params: { path }, props: { to } })),
+  ];
+}
+
+const { entry, to } = Astro.props as { entry?: SitePage; to?: string };
+const kind = entry?.data.kind;
+---
+
+{to && <Redirect to={to} />}
+{kind === 'hue9-home' && <Hue9Home entry={entry!} />}
+{(kind === 'hue9-hub' || kind === 'hue9-doc') && <Hue9Legal entry={entry!} />}
+{(kind === 'rolo-hub' || kind === 'rolo-doc') && <RoloSite entry={entry!} />}
+{(kind === 'oruvi-hub' || kind === 'oruvi-doc') && <OruviSite entry={entry!} />}
