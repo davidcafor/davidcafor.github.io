@@ -1,0 +1,60 @@
+---
+// EN / ES switch. Links to the same page in the other language and remembers the choice.
+import { t, otherLang, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Same page in the other language; without it the switch is hidden. */
+  alt?: string;
+}
+
+const { lang, alt } = Astro.props;
+const other = otherLang(lang);
+---
+
+{
+  alt && (
+    <a class="lang-switch" href={alt} hreflang={other} lang={other} data-set-lang={other} aria-label={t(lang).switchLang} title={t(lang).switchLang}>
+      <span class:list={{ on: lang === 'en' }}>EN</span>
+      <span class="sep">/</span>
+      <span class:list={{ on: lang === 'es' }}>ES</span>
+    </a>
+  )
+}
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .lang-switch:hover {
+    border-color: var(--muted);
+  }
+  .on {
+    color: var(--fg);
+  }
+  .sep {
+    opacity: 0.4;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const l = a.dataset.setLang!;
+      document.cookie = `lang=${l}; max-age=31536000; path=/; SameSite=Lax`;
+      try {
+        localStorage.setItem('lang', l);
+      } catch {}
+    }),
+  );
+</script>

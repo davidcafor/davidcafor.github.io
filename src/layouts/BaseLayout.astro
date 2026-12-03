@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { t, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -14,9 +15,17 @@ interface Props {
   jsonLd?: object | object[];
   /** Wider main column, for the sales map. */
   wide?: boolean;
+  /** Language of the page. */
+  lang?: Lang;
+  /** Path of the same page in the other language, when there is one. */
+  alt?: string;
 }
 
-const { title, description = site.role, image, type = 'website', jsonLd, wide } = Astro.props;
+const { title, description, image, type = 'website', jsonLd, wide, lang = 'en', alt } = Astro.props;
+const ui = t(lang);
+const desc = description ?? ui.role;
+const other = lang === 'en' ? 'es' : 'en';
+const absolute = (path: string) => new URL(path, Astro.site).href;
 const fullTitle = title ? `${title} · ${site.handle}` : site.handle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image && new URL(image, Astro.site);
@@ -24,42 +33,103 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={ui.htmlLang} data-alt={alt}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content={type} />
+    <meta property="og:locale" content={ui.ogLocale} />
+    {alt && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {alt && <link rel="alternate" hreflang={other} href={absolute(alt)} />}
+    {alt && <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : absolute(alt)} />}
     <meta property="og:site_name" content={site.handle} />
     <meta property="og:title" content={title ?? site.handle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:site" content={`@${site.handle}`} />
     <meta name="twitter:title" content={title ?? site.handle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta name="twitter:description" content={desc} />
+    <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${site.handle} · Blog`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <script is:inline>
-      // Apply a saved theme before first paint.
-      try {
-        const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch {}
+      // Runs before first paint: saved theme, first-visit flag, and the language choice.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.dataset.theme = t;
+          if (!sessionStorage.getItem('seen')) d.classList.add('first');
+        } catch (e) {}
+        var alt = d.dataset.alt;
+        if (!alt) return;
+        var pref = null;
+        var m = document.cookie.match(/(?:^|; )lang=(en|es)/);
+        if (m) pref = m[1];
+        try { pref = pref || localStorage.getItem('lang'); } catch (e) {}
+        if (pref !== 'en' && pref !== 'es') {
+          // No saved choice: Spanish for browsers set to Spanish or located in a Spanish-speaking country.
+          var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+          var tz = '';
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+          var spanishZone = /^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|Pacific\/Easter|America\/(Mexico_City|Cancun|Merida|Monterrey|Chihuahua|Hermosillo|Mazatlan|Tijuana|Bogota|Lima|Caracas|Santiago|Punta_Arenas|Argentina\/.+|Buenos_Aires|Montevideo|Asuncion|La_Paz|Guayaquil|Panama|Costa_Rica|El_Salvador|Guatemala|Tegucigalpa|Managua|Havana|Santo_Domingo))$/.test(tz);
+          pref = first.indexOf('es') === 0 || spanishZone ? 'es' : 'en';
+        }
+        if (pref !== d.lang.slice(0, 2)) location.replace(alt + location.hash);
+      })();
     </script>
   </head>
   <body>
-    <Header />
-    <main class:list={['wrap', { wide }]}>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <div class="boot" aria-hidden="true"></div>
+    <Header lang={lang} alt={alt} />
+    <main id="main" class:list={['wrap', { wide }]}>
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
+    <script>
+      // Small touches shared by every page: reveal on scroll, pointer glow, first-visit flag.
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll<HTMLElement>('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        items.forEach((el) => io.observe(el));
+        // Safety net: never leave content hidden.
+        setTimeout(() => items.forEach((el) => el.classList.add('in')), 4000);
+      }
+      if (!reduced) {
+        document.addEventListener('pointermove', (e) => {
+          const el = (e.target as HTMLElement).closest<HTMLElement>('[data-spot]');
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      }
+      try {
+        sessionStorage.setItem('seen', '1');
+      } catch {}
+    </script>
   </body>
 </html>

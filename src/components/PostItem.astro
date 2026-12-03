@@ -1,19 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/posts';
+import { formatDate, postSlug } from '../lib/posts';
+import { t, localePath, type Lang } from '../i18n/ui';
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  lang?: Lang;
 }
 
-const { post } = Astro.props;
+const { post, lang = 'en' } = Astro.props;
 const { title, pubDate, sample } = post.data;
 ---
 
 <li class="item">
-  <time datetime={pubDate.toISOString()} class="muted">{formatDate(pubDate)}</time>
-  <a href={`/blog/${post.id}/`}>{title}</a>
-  {sample && <span class="badge">Sample</span>}
+  <time datetime={pubDate.toISOString()} class="muted">{formatDate(pubDate, 'short', lang)}</time>
+  <a href={localePath(lang, `/blog/${postSlug(post.id)}/`)}>{title}<span class="arrow" aria-hidden="true">→</span></a>
+  {sample && <span class="badge">{t(lang).sample}</span>}
 </li>
 
 <style>
@@ -32,9 +34,24 @@ const { title, pubDate, sample } = post.data;
   a {
     text-decoration: none;
   }
-  a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--muted);
+  .arrow {
+    display: inline-block;
+    margin-left: 0.4rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s, transform 0.35s var(--ease);
+  }
+  .item {
+    transition: padding-left 0.35s var(--ease);
+  }
+  .item:hover {
+    padding-left: 0.5rem;
+  }
+  .item:hover .arrow,
+  a:focus-visible .arrow {
+    opacity: 1;
+    transform: none;
   }
   @media (max-width: 520px) {
     .item {

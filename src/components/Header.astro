@@ -1,16 +1,29 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import LangSwitch from './LangSwitch.astro';
 import { site } from '../data/site';
+import { t, localePath, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang?: Lang;
+  alt?: string;
+}
+
+const { lang = 'en', alt } = Astro.props;
+const ui = t(lang);
 const path = Astro.url.pathname;
+const home = localePath(lang, '/');
+const is = (p: string) => path.startsWith(localePath(lang, p));
 ---
 
 <header class="wrap header">
-  <a href="/" class="name">{site.handle}</a>
+  <a href={home} class="name"><span class="mark" aria-hidden="true"></span>{site.handle}</a>
   <nav aria-label="Main">
-    <a href="/#apps">Apps</a>
-    <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
-    <ThemeToggle />
+    <a href={`${home}#apps`}>{ui.apps}</a>
+    <a href={localePath(lang, '/blog/')} aria-current={is('/blog') ? 'page' : undefined}>{ui.blog}</a>
+    <a href={localePath(lang, '/bio/')} aria-current={is('/bio') ? 'page' : undefined}>{ui.bio}</a>
+    <LangSwitch lang={lang} alt={alt} />
+    <ThemeToggle lang={lang} />
   </nav>
 </header>
 
@@ -24,22 +37,67 @@ const path = Astro.url.pathname;
     padding-bottom: 2rem;
   }
   .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-weight: 600;
     text-decoration: none;
     letter-spacing: -0.01em;
   }
+  /* A small coral dot that breathes: the one bit of colour in the header. */
+  .mark {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% { transform: scale(0.65); opacity: 0.6; }
+  }
   nav {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.1rem;
     font-size: 0.95rem;
   }
-  nav a {
+  nav a:not(.lang-switch) {
+    position: relative;
     color: var(--muted);
     text-decoration: none;
+    transition: color 0.2s;
   }
-  nav a:hover,
+  nav a:not(.lang-switch)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+  nav a:not(.lang-switch):hover,
   nav a[aria-current='page'] {
     color: var(--fg);
+  }
+  nav a:not(.lang-switch):hover::after,
+  nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  @media (max-width: 480px) {
+    .header {
+      gap: 0.5rem;
+    }
+    nav {
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+    /* The home page is one scroll away, so the anchor link makes way on small screens. */
+    nav a[href$='#apps'] {
+      display: none;
+    }
   }
 </style>
