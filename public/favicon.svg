@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>text{fill:#2b2b28}@media (prefers-color-scheme:dark){text{fill:#f0ece3}}</style><text x="16" y="23" font-family="ui-monospace,Menlo,monospace" font-size="20" text-anchor="middle">d_</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="32" height="32" rx="7" fill="#d4573b" stroke="none"/>
+  <path d="M16 3.6v3M14.4 5h3.2"/>
+  <path d="M5.5 14.2 16 7.4l10.5 6.8"/>
+  <rect x="8" y="14.2" width="16" height="7.4" rx="1"/>
+  <path d="M12 16.2v3.4M16 16.2v3.4M20 16.2v3.4"/>
+  <path d="M11 21.6v5M21 21.6v5M8.6 24h4.8M18.6 24h4.8"/>
+</svg>
