@@ -50,20 +50,57 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
 </article>
 
 <script>
-  // Secret names are anagrams that reshuffle on every page load.
-  document.querySelectorAll<HTMLElement>('.scramble').forEach((el) => {
-    const original = (el.textContent ?? '').trim().toLowerCase();
-    if (original.length < 3) return;
-    const letters = original.split('');
-    let out = original;
-    for (let tries = 0; tries < 8 && out === original; tries++) {
-      for (let i = letters.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [letters[i], letters[j]] = [letters[j], letters[i]];
-      }
-      out = letters.join('');
+  // Secret names are anagrams. They reshuffle on every page load and on click
+  // (on the name or the icon), with a short scramble animation.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shuffle = (letters: string[]) => {
+    for (let i = letters.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [letters[i], letters[j]] = [letters[j], letters[i]];
     }
-    el.textContent = out.charAt(0).toUpperCase() + out.slice(1);
+    return letters.join('');
+  };
+  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+  document.querySelectorAll<HTMLElement>('.card.secret').forEach((card) => {
+    const el = card.querySelector<HTMLElement>('.scramble');
+    if (!el) return;
+    const letters = (el.textContent ?? '').trim().toLowerCase().split('');
+    if (letters.length < 3) return;
+    let current = letters.join('');
+    let timer: number | undefined;
+    const reshuffle = (animate: boolean) => {
+      let next = current;
+      for (let tries = 0; tries < 8 && next === current; tries++) next = shuffle([...letters]);
+      current = next;
+      window.clearInterval(timer);
+      if (!animate || reduced) {
+        el.textContent = cap(next);
+        return;
+      }
+      let frames = 0;
+      card.classList.remove('shaking');
+      void card.offsetWidth; // restart the CSS animation
+      card.classList.add('shaking');
+      timer = window.setInterval(() => {
+        frames++;
+        el.textContent = cap(frames < 9 ? shuffle([...letters]) : next);
+        if (frames >= 9) window.clearInterval(timer);
+      }, 55);
+    };
+    reshuffle(false);
+    const targets = [el, card.querySelector<HTMLElement>('.peek')];
+    targets.forEach((t) => {
+      if (!t) return;
+      t.setAttribute('role', 'button');
+      t.setAttribute('tabindex', '0');
+      t.addEventListener('click', () => reshuffle(true));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          reshuffle(true);
+        }
+      });
+    });
   });
 </script>
 
@@ -157,6 +194,43 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
   }
   @media (prefers-reduced-motion: reduce) {
     .mist { animation: none; }
+  }
+  .scramble,
+  .peek {
+    cursor: pointer;
+  }
+  .scramble {
+    display: inline-block;
+  }
+  .scramble:focus-visible,
+  .peek:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 2px;
+  }
+  .peek {
+    transition: transform 0.2s ease;
+  }
+  .peek:active {
+    transform: scale(0.95);
+  }
+  /* A quick wobble and a puff of extra mist on every reshuffle. */
+  .secret.shaking .peek {
+    animation: wobble 0.5s ease;
+  }
+  .secret.shaking .mist {
+    animation: puff 0.5s ease, drift 9s ease-in-out infinite alternate;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-6deg) scale(1.04); }
+    45% { transform: rotate(5deg); }
+    70% { transform: rotate(-3deg); }
+  }
+  @keyframes puff {
+    50% { opacity: 1; filter: brightness(1.1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .secret.shaking .peek, .secret.shaking .mist { animation: none; }
   }
   h3 {
     margin: 0.1rem 0 0.15rem;
