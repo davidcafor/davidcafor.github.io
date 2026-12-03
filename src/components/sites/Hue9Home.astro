@@ -1,0 +1,248 @@
+---
+// Hue9's site (/hue9, /hue9/<lang>/, and /hue9-accessibility/): the original "Sudoku beyond color" page.
+// Texts live in src/content/sites/hue9/<lang>/home.md.
+import css from '../../styles/sites-hue9.css?url';
+import SiteShell from '../../layouts/SiteShell.astro';
+import LangSelect from './LangSelect.astro';
+import { LANG_LABELS, HUE9_LANGS } from '../../data/sites/langs';
+import { hrefTo, translationsOf, urlOf, type SitePage } from '../../lib/sites';
+
+interface Props {
+  entry: SitePage;
+  /** Serve the English page at another URL too (the old /hue9-accessibility/). */
+  canonicalEntry?: SitePage;
+}
+
+const { entry } = Astro.props;
+const { lang } = entry.data;
+const t = entry.data.t as Record<string, string>;
+const alternates = await translationsOf(entry, HUE9_LANGS);
+const privacyHref = await hrefTo(entry, 'privacy');
+const termsHref = await hrefTo(entry, 'terms');
+const redirect = lang === 'en' ? { key: 'hue9-language', urls: Object.fromEntries(alternates.map((a) => [a.data.lang, urlOf(a.data.path)])) } : undefined;
+---
+
+<SiteShell
+  entry={entry}
+  alternates={alternates}
+  htmlLang={lang === 'es' ? 'es-ES' : lang}
+  icon="/images/hue9/hue9-accessible-icon.png"
+  image="/images/hue9/hue9-accessibility-social.png"
+  themeColor="#f4efe6"
+  langRedirect={redirect}
+>
+  <meta slot="head" name="color-scheme" content="light dark" />
+  <link slot="head" rel="stylesheet" href={css} />
+
+      <a class="skip-link" href="#main"><Fragment set:html={t.skip} /></a>
+
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Hue9 Accessibility home">
+          <img src="/images/hue9/hue9-accessible-icon.png" alt="" width="44" height="44">
+          <span>Hue9</span>
+        </a>
+
+        <nav class="site-nav" aria-label={t.navLabel}>
+          <a href="#features"><Fragment set:html={t.navFeatures} /></a>
+          <a href="#enable"><Fragment set:html={t.navEnable} /></a>
+          <a href="#contact"><Fragment set:html={t.navContact} /></a>
+        </nav>
+
+        <div class="language-switcher">
+          <span aria-hidden="true">◎</span>
+          <LangSelect id="language-select" ariaLabel={t.languageLabel} current={lang} alternates={alternates} labels={LANG_LABELS} />
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><Fragment set:html={t.heroEyebrow} /></p>
+            <h1 id="hero-title"><Fragment set:html={t.heroTitle} /></h1>
+            <p class="hero-intro"><Fragment set:html={t.heroIntro} /></p>
+            <div class="hero-actions">
+              <a class="button primary" href="#features"><Fragment set:html={t.explore} /></a>
+              <a class="button secondary" href="https://apps.apple.com/app/id6758043250" target="_blank" rel="noopener noreferrer"><Fragment set:html={t.appStore} /></a>
+            </div>
+            <ul class="feature-pills" aria-label={t.supportedLabel}>
+              <li><Fragment set:html={t.pillVoiceOver} /></li>
+              <li><Fragment set:html={t.pillSymbols} /></li>
+              <li><Fragment set:html={t.pillText} /></li>
+              <li><Fragment set:html={t.pillMotion} /></li>
+              <li><Fragment set:html={t.pillContrast} /></li>
+            </ul>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <img class="hero-symbol-art" src="/images/hue9/hue9-accessibility-hero-nolines.png" alt="" width="1148" height="1370">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="symbol-cloud">
+              <span class="game-symbol symbol-circle"></span>
+              <span class="game-symbol symbol-triangle"></span>
+              <span class="game-symbol symbol-square"></span>
+              <span class="game-symbol symbol-diamond"></span>
+              <span class="game-symbol symbol-star">★</span>
+              <span class="game-symbol symbol-plus">+</span>
+              <span class="game-symbol symbol-cross">×</span>
+              <span class="game-symbol symbol-slash">╱</span>
+              <span class="game-symbol symbol-pause">Ⅱ</span>
+            </div>
+            <div class="hero-caption">
+              <span><Fragment set:html={t.heroCaptionSmall} /></span>
+              <strong><Fragment set:html={t.heroCaptionLarge} /></strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="principle" aria-labelledby="principle-title">
+          <p class="eyebrow"><Fragment set:html={t.principleEyebrow} /></p>
+          <h2 id="principle-title"><Fragment set:html={t.principleTitle} /></h2>
+          <p><Fragment set:html={t.principleBody} /></p>
+        </section>
+
+        <section class="features-section" id="features" aria-labelledby="features-title">
+          <div class="section-heading">
+            <p class="eyebrow"><Fragment set:html={t.featuresEyebrow} /></p>
+            <h2 id="features-title"><Fragment set:html={t.featuresTitle} /></h2>
+          </div>
+
+          <article class="feature feature-symbols">
+            <div class="feature-copy">
+              <span class="feature-number">01</span>
+              <p class="feature-kicker"><Fragment set:html={t.symbolsKicker} /></p>
+              <h3><Fragment set:html={t.symbolsTitle} /></h3>
+              <p><Fragment set:html={t.symbolsBody} /></p>
+              <p class="system-note"><Fragment set:html={t.symbolsSystem} /></p>
+            </div>
+            <figure class="real-board-shot">
+              <div class="real-board-window">
+                <img src="/images/hue9/hue9-symbol-mode-board.png" alt={t.symbolScreenshotAlt} width="1170" height="2532" loading="lazy">
+              </div>
+              <figcaption>
+                <span><Fragment set:html={t.symbolScreenshotLabel} /></span>
+                <strong><Fragment set:html={t.symbolScreenshotMode} /></strong>
+              </figcaption>
+            </figure>
+          </article>
+
+          <div class="feature-grid">
+            <article class="feature-card voiceover-card">
+              <div class="card-icon" aria-hidden="true">◉</div>
+              <p class="feature-kicker"><Fragment set:html={t.voiceKicker} /></p>
+              <h3><Fragment set:html={t.voiceTitle} /></h3>
+              <p><Fragment set:html={t.voiceBody} /></p>
+              <div class="voice-sample" aria-hidden="true">
+                <span class="voice-symbol"></span>
+                <span class="voice-copy">
+                  <span><Fragment set:html={t.voiceSampleLabel} /></span>
+                  <strong><Fragment set:html={t.voiceSampleValue} /></strong>
+                </span>
+              </div>
+            </article>
+
+            <article class="feature-card text-card">
+              <div class="card-icon text-icon" aria-hidden="true">Aa</div>
+              <p class="feature-kicker"><Fragment set:html={t.textKicker} /></p>
+              <h3><Fragment set:html={t.textTitle} /></h3>
+              <p><Fragment set:html={t.textBody} /></p>
+              <div class="type-scale" aria-hidden="true">
+                <span>A</span><span>A</span><span>A</span><span>A</span>
+              </div>
+            </article>
+
+            <article class="feature-card motion-card">
+              <div class="card-icon" aria-hidden="true">≈</div>
+              <p class="feature-kicker"><Fragment set:html={t.motionKicker} /></p>
+              <h3><Fragment set:html={t.motionTitle} /></h3>
+              <p><Fragment set:html={t.motionBody} /></p>
+              <div class="motion-demo" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+
+            <article class="feature-card contrast-card">
+              <div class="card-icon" aria-hidden="true">◐</div>
+              <p class="feature-kicker"><Fragment set:html={t.contrastKicker} /></p>
+              <h3><Fragment set:html={t.contrastTitle} /></h3>
+              <p><Fragment set:html={t.contrastBody} /></p>
+            </article>
+          </div>
+
+          <article class="zen-feature">
+            <div class="zen-mark" aria-hidden="true">
+              <span></span>
+            </div>
+            <div>
+              <p class="feature-kicker"><Fragment set:html={t.zenKicker} /></p>
+              <h3><Fragment set:html={t.zenTitle} /></h3>
+              <p><Fragment set:html={t.zenBody} /></p>
+            </div>
+          </article>
+        </section>
+
+        <section class="enable-section" id="enable" aria-labelledby="enable-title">
+          <div class="section-heading">
+            <p class="eyebrow"><Fragment set:html={t.enableEyebrow} /></p>
+            <h2 id="enable-title"><Fragment set:html={t.enableTitle} /></h2>
+            <p><Fragment set:html={t.enableIntro} /></p>
+          </div>
+
+          <ol class="steps">
+            <li>
+              <span class="step-number">1</span>
+              <div>
+                <h3><Fragment set:html={t.stepSymbolTitle} /></h3>
+                <p><Fragment set:html={t.stepSymbolBody} /></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">2</span>
+              <div>
+                <h3><Fragment set:html={t.stepSystemTitle} /></h3>
+                <p><Fragment set:html={t.stepSystemBody} /></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">3</span>
+              <div>
+                <h3><Fragment set:html={t.stepZenTitle} /></h3>
+                <p><Fragment set:html={t.stepZenBody} /></p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="commitment" aria-labelledby="commitment-title">
+          <div>
+            <p class="eyebrow"><Fragment set:html={t.commitmentEyebrow} /></p>
+            <h2 id="commitment-title"><Fragment set:html={t.commitmentTitle} /></h2>
+          </div>
+          <div>
+            <p><Fragment set:html={t.commitmentBody} /></p>
+            <p class="small-note"><Fragment set:html={t.commitmentNote} /></p>
+          </div>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+          <img src="/images/hue9/hue9-accessible-icon.png" alt="" width="96" height="96">
+          <p class="eyebrow"><Fragment set:html={t.contactEyebrow} /></p>
+          <h2 id="contact-title"><Fragment set:html={t.contactTitle} /></h2>
+          <p><Fragment set:html={t.contactBody} /></p>
+          <a class="button primary" href="mailto:davidcafor@gmail.com?subject=Hue9%20Accessibility%20Feedback"><Fragment set:html={t.contactButton} /></a>
+        </section>
+      </main>
+
+      <footer>
+        <div>
+          <strong>Hue9: Color Sudoku</strong>
+          <span><Fragment set:html={t.footerTagline} /></span>
+        </div>
+        <nav aria-label={t.legalLabel}>
+          <a href={privacyHref}><Fragment set:html={t.privacy} /></a>
+          <a href={termsHref}><Fragment set:html={t.terms} /></a>
+          <a href="mailto:davidcafor@gmail.com?subject=Hue9%20Feedback"><Fragment set:html={t.support} /></a>
+        </nav>
+        <p>© <span id="year">{new Date().getFullYear()}</span> Hue9</p>
+      </footer>
+</SiteShell>

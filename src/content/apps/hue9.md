@@ -9,6 +9,6 @@ order: 1
 featured: true
 category: "GameApplication"
 site: "/hue9/"
-privacyUrl: "/hue9-legal/privacy.html"
+privacyUrl: "/hue9/privacy/"
 ---
 Sudoku with nine colors instead of digits. Symbol Mode, VoiceOver and calmer motion make sure color is never the only way to play.

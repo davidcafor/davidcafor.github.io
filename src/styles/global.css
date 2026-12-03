@@ -137,3 +137,7 @@ kbd {
     animation: none !important;
   }
 }
+
+.wrap.wide {
+  max-width: 1280px;
+}

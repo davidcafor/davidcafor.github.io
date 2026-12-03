@@ -1,0 +1,109 @@
+---
+// Rolo's support and legal pages (/rolo/, /rolo/privacy/, /rolo/terms/, Spanish under /rolo/es/).
+// Texts live in src/content/sites/rolo/<lang>/*.md.
+import css from '../../styles/sites-rolo.css?url';
+import SiteShell from '../../layouts/SiteShell.astro';
+import { ROLO_LANGS } from '../../data/sites/langs';
+import { hrefTo, sectionsOf, translationsOf, urlOf, type SitePage } from '../../lib/sites';
+
+interface Props {
+  entry: SitePage;
+}
+
+const { entry } = Astro.props;
+const d = entry.data as any;
+const { lang, page } = d;
+const alternates = await translationsOf(entry, ROLO_LANGS);
+const other = alternates.find((a) => a.data.lang !== lang)!;
+const href: Record<string, string> = { support: await hrefTo(entry, 'support'), privacy: await hrefTo(entry, 'privacy'), terms: await hrefTo(entry, 'terms') };
+const navPages = ['support', 'privacy', 'terms'];
+const { sections } = sectionsOf(entry);
+const pad = (n: number) => String(n).padStart(2, '0');
+const contact = lang === 'es' ? 'Contactar con soporte' : 'Contact support';
+---
+
+<SiteShell entry={entry} alternates={alternates} htmlLang={lang} themeColor="#101113">
+  <link slot="head" rel="stylesheet" href={css} />
+  <a class="skip" href="#main">{d.skip}</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href={href.support} aria-label="Rolo"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ROLO</a>
+      <nav aria-label={d.navLabel}>
+        {navPages.map((p, i) => <a href={href[p]} aria-current={p === page ? 'page' : undefined}>{d.nav[i]}</a>)}
+        <a class="lang" href={urlOf(other.data.path)} lang={other.data.lang} hreflang={other.data.lang}>{d.langLink}</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <div class="eyebrow" set:html={d.eyebrow} />
+        <h1 set:html={d.heading} />
+        <p class="lead" set:html={d.lead} />
+        {d.tag && <span class="date" set:html={d.tag} />}
+      </div>
+      <div class="film" aria-hidden="true">{Array.from({ length: 32 }, () => <span />)}</div>
+      {
+        d.cards && (
+          <div class="introgrid">
+            {d.cards.map((c: any, i: number) => (
+              <div>
+                <span class="number">{pad(i + 1)}</span>
+                <strong set:html={c.title} />
+                <p set:html={c.body} />
+              </div>
+            ))}
+          </div>
+        )
+      }
+      <div class="layout">
+        {
+          page === 'support' ? (
+            <div class="toc">
+              <h2>{d.toc.title}</h2>
+              <p set:html={d.toc.body} />
+            </div>
+          ) : (
+            <aside class="toc" aria-label={d.toc?.title}>
+              <h2>{d.toc?.title}</h2>
+              {sections.map((s, i) => <a href={`#s${i + 1}`} set:html={s.title} />)}
+            </aside>
+          )
+        }
+        <article>
+          {
+            page === 'support' ? (
+              <div class="homecards">
+                {d.links.map((l: any) => (
+                  <a href={href[l.page]}>
+                    <span class="number">{l.number}</span>
+                    <strong set:html={l.title} />
+                    <p set:html={l.body} />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              sections.map((s, i) => (
+                <section id={`s${i + 1}`}>
+                  <div class="sectionnum">{pad(i + 1)} / {pad(sections.length)}</div>
+                  <h2 set:html={s.title} />
+                  <Fragment set:html={s.html} />
+                </section>
+              ))
+            )
+          }
+        </article>
+      </div>
+      <section class="cta">
+        <span class="kicker">{d.cta.kicker}</span>
+        <h2 set:html={d.cta.title} />
+        <p set:html={d.cta.body} />
+        <a class="button" href={`mailto:davidcafor@icloud.com?subject=${d.cta.subject}`}>{contact}</a>
+      </section>
+    </main>
+    <footer>
+      <span set:html={d.footer} />
+      <nav aria-label={d.footerLabel}>
+        {d.footerLinks.map((l: any) => <a href={l.page ? href[l.page] : l.href} aria-current={l.page === page ? 'page' : undefined}>{l.text}</a>)}
+      </nav>
+    </footer>
+  </div>
+</SiteShell>

@@ -12,9 +12,11 @@ interface Props {
   type?: 'website' | 'article';
   /** Schema.org objects, printed as JSON-LD. */
   jsonLd?: object | object[];
+  /** Wider main column, for the sales map. */
+  wide?: boolean;
 }
 
-const { title, description = site.role, image, type = 'website', jsonLd } = Astro.props;
+const { title, description = site.role, image, type = 'website', jsonLd, wide } = Astro.props;
 const fullTitle = title ? `${title} · ${site.handle}` : site.handle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image && new URL(image, Astro.site);
@@ -55,7 +57,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </head>
   <body>
     <Header />
-    <main class="wrap">
+    <main class:list={['wrap', { wide }]}>
       <slot />
     </main>
     <Footer />

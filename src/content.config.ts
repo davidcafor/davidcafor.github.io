@@ -42,4 +42,24 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { apps, blog };
+// Pages of each app's own site (/hue9, /hue9-legal, /oraia, /rolo-legal, /oruvi-legal).
+// One Markdown file per page and language: `path` is the exact URL it is served at, the
+// frontmatter holds the page's short texts and the body holds long sections (## per section).
+const sites = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/sites' }),
+  schema: z
+    .object({
+      app: z.enum(['hue9', 'oraia', 'rolo', 'oruvi']),
+      kind: z.string(),
+      lang: z.string(),
+      /** Same value in every language of a page, to link translations. */
+      page: z.string(),
+      /** URL path without leading slash; a path ending in .html is written as that file. */
+      path: z.string(),
+      title: z.string(),
+      description: z.string(),
+    })
+    .passthrough(),
+});
+
+export const collections = { apps, blog, sites };

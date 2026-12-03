@@ -2,139 +2,37 @@
 // Oraia's site: overview with support, privacy and terms, in English and Spanish.
 // Its look follows the app's design system (Oraia/Core/DesignSystem): warm parchment,
 // candle-light gold, serif type and capsule buttons.
-// Feature copy is the app's own (Localizable.xcstrings); legal and support texts come from
-// src/data/oraia.json, extracted from the original /oraia-legal pages (which now redirect here).
-import AppPage from '../../layouts/AppPage.astro';
-import { ORAIA_LANGS, appPaths } from '../../data/appSites';
+// Feature copy is the app's own (Localizable.xcstrings). All texts live in Markdown:
+// src/content/sites/oraia/<lang>/home.md (page texts in frontmatter, support sections in the body),
+// privacy.md and terms.md (one "##" per section).
+import { getCollection, getEntry } from 'astro:content';
+import AppPage from '../../layouts/oraia/OraiaPage.astro';
 import LegalDoc from '../../components/LegalDoc.astro';
-import data from '../../data/oraia.json';
+import { sectionsOf, type SitePage } from '../../lib/sites';
+import { LANG_LABELS, ORAIA_LANGS } from '../../data/sites/langs';
 
 // App Store page, once it is public.
 const APP_STORE: string | null = null;
 
-export const getStaticPaths = () => appPaths(ORAIA_LANGS);
+export async function getStaticPaths() {
+  const pages = await getCollection('sites', ({ data }) => data.app === 'oraia');
+  return pages.map((entry) => ({ params: { path: entry.data.path.replace(/^oraia\/?/, '') || undefined }, props: { entry } }));
+}
 
-const ui = {
-  en: {
-    privacy: 'Privacy',
-    terms: 'Terms',
-    toc: 'On this page',
-    howItWorks: 'How Oraia Works',
-    heroTitle: 'Make a little room\nfor prayer.',
-    heroBody: 'A few quiet minutes each day.',
-    todayTitle: 'A prayer ready for you, every day',
-    todayBody: 'Open the app, pray at your own pace, done. No browsing a library first. Today already has something ready for you.',
-    todayMoment: 'Morning offering',
-    todayLine: 'Into your hands I place this day.',
-    todayHow: 'Today always has one waiting, chosen for the time of day and the season of the year. It reads like song lyrics, and can be read aloud.',
-    feelTitle: 'The right prayer, right when you need it',
-    feelBody: 'Tell Oraia how you feel and it finds the prayer for you: rest, sleep, forgiveness, decisions.',
-    feelQuestion: 'How are you feeling?',
-    feelings: ["I can't sleep", 'Something worries me', "I'm grieving", 'I want to give thanks', 'Pray for family'],
-    devotions: 'Devotions',
-    devotionsTitle: 'The Rosary, Stations, and the Litany',
-    devotionsBody: 'Explained before you begin and prayed step by step, like the Rosary.',
-    rosary: ['Holy Rosary', 'Five mysteries of the life of Jesus, prayed bead by bead. About 20 minutes.'],
-    stations: ['Stations of the Cross', 'Walk with Jesus to the cross in fourteen short stops. About 15 minutes.'],
-    litany: ['Litany of Loreto', 'Explained before you begin and prayed step by step, like the Rosary.'],
-    seasonTitle: 'The app knows what day it is',
-    seasonBody: 'Advent, Lent, Holy Week, Guadalupe: the right content shows up on its own, on the right dates, without you having to go looking for it.',
-    pathsTitle: 'Guided paths',
-    pathsBody: 'Short guided paths, a few minutes a day.',
-    diaryTitle: 'A diary for your prayer',
-    diaryBody: "After praying, write or dictate what stayed with you, and keep a list of who you're praying for. It all stays on your iPhone.",
-    diaryPrompt: 'What stayed with you from this prayer?',
-    diarySample: "Today I'm grateful for a quiet morning and a call from my sister.",
-    streakTitle: 'A gentle daily streak',
-    streakBody: 'A gentle streak counts the days you pray. Miss one and you simply start again; milestones are celebrated along the way.',
-    helps: 'Things that help',
-    extras: [
-      ['Gentle reminders', 'One reminder at the time you chose. Nothing more.'],
-      ['Dictate your diary', "Speak instead of typing. It's turned into text on your iPhone whenever possible."],
-      ['Mindful minutes', 'Your prayer time counts as mindful minutes in Health.'],
-    ],
-    premiumTitle: 'Free to start, deeper with Premium',
-    premiumBody: "Today's prayer, your streak, your journal and the Rosary are always free.",
-    premiumName: 'Oraia Premium',
-    premiumList: ['The whole prayer library', 'Every guided path', 'Stations of the Cross and Litany'],
-    premiumPlans: [
-      ['Monthly', 'Cancel anytime in Settings.'],
-      ['Annual', 'Best value'],
-      ['Lifetime', 'Pay once, keep it forever'],
-    ],
-    support: 'Support',
-    legal: 'Legal',
-    privacyBody: 'What stays on your device, what Apple and RevenueCat process for purchases, and your rights.',
-    termsBody: 'The app licence, Premium subscriptions and lifetime purchase, and how to manage them.',
-    read: 'Read →',
-    contact: 'Contact support',
-  },
-  es: {
-    privacy: 'Privacidad',
-    terms: 'Condiciones',
-    toc: 'En esta página',
-    howItWorks: 'Cómo funciona Oraia',
-    heroTitle: 'Haz un pequeño espacio\npara la oración.',
-    heroBody: 'Unos minutos de calma cada día.',
-    todayTitle: 'Una oración preparada para ti, cada día',
-    todayBody: 'Abre la app, reza a tu ritmo y listo. No necesitas buscar en la biblioteca: Hoy ya tiene una oración preparada para ti.',
-    todayMoment: 'Ofrecimiento de la mañana',
-    todayLine: 'En tus manos pongo este día.',
-    todayHow: 'Hoy siempre tiene una esperándote, elegida según la hora y el tiempo del año. Se lee como la letra de una canción y también se puede escuchar en voz alta.',
-    feelTitle: 'La oración justa, justo cuando la necesitas',
-    feelBody: 'Dile a Oraia cómo te sientes y encontrará la oración para ti: descanso, sueño, perdón, decisiones.',
-    feelQuestion: '¿Cómo te sientes?',
-    feelings: ['No puedo dormir', 'Algo me preocupa', 'Estoy de duelo', 'Quiero dar gracias', 'Rezar por mi familia'],
-    devotions: 'Devociones',
-    devotionsTitle: 'El Rosario, el Vía Crucis y la Letanía',
-    devotionsBody: 'Explicados antes de empezar y rezados paso a paso, como el Rosario.',
-    rosary: ['Santo Rosario', 'Cinco misterios de la vida de Jesús, rezados cuenta a cuenta. Unos 20 minutos.'],
-    stations: ['Vía Crucis', 'Acompaña a Jesús hasta la cruz en catorce paradas breves. Unos 15 minutos.'],
-    litany: ['Letanía de Loreto', 'Explicados antes de empezar y rezados paso a paso, como el Rosario.'],
-    seasonTitle: 'La app sabe qué día es',
-    seasonBody: 'Adviento, Cuaresma, Semana Santa, Guadalupe: el contenido adecuado aparece en sus fechas, sin que tengas que buscarlo.',
-    pathsTitle: 'Recorridos guiados',
-    pathsBody: 'Recorridos guiados y breves, unos minutos al día.',
-    diaryTitle: 'Un diario para tu oración',
-    diaryBody: 'Después de rezar, escribe o dicta lo que te ha quedado y guarda una lista de las personas por las que rezas. Todo se queda en tu iPhone.',
-    diaryPrompt: '¿Qué te ha quedado de esta oración?',
-    diarySample: 'Hoy doy gracias por una mañana tranquila y una llamada de mi hermana.',
-    streakTitle: 'Un seguimiento amable de tu constancia',
-    streakBody: 'Una racha amable cuenta los días que rezas. Si fallas uno, simplemente vuelves a empezar, y los hitos se celebran por el camino.',
-    helps: 'Cosas que ayudan',
-    extras: [
-      ['Recordatorios amables', 'Un recordatorio a la hora que elegiste. Nada más.'],
-      ['Dicta tu diario', 'Habla en vez de escribir. Se convierte en texto en tu iPhone siempre que es posible.'],
-      ['Minutos de atención plena', 'Tu tiempo de oración cuenta como minutos de atención plena en Salud.'],
-    ],
-    premiumTitle: 'Gratis para empezar, más profundo con Premium',
-    premiumBody: 'La oración de hoy, tu racha, tu diario y el Rosario son siempre gratis.',
-    premiumName: 'Oraia Premium',
-    premiumList: ['Toda la biblioteca de oraciones', 'Todos los recorridos guiados', 'Vía Crucis y Letanía'],
-    premiumPlans: [
-      ['Mensual', 'Cancela cuando quieras en Ajustes.'],
-      ['Anual', 'Mejor opción'],
-      ['De por vida', 'Pagas una vez y es tuyo para siempre'],
-    ],
-    support: 'Soporte',
-    legal: 'Legal',
-    privacyBody: 'Qué se queda en tu dispositivo, qué tratan Apple y RevenueCat en las compras y cuáles son tus derechos.',
-    termsBody: 'La licencia de la app, las suscripciones Premium y la compra de por vida, y cómo gestionarlas.',
-    read: 'Leer →',
-    contact: 'Contactar con soporte',
-  },
-};
-
-const { lang, page } = Astro.props as { lang: 'en' | 'es'; page: string };
-const t = ui[lang];
-const d = data[lang];
+const { entry } = Astro.props as { entry: SitePage };
+const lang = entry.data.lang as 'en' | 'es';
+const page = entry.data.page === 'home' ? '' : `${entry.data.page}/`;
+const home = (await getEntry('sites', `oraia/${lang}/home`))!;
+const t = home.data.t as any;
+const titleOf = async (p: string) => ((await getEntry('sites', `oraia/${lang}/${p}`))!.data as any).heading as string;
+const d = { privacy: { title: await titleOf('privacy') }, terms: { title: await titleOf('terms') }, index: { title: (home.data as any).support.title } };
 const base = `/oraia/${lang === 'en' ? '' : `${lang}/`}`;
 const nav = [
   { label: t.privacy, href: `${base}privacy/` },
   { label: t.terms, href: `${base}terms/` },
 ];
-const doc = page === 'privacy/' ? d.privacy : page === 'terms/' ? d.terms : null;
-const support = d.index.sections.slice(0, -1); // the last one only links to the legal pages
+const doc = page ? { title: (entry.data as any).heading as string, lead: (entry.data as any).lead as string, sections: sectionsOf(entry).sections } : null;
+const support = sectionsOf(home).sections.slice(0, -1); // the last one only links to the legal pages
 const mail = 'mailto:davidcafor@gmail.com?subject=Oraia%20Support';
 const devotions = [t.rosary, t.stations, t.litany];
 // Streak strip: a week of prayer, today lit.
@@ -142,11 +40,11 @@ const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 ---
 
 <AppPage
-  title={doc ? `${doc.title} · Oraia` : `Oraia — ${t.heroBody}`}
-  description={doc ? `Oraia — ${doc.title}` : `${t.heroTitle.replace('\n', ' ')} ${t.todayBody}`}
+  title={entry.data.title}
+  description={entry.data.description}
   app="oraia"
   {lang}
-  langs={ORAIA_LANGS}
+  langs={ORAIA_LANGS.map((code) => ({ code, label: LANG_LABELS[code] }))}
   {page}
   {nav}
   accent={{ light: '#875e1c', dark: '#d4a24c' }}
@@ -154,11 +52,11 @@ const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 >
   {
     doc ? (
-      <LegalDoc eyebrow={`Oraia · ${doc === d.privacy ? t.privacy : t.terms}`} title={doc.title} chips={[doc.lead!]} tocLabel={t.toc} sections={doc.sections} />
+      <LegalDoc eyebrow={`Oraia · ${page === 'privacy/' ? t.privacy : t.terms}`} title={doc.title} chips={[doc.lead!]} tocLabel={t.toc} sections={doc.sections} />
     ) : (
       <div class="or">
         <section class="hero">
-          <img class="mark" src="/oraia/mark.png" alt="" width="180" height="180" />
+          <img class="mark" src="/images/oraia/mark.png" alt="" width="180" height="180" />
           <p class="eyebrow">Oraia</p>
           <h1>{t.heroTitle}</h1>
           <p class="lead">{t.heroBody}</p>
