@@ -1,0 +1,550 @@
+---
+// Tomely's site: overview with support, privacy and terms, in English and Spanish.
+// Its look follows the app: warm paper, ink, the coral of the + button, serif type.
+// Feature copy follows the App Store listing; legal and support texts live in src/data/tomely.json.
+import AppPage from '../../layouts/AppPage.astro';
+import { TOMELY_LANGS, appPaths } from '../../data/appSites';
+import LegalDoc from '../../components/LegalDoc.astro';
+import data from '../../data/tomely.json';
+
+// App Store page, once it is public.
+const APP_STORE: string | null = null;
+
+export const getStaticPaths = () => appPaths(TOMELY_LANGS);
+
+const ui = {
+  en: {
+    privacy: 'Privacy',
+    terms: 'Terms',
+    toc: 'On this page',
+    howItWorks: 'How Tomely Works',
+    heroTitle: 'Read more.\nSee how much you read.',
+    heroBody: 'A reading timer and book log that lives only on your iPhone.',
+    timerTitle: 'Start reading without opening the app',
+    timerBody: 'One tap on the widget, in Control Center or in the Dynamic Island. Or just ask Siri. The timer runs on your Lock Screen while you read; when you stop, note the page and you are done.',
+    siri: 'Hey Siri, read Sapiens in Tomely',
+    libraryTitle: 'Your library in a moment',
+    libraryBody: 'Take a photo of your bookshelf and Tomely reads the spines. Scan a barcode, or search by title, author or ISBN, and pick the edition you own.',
+    shelves: ['Want to Read', 'Reading', 'Finished'],
+    statsTitle: 'Stats that make you want to read',
+    statsBody: 'Time today, this week and this month. Streaks, your reading pace and when you will finish the book.',
+    extrasTitle: 'Made with care',
+    extras: [
+      ['A paper look', 'Six book typefaces, with sepia and night modes.'],
+      ['Widgets', 'For the Home Screen, Lock Screen and StandBy.'],
+      ['iPhone Duo', 'Open it up and read in two columns.'],
+    ],
+    privateTitle: 'Your reading stays yours',
+    privateBody: 'No account, no servers of our own, no ads and no tracking. The only thing that leaves your iPhone is the book search.',
+    plusName: 'tomely+',
+    plusTitle: 'Free to start, more with tomely+',
+    plusBody: 'Timing your reading, your library and your history are always free.',
+    plusList: ['Several books on the Reading shelf at once', 'Full statistics and your reading calendar', 'Recaps of the earlier books in a series', 'Goodreads import and export'],
+    plusPlans: [
+      ['Monthly', 'Cancel anytime in Settings.'],
+      ['Yearly', 'Best value'],
+      ['Lifetime', 'Pay once, keep it forever'],
+    ],
+    support: 'Support',
+    legal: 'Legal',
+    privacyBody: 'What stays on your iPhone, what book search sends, what Apple and RevenueCat process for purchases, and your rights.',
+    termsBody: 'The app licence, tomely+ subscriptions and lifetime purchase, and how to manage them.',
+    read: 'Read →',
+    contact: 'Contact support',
+  },
+  es: {
+    privacy: 'Privacidad',
+    terms: 'Condiciones',
+    toc: 'En esta página',
+    howItWorks: 'Cómo funciona Tomely',
+    heroTitle: 'Lee más.\nMira cuánto lees.',
+    heroBody: 'Un temporizador de lectura y un registro de libros que vive solo en tu iPhone.',
+    timerTitle: 'Empieza a leer sin abrir la app',
+    timerBody: 'Un toque en el widget, en el Centro de control o en la Dynamic Island. O díselo a Siri. El tiempo corre en la pantalla de bloqueo mientras lees; al terminar, apuntas la página y listo.',
+    siri: 'Oye Siri, lee Sapiens en Tomely',
+    libraryTitle: 'Tu biblioteca, en un momento',
+    libraryBody: 'Haz una foto a tu estantería y Tomely reconoce los lomos. Escanea el código de barras o busca por título, autor o ISBN, y elige la edición que tienes.',
+    shelves: ['Quiero leer', 'Leyendo', 'Terminados'],
+    statsTitle: 'Estadísticas que dan ganas de leer',
+    statsBody: 'Tiempo de hoy, de la semana y del mes. Rachas, tu ritmo de lectura y cuándo acabarás el libro.',
+    extrasTitle: 'Hecha con cariño',
+    extras: [
+      ['Diseño de papel', 'Seis tipografías de libro, con modo sepia y noche.'],
+      ['Widgets', 'Para la pantalla de inicio, la de bloqueo y StandBy.'],
+      ['iPhone Duo', 'Ábrelo y lee a dos columnas.'],
+    ],
+    privateTitle: 'Tu lectura es solo tuya',
+    privateBody: 'Sin cuenta, sin servidores propios, sin anuncios y sin rastreo. Lo único que sale de tu iPhone es la búsqueda de libros.',
+    plusName: 'tomely+',
+    plusTitle: 'Gratis para empezar, más con tomely+',
+    plusBody: 'Cronometrar tu lectura, tu biblioteca y tu historial son siempre gratis.',
+    plusList: ['Varios libros a la vez en Leyendo', 'Estadísticas completas y tu calendario de lectura', 'Resúmenes de los libros anteriores de una saga', 'Importación y exportación con Goodreads'],
+    plusPlans: [
+      ['Mensual', 'Cancela cuando quieras en Ajustes.'],
+      ['Anual', 'Mejor opción'],
+      ['De por vida', 'Pagas una vez y es tuyo para siempre'],
+    ],
+    support: 'Soporte',
+    legal: 'Legal',
+    privacyBody: 'Qué se queda en tu iPhone, qué envía la búsqueda de libros, qué tratan Apple y RevenueCat en las compras y cuáles son tus derechos.',
+    termsBody: 'La licencia de la app, las suscripciones de tomely+ y la compra de por vida, y cómo gestionarlas.',
+    read: 'Leer →',
+    contact: 'Contactar con soporte',
+  },
+};
+
+const { lang, page } = Astro.props as { lang: 'en' | 'es'; page: string };
+const t = ui[lang];
+const d = data[lang];
+const base = `/tomely/${lang === 'en' ? '' : `${lang}/`}`;
+const nav = [
+  { label: t.privacy, href: `${base}privacy/` },
+  { label: t.terms, href: `${base}terms/` },
+];
+const doc = page === 'privacy/' ? d.privacy : page === 'terms/' ? d.terms : null;
+const support = d.index.sections.slice(0, -1); // the last one only links to the legal pages
+const mail = 'mailto:davidcafor@gmail.com?subject=Tomely%20Support';
+// A week of reading for the stats card, in minutes.
+const week = [22, 35, 0, 48, 30, 64, 42];
+const maxDay = Math.max(...week);
+---
+
+<AppPage
+  title={doc ? `${doc.title} · Tomely` : `Tomely — ${t.heroBody}`}
+  description={doc ? `Tomely — ${doc.title}` : `${t.heroTitle.replace('\n', ' ')} ${t.heroBody}`}
+  app="tomely"
+  {lang}
+  langs={TOMELY_LANGS}
+  {page}
+  {nav}
+  accent={{ light: '#d04a33', dark: '#ef6a52' }}
+  skin="skin-tomely"
+>
+  {
+    doc ? (
+      <LegalDoc eyebrow={`Tomely · ${doc === d.privacy ? t.privacy : t.terms}`} title={doc.title} chips={[doc.lead!]} tocLabel={t.toc} sections={doc.sections} />
+    ) : (
+      <div class="tm">
+        <section class="hero">
+          <img class="mark" src="/tomely/icon.png" alt="" width="160" height="160" />
+          <p class="eyebrow">Tomely</p>
+          <h1>{t.heroTitle}</h1>
+          <p class="lead">{t.heroBody}</p>
+          <p class="ctas">
+            {APP_STORE && (
+              <a class="pill solid" href={APP_STORE}>
+                App Store
+              </a>
+            )}
+            <a class="pill" href="#timer">
+              {t.howItWorks} ↓
+            </a>
+          </p>
+        </section>
+
+        <section id="timer" class="split">
+          <div>
+            <h2>{t.timerTitle}</h2>
+            <p class="body">{t.timerBody}</p>
+          </div>
+          <figure class="card clock">
+            <p class="bubble">{t.siri}</p>
+            <p class="time" aria-hidden="true">
+              0:23<small>:19</small>
+            </p>
+          </figure>
+        </section>
+
+        <section class="split">
+          <ul class="card shelves" aria-hidden="true">
+            {t.shelves.map((s, i) => (
+              <li class:list={{ on: i === 1 }}>{s}</li>
+            ))}
+          </ul>
+          <div>
+            <h2>{t.libraryTitle}</h2>
+            <p class="body">{t.libraryBody}</p>
+          </div>
+        </section>
+
+        <section class="split">
+          <div>
+            <h2>{t.statsTitle}</h2>
+            <p class="body">{t.statsBody}</p>
+          </div>
+          <div class="card bars" aria-hidden="true">
+            {week.map((m, i) => (
+              <span class:list={{ today: i === week.length - 1 }} style={`height: ${Math.max(6, (m / maxDay) * 100)}%`} />
+            ))}
+          </div>
+        </section>
+
+        <section class="extras">
+          <p class="eyebrow">{t.extrasTitle}</p>
+          <ul class="cards">
+            {t.extras.map(([title, body]) => (
+              <li>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="private">
+          <h2>{t.privateTitle}</h2>
+          <p class="body center">{t.privateBody}</p>
+        </section>
+
+        <section class="card plus">
+          <div>
+            <p class="eyebrow">{t.plusName}</p>
+            <h2>{t.plusTitle}</h2>
+            <p class="body">{t.plusBody}</p>
+            <ul class="ticks">
+              {t.plusList.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </div>
+          <ul class="plans">
+            {t.plusPlans.map(([name, note]) => (
+              <li>
+                <h3>{name}</h3>
+                <p>{note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="support" class="support-block">
+          <p class="eyebrow">{t.support}</p>
+          <h2>{d.index.title}</h2>
+          <div class="support">
+            {support.map((s) => (
+              <div>
+                <h3>{s.title}</h3>
+                <div class="prose" set:html={s.html} />
+              </div>
+            ))}
+          </div>
+          <p class="ctas">
+            <a class="pill solid" href={mail}>
+              {t.contact}
+            </a>
+          </p>
+        </section>
+
+        <section class="legal">
+          <p class="eyebrow">{t.legal}</p>
+          <ul class="cards two">
+            <li class="card">
+              <h3>{d.privacy.title}</h3>
+              <p>{t.privacyBody}</p>
+              <a href={`${base}privacy/`}>{t.read}</a>
+            </li>
+            <li class="card">
+              <h3>{d.terms.title}</h3>
+              <p>{t.termsBody}</p>
+              <a href={`${base}terms/`}>{t.read}</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    )
+  }
+</AppPage>
+
+<style>
+  /* Tomely's paper and ink, with the coral of the + button. */
+  :global(:root.skin-tomely) {
+    --bg: #f3eee5;
+    --fg: #1f1c18;
+    --muted: #6b655b;
+    --line: #e2d9ca;
+    --surface: #fbf8f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root.skin-tomely:not([data-theme='light'])) {
+      --bg: #161412;
+      --fg: #f1ebe1;
+      --muted: #a69d90;
+      --line: #2d2924;
+      --surface: #201d1a;
+    }
+  }
+  :global(:root.skin-tomely[data-theme='dark']) {
+    --bg: #161412;
+    --fg: #f1ebe1;
+    --muted: #a69d90;
+    --line: #2d2924;
+    --surface: #201d1a;
+  }
+  :global(:root.skin-tomely main) {
+    font-family: ui-serif, 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .tm {
+    display: grid;
+    gap: 120px;
+    padding-bottom: 40px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    font-size: clamp(42px, 6.4vw, 76px);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    white-space: pre-line;
+  }
+  h2 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.12;
+    margin: 0 0 16px;
+  }
+  h3 {
+    font-size: 21px;
+    margin: 0 0 8px;
+  }
+  .eyebrow {
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 16px;
+  }
+  .body {
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 0 14px;
+  }
+  .center {
+    margin-inline: auto;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 32px 0 0;
+  }
+  .pill {
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 1px solid var(--fg);
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .pill.solid {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .pill:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .hero {
+    text-align: center;
+    padding-top: 64px;
+  }
+  .mark {
+    display: block;
+    width: 140px;
+    height: auto;
+    margin: 0 auto 28px;
+    border-radius: 22.5%;
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.45);
+  }
+  .lead {
+    font-size: 22px;
+    color: var(--muted);
+    margin: 0 auto;
+    max-width: 620px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .clock {
+    margin: 0;
+    text-align: center;
+    transform: rotate(1.5deg);
+  }
+  .bubble {
+    display: inline-block;
+    margin: 0 0 28px;
+    padding: 14px 24px;
+    border-radius: 24px;
+    background: var(--accent);
+    color: #fff;
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    transform: rotate(-3deg);
+  }
+  .time {
+    margin: 0;
+    font-size: clamp(56px, 8vw, 92px);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .time small {
+    font-size: 0.45em;
+    color: var(--muted);
+  }
+
+  .shelves {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    transform: rotate(-1.5deg);
+  }
+  .shelves li {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .shelves .on {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    height: 220px;
+  }
+  .bars span {
+    flex: 1;
+    border-radius: 8px 8px 4px 4px;
+    background: var(--fg);
+  }
+  .bars .today {
+    background: var(--accent);
+  }
+
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 36px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .cards.two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cards p {
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .extras .cards li {
+    border-top: 1px solid var(--accent);
+    padding-top: 20px;
+  }
+
+  .private {
+    text-align: center;
+  }
+
+  .plus {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .ticks {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+  .ticks li::before {
+    content: '+ ';
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .plans {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .plans li {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px 24px;
+    background: var(--bg);
+  }
+  .plans p {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .support-block .ctas {
+    justify-content: flex-start;
+  }
+  .support {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+  }
+  .prose {
+    color: var(--muted);
+  }
+  .prose :global(p) {
+    margin: 0 0 12px;
+  }
+  .prose :global(a) {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .legal a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 860px) {
+    .tm {
+      gap: 80px;
+    }
+    .split,
+    .plus,
+    .cards,
+    .cards.two {
+      grid-template-columns: 1fr;
+    }
+    .split {
+      gap: 32px;
+    }
+  }
+</style>
