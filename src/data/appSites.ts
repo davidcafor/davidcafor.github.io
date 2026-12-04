@@ -1,4 +1,4 @@
-// Languages and pages of each app's own site (/hue9, /oraia). The first language has no URL prefix.
+// Languages and pages of each app's own site (/hue9, /oraia, /tomely). The first language has no URL prefix.
 export const APP_PAGES = ['', 'privacy/', 'terms/'];
 
 export const HUE9_LANGS = [
@@ -11,6 +11,11 @@ export const HUE9_LANGS = [
 ];
 
 export const ORAIA_LANGS = [
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
+];
+
+export const TOMELY_LANGS = [
   { code: 'en', label: 'English' },
   { code: 'es', label: 'Español' },
 ];
