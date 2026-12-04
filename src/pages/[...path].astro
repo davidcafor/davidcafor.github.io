@@ -7,6 +7,7 @@ import Hue9Home from '../components/sites/Hue9Home.astro';
 import Hue9Legal from '../components/sites/Hue9Legal.astro';
 import RoloSite from '../components/sites/RoloSite.astro';
 import OruviSite from '../components/sites/OruviSite.astro';
+import TomelySite from '../components/sites/TomelySite.astro';
 import Redirect from '../components/sites/Redirect.astro';
 import { REDIRECTS } from '../data/sites/redirects';
 import type { SitePage } from '../lib/sites';
@@ -28,3 +29,4 @@ const kind = entry?.data.kind;
 {(kind === 'hue9-hub' || kind === 'hue9-doc') && <Hue9Legal entry={entry!} />}
 {(kind === 'rolo-hub' || kind === 'rolo-doc') && <RoloSite entry={entry!} />}
 {(kind === 'oruvi-hub' || kind === 'oruvi-doc') && <OruviSite entry={entry!} />}
+{(kind === 'tomely-hub' || kind === 'tomely-doc') && <TomelySite entry={entry!} />}

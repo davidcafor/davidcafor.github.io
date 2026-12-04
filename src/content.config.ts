@@ -53,7 +53,7 @@ const sites = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/sites' }),
   schema: z
     .object({
-      app: z.enum(['hue9', 'oraia', 'rolo', 'oruvi']),
+      app: z.enum(['hue9', 'oraia', 'rolo', 'oruvi', 'tomely']),
       kind: z.string(),
       lang: z.string(),
       /** Same value in every language of a page, to link translations. */
