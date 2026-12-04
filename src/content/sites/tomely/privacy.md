@@ -3,7 +3,7 @@ app: tomely
 kind: tomely-doc
 lang: en
 page: privacy
-path: tomely/privacy
+path: tomely/privacy/index
 title: Privacy Policy — Tomely
 description: Privacy Policy for the Tomely iOS application.
 langPaths:

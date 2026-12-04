@@ -3,7 +3,7 @@ app: tomely
 kind: tomely-doc
 lang: en
 page: terms
-path: tomely/terms
+path: tomely/terms/index
 title: Terms of Service — Tomely
 description: Terms of Service for the Tomely iOS application.
 langPaths:

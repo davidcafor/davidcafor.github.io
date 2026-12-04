@@ -3,7 +3,7 @@ app: tomely
 kind: tomely-home
 lang: es
 page: index
-path: tomely/es
+path: tomely/es/index
 title: Tomely — Gestión inteligente del tiempo
 description: Gestión minimalista del tiempo y horarios diseñada de forma nativa para dispositivos Apple.
 langPaths:

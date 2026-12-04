@@ -3,7 +3,7 @@ app: tomely
 kind: tomely-home
 lang: en
 page: index
-path: tomely
+path: tomely/index
 title: Tomely — Smart Time & Schedule Management
 description: Minimalist time management and scheduling for Apple platforms.
 langPaths:
