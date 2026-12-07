@@ -1,13 +1,13 @@
 ---
 app: tomely
-kind: tomely
 lang: en
 page: terms
 path: apps/tomely/terms
 title: Terms of Use · Tomely
 description: The terms for using Tomely and buying Tomely Pro.
+hidden: true
 heading: Terms of Use
-lead: "Last updated: 7 December 2026"
+lead: 'Last updated: 7 December 2026'
 ---
 
 ## About these terms

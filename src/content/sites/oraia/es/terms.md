@@ -1,14 +1,12 @@
 ---
 app: oraia
-kind: oraia
 lang: es
 page: terms
 path: apps/oraia/es/terms
 title: Condiciones y compras · Oraia
 description: Oraia — Condiciones y compras
-eyebrow: null
 heading: Condiciones y compras
-lead: "Última actualización: 6 de octubre de 2026"
+lead: 'Última actualización: 6 de octubre de 2026'
 ---
 
 ## Licencia de la app

@@ -14,21 +14,21 @@ npm run check    # type-check every page and content file
 - **About me (home page):** `src/content/about/{en,es}.md`. In the text, `[word](pill:id)` highlights a word that opens the card `pills.id` from the frontmatter.
 - **Apps on the home page:** `src/content/apps/*.md`.
 - **Blog:** `src/content/blog/*.md`. Posts with `sample: true` are placeholders; delete them when real posts exist. RSS at `/rss.xml`.
-- **App sites:** `src/content/sites/<app>/<lang>/<page>.md`. The frontmatter holds the page's short texts and `path` (the exact URL it is served at); the body holds the long sections, one `##` per section.
+- **App pages:** `src/content/sites/<app>/<lang>/<page>.md`. The frontmatter holds the short texts and `path` (the exact URL it is served at); the body is plain Markdown.
 
 ## App sites
 
-Every app lives under `/apps/<app>/`, with the site's top menu (home, apps, blog, EN/ES, theme) above the app's own design. Other languages go under `/apps/<app>/<lang>/`.
+Every public app has a page at `/apps/<app>/` with the same menu, width and look as the rest of the site: what the app is, how it was made, what it uses, an image and a support button. Privacy policy and terms sit at `/apps/<app>/privacy/` and `/apps/<app>/terms/`, other languages under `/apps/<app>/<lang>/`.
 
-| App | Overview / support | Privacy | Terms | Languages |
-| --- | --- | --- | --- | --- |
-| Hue9 | `/apps/hue9/` | `/apps/hue9/privacy/` | `/apps/hue9/terms/` | en, es, de, fr, ja, zh-hans (+ `/apps/hue9/legal/`) |
-| Oraia | `/apps/oraia/` | `/apps/oraia/privacy/` | `/apps/oraia/terms/` | en, es |
-| Tomely | `/apps/tomely/` | `/apps/tomely/privacy/` | `/apps/tomely/terms/` | en, es |
+| App | Overview | Privacy and terms |
+| --- | --- | --- |
+| Hue9 | en, es | en, es, de, fr, ja, zh-hans |
+| Oraia | en, es | en, es |
+| Tomely (secret) | none | en, es, hidden from the site and search engines |
 
-Each app keeps its own look: templates in `src/components/sites/` (Oraia: `src/pages/apps/oraia/`), styles in `src/styles/sites-*.css`, loaded with `?url` so they never leak into other pages. The top menu is `src/components/sites/AppBar.astro`.
-
-Old URLs of the published apps keep working as redirects: every Hue9 and Oraia page's previous address without `apps/` (`/hue9/privacy/`, `/oraia/`…) and the list in `src/data/sites/redirects.ts` (`/hue9-legal/privacy.html`, `/hue9-accessibility/`, `/oraia-legal/…`), which the apps and App Store Connect link to. Tomely is new and only has its `/apps/tomely/` URLs.
+- Texts: `src/content/sites/<app>/<lang>/{home,privacy,terms}.md`. Images: `src/assets/sites/`.
+- Template: `src/views/AppPage.astro`. Labels in other languages: `src/i18n/apps.ts`.
+- Old URLs of the published apps keep working as redirects: every Hue9 and Oraia page's previous address without `apps/` (`/hue9/privacy/`, `/oraia/`…) and the list in `src/data/sites/redirects.ts` (`/hue9-legal/privacy.html`, `/hue9-accessibility/`, `/oraia-legal/…`), which the apps and App Store Connect link to.
 
 ## Other
 

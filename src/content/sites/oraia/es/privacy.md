@@ -1,14 +1,12 @@
 ---
 app: oraia
-kind: oraia
 lang: es
 page: privacy
 path: apps/oraia/es/privacy
 title: Política de privacidad · Oraia
 description: Oraia — Política de privacidad
-eyebrow: null
 heading: Política de privacidad
-lead: "Última actualización: 6 de octubre de 2026"
+lead: 'Última actualización: 6 de octubre de 2026'
 ---
 
 ## Responsable y contacto

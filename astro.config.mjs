@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     // Only real pages: the app sites live under /apps/, everything else at the root is a page
     // of the portfolio or a redirect from an old URL (src/data/sites/redirects.ts).
-    sitemap({ filter: (page) => !/^https:\/\/[^/]+\/(hue9|oraia|hue9-legal|hue9-accessibility|oraia-legal)(\/|$)/.test(page) }),
+    sitemap({ filter: (page) => !/^https:\/\/[^/]+\/(hue9|oraia|hue9-legal|hue9-accessibility|oraia-legal|apps\/tomely)(\/|$)/.test(page) }),
     htmlFiles(),
   ],
 });

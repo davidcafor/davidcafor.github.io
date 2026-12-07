@@ -1,44 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: zh-Hans
 page: privacy
 path: apps/hue9/zh-hans/privacy
 title: Hue9 隐私政策
 description: 了解 Hue9 如何处理游戏、购买、分析和排行榜数据。
-sections:
-  - id: data
-    toc: 处理的数据
-  - id: storage
-    toc: 存储与服务商
-  - id: use
-    toc: 数据用途
-  - id: sharing
-    toc: 共享
-  - id: analytics
-    toc: 分析与跟踪
-  - id: retention
-    toc: 保留与删除
-  - id: choices
-    toc: 你的选择与权利
-  - id: children
-    toc: 儿童
-  - id: changes
-    toc: 变更与联系
-t:
-  heroEyebrow: Hue9 · 隐私
-  heroTitle: 隐私，<br>清晰可见。
-  heroIntro: 清楚说明 Hue9 会处理什么数据、为何需要、数据去向以及你可以做出的选择。
-  updated: 最后更新 · 2026年7月31日
-  noTracking: 不进行跨 App 跟踪
-  applies: 适用于 iPhone 和 iPad 版 Hue9
-  summary1Title: 不会出售你的数据。
-  summary1Body: Hue9 不出售个人数据，也不会将其用于第三方广告。
-  summary2Title: 让游戏进度发挥作用。
-  summary2Body: 进度存储在设备上，并可通过 iCloud 同步。在线结果用于挑战和排行榜。
-  summary3Title: 分析帮助改进 App。
-  summary3Body: 产品互动和技术背景有助于了解可靠性和功能使用情况，但不会用于跟踪。
-  notice: 本政策反映 Hue9 当前 App Store 版本的数据处理方式。Apple 和第三方服务可能依据各自政策处理数据。
+heading: 隐私，清晰可见。
+lead: 最后更新 · 2026年7月31日
+intro: 清楚说明 Hue9 会处理什么数据、为何需要、数据去向以及你可以做出的选择。
+summary:
+- t: 不会出售你的数据。
+  d: Hue9 不出售个人数据，也不会将其用于第三方广告。
+- t: 让游戏进度发挥作用。
+  d: 进度存储在设备上，并可通过 iCloud 同步。在线结果用于挑战和排行榜。
+- t: 分析帮助改进 App。
+  d: 产品互动和技术背景有助于了解可靠性和功能使用情况，但不会用于跟踪。
+notice: 本政策反映 Hue9 当前 App Store 版本的数据处理方式。Apple 和第三方服务可能依据各自政策处理数据。
 ---
 
 ## Hue9 处理的数据
@@ -58,7 +35,7 @@ t:
 - **RevenueCat：**购买收据、交易背景和高级权益状态。
 - **Apple Game Center：**使用时的身份验证、排行榜提交和排名数据。
 
-<div class="provider-links"><a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私</a> <a href="https://www.revenuecat.com/privacy-policy">RevenueCat 隐私</a> <a href="https://www.apple.com.cn/legal/privacy/">Apple 隐私</a></div>
+[Google 隐私](https://policies.google.com/privacy?hl=zh-CN) · [RevenueCat 隐私](https://www.revenuecat.com/privacy-policy) · [Apple 隐私](https://www.apple.com.cn/legal/privacy/)
 
 ## 数据用途
 

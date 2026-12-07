@@ -1,44 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: es
 page: privacy
 path: apps/hue9/es/privacy
 title: Política de privacidad de Hue9
 description: Descubre cómo Hue9 trata los datos de juego, compras, analítica y clasificaciones.
-sections:
-  - id: data
-    toc: Datos tratados
-  - id: storage
-    toc: Almacenamiento y proveedores
-  - id: use
-    toc: Uso de los datos
-  - id: sharing
-    toc: Comunicación
-  - id: analytics
-    toc: Analítica y rastreo
-  - id: retention
-    toc: Conservación y eliminación
-  - id: choices
-    toc: Tus opciones y derechos
-  - id: children
-    toc: Menores
-  - id: changes
-    toc: Cambios y contacto
-t:
-  heroEyebrow: Hue9 · Privacidad
-  heroTitle: Privacidad,<br>a la vista.
-  heroIntro: Una explicación clara de qué trata Hue9, por qué es necesario, adónde va y qué opciones tienes.
-  updated: Última actualización · 31 de julio de 2026
-  noTracking: Sin rastreo entre apps
-  applies: Aplicable a Hue9 para iPhone y iPad
-  summary1Title: Tus datos no se venden.
-  summary1Body: Hue9 no vende datos personales ni los utiliza para publicidad de terceros.
-  summary2Title: El progreso sigue siendo útil.
-  summary2Body: El progreso se guarda en el dispositivo y puede sincronizarse con iCloud. Los resultados en línea se usan para retos y clasificaciones.
-  summary3Title: La analítica mejora la app.
-  summary3Body: La interacción con el producto y el contexto técnico ayudan a entender la fiabilidad y el uso de funciones. No se usan para rastreo.
-  notice: Esta política refleja las prácticas de datos de la versión actual de Hue9 en el App Store. Apple y los servicios de terceros pueden tratar datos según sus propias políticas.
+heading: Privacidad, a la vista.
+lead: Última actualización · 31 de julio de 2026
+intro: Una explicación clara de qué trata Hue9, por qué es necesario, adónde va y qué opciones tienes.
+summary:
+- t: Tus datos no se venden.
+  d: Hue9 no vende datos personales ni los utiliza para publicidad de terceros.
+- t: El progreso sigue siendo útil.
+  d: El progreso se guarda en el dispositivo y puede sincronizarse con iCloud. Los resultados en línea se usan para retos y clasificaciones.
+- t: La analítica mejora la app.
+  d: La interacción con el producto y el contexto técnico ayudan a entender la fiabilidad y el uso de funciones. No se usan para rastreo.
+notice: Esta política refleja las prácticas de datos de la versión actual de Hue9 en el App Store. Apple y los servicios de terceros pueden tratar datos según sus propias políticas.
 ---
 
 ## Datos que trata Hue9
@@ -58,7 +35,7 @@ Según las funciones que utilices, Hue9 puede tratar las siguientes categorías:
 - **RevenueCat:** recibos de compra, contexto de transacción y estado del acceso prémium.
 - **Apple Game Center:** autenticación, envío de puntuaciones y datos de clasificación cuando lo utilizas.
 
-<div class="provider-links"><a href="https://policies.google.com/privacy?hl=es">Privacidad de Google</a> <a href="https://www.revenuecat.com/privacy-policy">Privacidad de RevenueCat</a> <a href="https://www.apple.com/es/legal/privacy/">Privacidad de Apple</a></div>
+[Privacidad de Google](https://policies.google.com/privacy?hl=es) · [Privacidad de RevenueCat](https://www.revenuecat.com/privacy-policy) · [Privacidad de Apple](https://www.apple.com/es/legal/privacy/)
 
 ## Para qué se utilizan
 

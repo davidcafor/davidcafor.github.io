@@ -1,0 +1,308 @@
+---
+// One page of an app's site (/apps/<app>/, privacy/, terms/), with the same layout, menu and width
+// as the rest of the site. Texts come from src/content/sites/<app>/<lang>/<page>.md, the app's
+// name, icon and App Store link from src/content/apps/<app>.md.
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, localePath, type Lang } from '../i18n/ui';
+import { APP_LANGS, appLabels } from '../i18n/apps';
+import { urlOf, type SitePage } from '../lib/sites';
+
+interface Props {
+  entry: SitePage;
+}
+
+const SUPPORT = 'mailto:davidcafor@gmail.com';
+
+const { entry } = Astro.props;
+const { app: id, lang, page, title, description, hidden } = entry.data;
+const { Content } = await render(entry);
+// Secret apps have no card (and no name) in the apps collection.
+const app = (await getCollection('apps', (a) => a.id === id))[0];
+const name = app?.data.name ?? id.charAt(0).toUpperCase() + id.slice(1);
+const icon = app && !app.data.secret ? app.data.icon : undefined;
+const appStore = app?.data.appStoreUrl;
+
+// The menu speaks English or Spanish; other languages (Hue9's legal pages) use the English menu.
+const menuLang: Lang = lang === 'es' ? 'es' : 'en';
+const ui = t(menuLang);
+const l = appLabels(lang);
+
+const siblings = await getCollection('sites', ({ data }) => data.app === id);
+const find = (p: string, lg: string) => siblings.find((s) => s.data.page === p && s.data.lang === lg);
+const here = (p: string) => find(p, lang) ?? find(p, menuLang) ?? find(p, 'en');
+const href = (p: string) => {
+  const hit = here(p);
+  return hit ? urlOf(hit.data.path) : undefined;
+};
+const other = find(page, menuLang === 'en' ? 'es' : 'en');
+const alt = (lang === 'en' || lang === 'es') && other ? urlOf(other.data.path) : undefined;
+const translations = Object.keys(APP_LANGS)
+  .map((code) => find(page, code))
+  .filter((s): s is SitePage => !!s);
+
+const overview = hidden ? undefined : href('home');
+const mail = `${SUPPORT}?subject=${encodeURIComponent(`${name} Support`)}`;
+const { tagline, image, imageAlt, facts, heading, lead, intro, summary, notice } = entry.data;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={menuLang}
+  htmlLang={APP_LANGS[lang]?.html}
+  alt={alt}
+  noindex={hidden}
+  image={image?.src}
+>
+  <article class="app">
+    {
+      page === 'home' ? (
+        <>
+          <p class="crumb reveal">
+            <a href={localePath(menuLang, '/apps/')}>← {ui.apps}</a>
+          </p>
+          <header class="head reveal" style="--i: 1">
+            {icon && <Image class="icon" src={icon} alt="" width={72} height={72} densities={[1, 2, 3]} />}
+            <div>
+              <h1>{name}</h1>
+              {tagline && <p class="muted tagline">{tagline}</p>}
+            </div>
+          </header>
+          <p class="links reveal" style="--i: 2">
+            {appStore ? (
+              <a href={appStore} target="_blank" rel="noopener">
+                {l.appStore} ↗
+              </a>
+            ) : (
+              <span class="badge">{l.soon}</span>
+            )}
+            {href('privacy') && <a href={href('privacy')}>{l.privacy}</a>}
+            {href('terms') && <a href={href('terms')}>{l.terms}</a>}
+          </p>
+          {image && (
+            <figure class="shot reveal" style="--i: 3">
+              <Image src={image} alt={imageAlt ?? ''} widths={[720, 1080, 1440]} sizes="(max-width: 720px) 100vw, 672px" />
+            </figure>
+          )}
+          {facts.length > 0 && (
+            <dl class="facts reveal" style="--i: 4">
+              {facts.map((f) => (
+                <div>
+                  <dt class="muted">{f.t}</dt>
+                  <dd>{f.d}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </>
+      ) : (
+        <>
+          {overview && (
+            <p class="crumb reveal">
+              <a href={overview}>← {name}</a>
+            </p>
+          )}
+          <header class="doc-head reveal" style="--i: 1">
+            <p class="muted eyebrow">
+              {name} · {page === 'privacy' ? l.privacy : l.terms}
+            </p>
+            <h1>{heading ?? title}</h1>
+            {lead && <p class="muted lead">{lead}</p>}
+            {intro && <p class="intro">{intro}</p>}
+          </header>
+          {summary.length > 0 && (
+            <ul class="summary reveal" style="--i: 2">
+              {summary.map((s) => (
+                <li>
+                  <strong>{s.t}</strong>
+                  <span class="muted">{s.d}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {notice && <p class="notice muted">{notice}</p>}
+        </>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <p class="contact">
+      <a class="pill" href={mail}>{l.contact}</a>
+    </p>
+
+    {
+      translations.length > 2 && (
+        <nav class="langs muted" aria-label="Languages">
+          {translations.map((s) =>
+            s.data.lang === lang ? (
+              <span aria-current="page">{APP_LANGS[s.data.lang].name}</span>
+            ) : (
+              <a href={urlOf(s.data.path)} hreflang={APP_LANGS[s.data.lang].html} lang={APP_LANGS[s.data.lang].html}>
+                {APP_LANGS[s.data.lang].name}
+              </a>
+            ),
+          )}
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .crumb {
+    margin: 1.5rem 0 1.25rem;
+    font-size: 0.9rem;
+  }
+  .crumb a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .crumb a:hover {
+    color: var(--fg);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+  .head :global(.icon) {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+  }
+  .tagline {
+    margin: 0.2rem 0 0;
+    font-size: 1.05rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.1rem;
+    margin: 1.5rem 0 0;
+    font-size: 0.95rem;
+  }
+  .links a {
+    color: var(--muted);
+  }
+  .links a:hover {
+    color: var(--fg);
+  }
+  .shot {
+    margin: 2rem 0 0;
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 2rem 0 0.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .facts dt {
+    font-size: 0.8rem;
+  }
+  .facts dd {
+    margin: 0.15rem 0 0;
+  }
+  .doc-head {
+    margin-bottom: 1.5rem;
+  }
+  .eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+  }
+  .lead {
+    margin: 0.6rem 0 0;
+    font-size: 0.9rem;
+  }
+  .intro {
+    margin: 1rem 0 0;
+    font-size: 1.1rem;
+  }
+  .summary {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .summary li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .summary span {
+    font-size: 0.95rem;
+  }
+  .notice {
+    font-size: 0.9rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+  }
+  .prose {
+    margin-top: 1rem;
+  }
+  .contact {
+    margin: 2.5rem 0 0;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pill:hover {
+    border-color: var(--muted);
+    background: var(--surface);
+  }
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+  }
+  .langs a {
+    color: var(--muted);
+  }
+  .langs a:hover,
+  .langs [aria-current] {
+    color: var(--fg);
+  }
+  @media (max-width: 640px) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

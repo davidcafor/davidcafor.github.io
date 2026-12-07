@@ -1,20 +1,20 @@
 ---
 app: tomely
-kind: tomely
 lang: es
 page: privacy
 path: apps/tomely/es/privacy
 title: Política de privacidad · Tomely
 description: Cómo trata Tomely tus datos. Tu lectura se queda en tu iPhone, no hay cuenta y no hay servidores.
+hidden: true
 heading: Política de privacidad
-lead: "Última actualización: 7 de diciembre de 2026"
+lead: 'Última actualización: 7 de diciembre de 2026'
 summary:
-  - t: "Sin cuenta ni servidores"
-    d: "Tus libros, sesiones, notas y portadas se guardan solo en tu iPhone."
-  - t: "Sin anuncios ni rastreo"
-    d: "Tomely no tiene publicidad ni analítica y no te rastrea entre apps o webs."
-  - t: "Solo lo que cada función necesita"
-    d: "Una búsqueda va a los catálogos de libros; una compra va a Apple y a RevenueCat. Nada más sale de tu móvil."
+- t: Sin cuenta ni servidores
+  d: Tus libros, sesiones, notas y portadas se guardan solo en tu iPhone.
+- t: Sin anuncios ni rastreo
+  d: Tomely no tiene publicidad ni analítica y no te rastrea entre apps o webs.
+- t: Solo lo que cada función necesita
+  d: Una búsqueda va a los catálogos de libros; una compra va a Apple y a RevenueCat. Nada más sale de tu móvil.
 ---
 
 ## Responsable

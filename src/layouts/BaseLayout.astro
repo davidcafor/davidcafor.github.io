@@ -19,9 +19,13 @@ interface Props {
   lang?: Lang;
   /** Path of the same page in the other language, when there is one. */
   alt?: string;
+  /** html lang when the page is in a language the rest of the site doesn't have (e.g. ja). */
+  htmlLang?: string;
+  /** Keep the page out of search engines. */
+  noindex?: boolean;
 }
 
-const { title, description, image, type = 'website', jsonLd, wide, lang = 'en', alt } = Astro.props;
+const { title, description, image, type = 'website', jsonLd, wide, lang = 'en', alt, htmlLang, noindex } = Astro.props;
 const ui = t(lang);
 const desc = description ?? ui.role;
 const other = lang === 'en' ? 'es' : 'en';
@@ -33,13 +37,14 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
-<html lang={ui.htmlLang} data-alt={alt}>
+<html lang={htmlLang ?? ui.htmlLang} data-alt={alt}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={ui.ogLocale} />
     {alt && <link rel="alternate" hreflang={lang} href={canonical} />}

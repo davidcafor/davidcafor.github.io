@@ -1,46 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: de
 page: terms
 path: apps/hue9/de/terms
 title: Hue9 Nutzungsbedingungen
 description: Bedingungen für Hue9, Premium-Kauf und Online-Funktionen.
-sections:
-  - id: agreement
-    toc: Zustimmung
-  - id: license
-    toc: Lizenz
-  - id: premium
-    toc: Premium-Kauf
-  - id: rankings
-    toc: Spiel und Ranglisten
-  - id: availability
-    toc: Verfügbarkeit und Updates
-  - id: use
-    toc: Zulässige Nutzung
-  - id: services
-    toc: Dienste Dritter
-  - id: liability
-    toc: Gewährleistung und Haftung
-  - id: termination
-    toc: Beendigung
-  - id: changes
-    toc: Rechtliches und Kontakt
-t:
-  heroEyebrow: Hue9 · Bedingungen
-  heroTitle: Bedingungen,<br>klar formuliert.
-  heroIntro: Die Regeln für Hue9, Premium und Online-Herausforderungen – verständlich geschrieben.
-  updated: Letzte Aktualisierung · 31. Juli 2026
-  oneTime: Premium ist ein einmaliger Kauf
-  applies: Gilt für Hue9 auf iPhone und iPad
-  summary1Title: Lizenziert, nicht verkauft.
-  summary1Body: Hue9 ist für deine persönliche, nicht gewerbliche Nutzung nach diesen und Apples Bedingungen bestimmt.
-  summary2Title: Ein Kauf. Kein Abo.
-  summary2Body: Apple wickelt den optionalen Premium-Kauf und berechtigte Erstattungen ab.
-  summary3Title: Fair spielen.
-  summary3Body: Herausforderungen und Ranglisten setzen ehrliches Spielen und verfügbare Online-Dienste voraus.
-  notice: Diese Bedingungen ergänzen Apples Standard-EULA. Zwingende Verbraucherrechte gelten weiterhin.
+heading: Bedingungen, klar formuliert.
+lead: Letzte Aktualisierung · 31. Juli 2026
+intro: Die Regeln für Hue9, Premium und Online-Herausforderungen – verständlich geschrieben.
+summary:
+- t: Lizenziert, nicht verkauft.
+  d: Hue9 ist für deine persönliche, nicht gewerbliche Nutzung nach diesen und Apples Bedingungen bestimmt.
+- t: Ein Kauf. Kein Abo.
+  d: Apple wickelt den optionalen Premium-Kauf und berechtigte Erstattungen ab.
+- t: Fair spielen.
+  d: Herausforderungen und Ranglisten setzen ehrliches Spielen und verfügbare Online-Dienste voraus.
+notice: Diese Bedingungen ergänzen Apples Standard-EULA. Zwingende Verbraucherrechte gelten weiterhin.
 ---
 
 ## Zustimmung und Berechtigung

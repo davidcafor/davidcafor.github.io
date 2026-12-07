@@ -269,3 +269,50 @@ kbd {
     transform: none;
   }
 }
+
+/* Long text: blog posts and the app pages. */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.35rem;
+}
+.prose h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.25rem;
+}
+.prose li + li {
+  margin-top: 0.35rem;
+}
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.prose pre {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}

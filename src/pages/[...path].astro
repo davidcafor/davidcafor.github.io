@@ -1,23 +1,20 @@
 ---
-// App sites under /apps/<app>/ (Hue9 and Tomely; Oraia has its own route in src/pages/apps/oraia/),
-// built from src/content/sites/**: each Markdown file says the URL it is served at (`path`).
-// Every app follows /apps/<app>/, /apps/<app>/privacy/, /apps/<app>/terms/, with other
-// languages under /apps/<app>/<lang>/.
-// Also builds the redirects from old URLs: each Hue9/Oraia page's previous address without "apps/", and
-// the list in src/data/sites/redirects.ts.
+// The apps' pages under /apps/<app>/ (overview, privacy/, terms/, other languages under
+// /apps/<app>/<lang>/), one per Markdown file in src/content/sites/: `path` says the URL.
+// Also the redirects from the old URLs that the published apps (Hue9 and Oraia) and App Store
+// Connect still link to: each page's previous address without "apps/", and the list in
+// src/data/sites/redirects.ts.
 import { getCollection } from 'astro:content';
-import Hue9Home from '../components/sites/Hue9Home.astro';
-import Hue9Legal from '../components/sites/Hue9Legal.astro';
-import TomelySite from '../components/sites/TomelySite.astro';
+import AppPage from '../views/AppPage.astro';
 import Redirect from '../components/sites/Redirect.astro';
 import { REDIRECTS } from '../data/sites/redirects';
 import { urlOf, type SitePage } from '../lib/sites';
 
 export async function getStaticPaths() {
-  const all = await getCollection('sites');
-  const pages = all.filter(({ data }) => data.app !== 'oraia');
-  // Hue9 and Oraia were published at /hue9/ and /oraia/ before; Tomely starts at /apps/tomely/.
-  const moved = Object.fromEntries(all.filter(({ data }) => data.app !== 'tomely').map(({ data }) => [data.path.replace(/^apps\//, ''), urlOf(data.path)]));
+  const pages = await getCollection('sites');
+  const moved = Object.fromEntries(
+    pages.filter(({ data }) => data.app !== 'tomely').map(({ data }) => [data.path.replace(/^apps\//, ''), urlOf(data.path)]),
+  );
   return [
     ...pages.map((entry) => ({ params: { path: entry.data.path }, props: { entry } })),
     ...Object.entries({ ...moved, ...REDIRECTS }).map(([path, to]) => ({ params: { path }, props: { to } })),
@@ -25,10 +22,6 @@ export async function getStaticPaths() {
 }
 
 const { entry, to } = Astro.props as { entry?: SitePage; to?: string };
-const kind = entry?.data.kind;
 ---
 
-{to && <Redirect to={to} />}
-{kind === 'hue9-home' && <Hue9Home entry={entry!} />}
-{(kind === 'hue9-hub' || kind === 'hue9-doc') && <Hue9Legal entry={entry!} />}
-{kind === 'tomely' && <TomelySite entry={entry!} />}
+{to ? <Redirect to={to} /> : <AppPage entry={entry!} />}

@@ -1,46 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: ja
 page: terms
 path: apps/hue9/ja/terms
 title: Hue9 利用規約
 description: Hue9、プレミアム購入、オンライン機能に適用される規約です。
-sections:
-  - id: agreement
-    toc: 同意
-  - id: license
-    toc: ライセンス
-  - id: premium
-    toc: プレミアム購入
-  - id: rankings
-    toc: ゲームとランキング
-  - id: availability
-    toc: 提供状況と更新
-  - id: use
-    toc: 適切な利用
-  - id: services
-    toc: 第三者サービス
-  - id: liability
-    toc: 保証と責任
-  - id: termination
-    toc: 終了
-  - id: changes
-    toc: 適用規約と連絡先
-t:
-  heroEyebrow: Hue9 · 利用規約
-  heroTitle: 利用規約を、<br>わかりやすく。
-  heroIntro: Hue9の利用、プレミアム購入、オンラインチャレンジのルールを理解しやすく説明します。
-  updated: 最終更新日 · 2026年7月31日
-  oneTime: プレミアムは1回限りの購入です
-  applies: iPhoneおよびiPad版Hue9に適用
-  summary1Title: 販売ではなくライセンス。
-  summary1Body: Hue9は本規約およびAppleの規約に基づく個人的・非営利目的の利用向けです。
-  summary2Title: 1回の購入。サブスクなし。
-  summary2Body: 任意のプレミアム購入と対象返金はAppleが処理します。
-  summary3Title: 公平にプレイ。
-  summary3Body: チャレンジとランキングには公正なプレイとオンラインサービスが必要です。
-  notice: 本規約はAppleの標準EULAを補完します。居住国の強行的な消費者権利は引き続き適用されます。
+heading: 利用規約を、わかりやすく。
+lead: 最終更新日 · 2026年7月31日
+intro: Hue9の利用、プレミアム購入、オンラインチャレンジのルールを理解しやすく説明します。
+summary:
+- t: 販売ではなくライセンス。
+  d: Hue9は本規約およびAppleの規約に基づく個人的・非営利目的の利用向けです。
+- t: 1回の購入。サブスクなし。
+  d: 任意のプレミアム購入と対象返金はAppleが処理します。
+- t: 公平にプレイ。
+  d: チャレンジとランキングには公正なプレイとオンラインサービスが必要です。
+notice: 本規約はAppleの標準EULAを補完します。居住国の強行的な消費者権利は引き続き適用されます。
 ---
 
 ## 同意と利用資格
