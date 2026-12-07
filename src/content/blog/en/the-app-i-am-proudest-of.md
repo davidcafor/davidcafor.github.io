@@ -4,7 +4,7 @@ description: "A technical tour of Oraia: a liturgical calendar in integer math, 
 pubDate: 2026-12-05
 tags: ["Oraia", "SwiftData", "ASO", "Indie"]
 image: ../../../assets/sites/oraia-en.png
-imageAlt: Oraia on an iPhone after a prayer, with the question of the day and a button to write in the diary.
+imageAlt: The Today screen of Oraia on a tilted iPhone, with the morning prayer card and a Begin button.
 ---
 **In short:** Oraia is the app I have put the most engineering into, and the one I think is best built. It barely has users. This post has two halves: how it works under the hood, and why I think good engineering was never going to be enough to get it found.
 

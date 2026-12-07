@@ -54,7 +54,7 @@ const alternates = hidden
   ? undefined
   : translations.map((s) => ({ hreflang: APP_LANGS[s.data.lang].html, href: abs(urlOf(s.data.path)) }));
 // Smaller JPEG copy of the screenshot for social cards (the original PNG is too heavy).
-const ogImage = image ? (await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 })).src : undefined;
+const ogImage = image ? `/og/${image.src.match(/([a-z0-9]+-(?:en|es))\./)?.[1]}.jpg` : undefined;
 const appStoreId = appStore?.match(/id(\d+)/)?.[1];
 const appsUrl = abs(localePath(menuLang, '/apps/'));
 const homeUrl = here('home') ? abs(urlOf(here('home')!.data.path)) : undefined;
