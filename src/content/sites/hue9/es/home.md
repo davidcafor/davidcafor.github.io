@@ -3,8 +3,8 @@ app: hue9
 lang: es
 page: home
 path: apps/hue9/es
-title: Hue9 · Sudoku de colores
-description: Hue9 es un Sudoku con nueve colores en lugar de números, para iPhone y iPad. Los símbolos, VoiceOver y un movimiento más tranquilo hacen que el color nunca sea la única forma de jugar.
+title: "Hue9: Sudoku de colores para iPhone y iPad"
+description: "Hue9 es un sudoku de colores para iPhone y iPad: nueve colores en vez de números, reto diario, modo zen y un modo símbolos para jugar con daltonismo."
 tagline: Sudoku con nueve colores en lugar de números.
 image: ../../../../assets/sites/hue9.png
 imageAlt: Un tablero de Hue9 en modo símbolos en un iPhone, con nueve colores y una forma distinta para cada uno.
@@ -23,11 +23,11 @@ facts:
     d: Enero de 2026
 ---
 
-## Qué es
+## Qué es Hue9
 
-Hue9 es un Sudoku en el que cada uno de los nueve valores es un color en lugar de un número. Las mismas reglas y la misma lógica, pero el tablero se lee como un dibujo y no como una hoja de cálculo. Tiene cuatro dificultades, una cuadrícula diaria que todo el mundo juega el mismo día y un modo zen sin cronómetro, sin puntos y sin contador de errores.
+Hue9 es un sudoku de colores: cada uno de los nueve valores es un color en lugar de un número. Las mismas reglas y la misma lógica, pero el tablero se lee como un dibujo y no como una hoja de cálculo. Tiene cuatro dificultades, una cuadrícula diaria que todo el mundo juega el mismo día y un modo zen sin cronómetro, sin puntos y sin contador de errores.
 
-El color nunca es la única forma de jugar. El modo símbolos da a cada color su propia forma, VoiceOver lee cada casilla con su fila, su columna y sus notas, el texto crece con el tamaño de letra del sistema y, con Reducir movimiento, las animaciones se cambian por fundidos suaves.
+El color nunca es la única forma de jugar. El modo símbolos da a cada color su propia forma, VoiceOver lee cada casilla con su fila, su columna y sus notas, el texto crece con el tamaño de letra del sistema y, con Reducir movimiento, las animaciones se cambian por fundidos suaves. Por eso es un sudoku que también se puede jugar con daltonismo.
 
 ## Cómo la hice
 

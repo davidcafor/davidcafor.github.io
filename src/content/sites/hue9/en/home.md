@@ -3,8 +3,8 @@ app: hue9
 lang: en
 page: home
 path: apps/hue9
-title: Hue9 · Sudoku with colors
-description: Hue9 is Sudoku with nine colors instead of digits, for iPhone and iPad. Symbols, VoiceOver and calmer motion make sure color is never the only way to play.
+title: "Hue9: Color Sudoku for iPhone and iPad"
+description: "Hue9 is a color Sudoku for iPhone and iPad: nine colors instead of digits, a Daily Grid, a Zen mode and a Symbol Mode for color-blind players."
 tagline: Sudoku with nine colors instead of digits.
 image: ../../../../assets/sites/hue9.png
 imageAlt: A Hue9 board in Symbol Mode on an iPhone, nine colors each paired with its own shape.
@@ -23,11 +23,11 @@ facts:
     d: January 2026
 ---
 
-## What it is
+## What Hue9 is
 
-Hue9 is a Sudoku where each of the nine values is a color instead of a digit. Same rules, same logic, but the board reads like a pattern rather than a spreadsheet. There are four difficulties, a Daily Grid that everyone plays on the same day, and a Zen mode with no timer, no score and no mistakes counter.
+Hue9 is a color Sudoku: each of the nine values is a color instead of a digit. Same rules, same logic, but the board reads like a pattern rather than a spreadsheet. There are four difficulties, a Daily Grid that everyone plays on the same day, and a Zen mode with no timer, no score and no mistakes counter.
 
-Color is never the only way to play. Symbol Mode pairs every color with its own shape, VoiceOver reads each cell aloud with its row, column and notes, text grows with Dynamic Type, and Reduce Motion swaps animations for quiet fades.
+Color is never the only way to play. Symbol Mode pairs every color with its own shape, VoiceOver reads each cell aloud with its row, column and notes, text grows with Dynamic Type, and Reduce Motion swaps animations for quiet fades. That makes it a Sudoku you can also play with color blindness.
 
 ## How I made it
 

@@ -3,8 +3,8 @@ app: oraia
 lang: en
 page: home
 path: apps/oraia
-title: Oraia · A few quiet minutes of prayer
-description: Oraia is a quiet app for daily Christian prayer on iPhone. A prayer ready for you every day, the Rosary and the Stations of the Cross step by step, guided paths and a private prayer diary.
+title: "Oraia: Daily Prayer App with the Rosary and Stations of the Cross"
+description: "Oraia is a daily prayer app for iPhone: a prayer ready each day, the Rosary and the Stations of the Cross step by step, guided paths and a private prayer journal."
 tagline: A few quiet minutes of prayer each day.
 image: ../../../../assets/sites/oraia.png
 imageAlt: Oraia on an iPhone after a prayer, with the question of the day and a button to write in the diary.
@@ -23,9 +23,9 @@ facts:
     d: September 2026
 ---
 
-## What it is
+## What Oraia is
 
-Oraia makes a little room for prayer. You open it and today already has a prayer waiting, chosen for the time of day and the season of the year. You pray at your own pace, and you are done.
+Oraia is a daily prayer app that makes a little room for prayer. You open it and today already has a prayer waiting, chosen for the time of day and the season of the year. You pray at your own pace, and you are done.
 
 When you want more, the Rosary and the Stations of the Cross are explained and prayed step by step, short guided paths take a few minutes a day, and you can tell Oraia how you feel to find the right prayer for that moment. After praying, a private diary keeps what stayed with you. Your prayer history, intentions and diary stay on your iPhone.
 
