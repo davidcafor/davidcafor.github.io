@@ -19,7 +19,7 @@ const translated = siblings.some((p) => p.id === `${otherLang(lang)}/${slug}`);
 const alt = translated ? localePath(otherLang(lang), `/blog/${slug}/`) : localePath(otherLang(lang), '/blog/');
 const { title, description, pubDate, updatedDate, tags, sample, image, imageAlt } = post.data;
 // 1200 px JPEG for link previews: the original PNG is too heavy for social cards.
-const ogImage = image ? (await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 })).src : undefined;
+const ogImage = image ? `/og/${image.src.match(/([a-z0-9]+-(?:en|es))\./)?.[1]}.jpg` : undefined;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
 const jsonLd = {
