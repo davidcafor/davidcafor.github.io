@@ -6,17 +6,17 @@
 // src/content/sites/oraia/<lang>/home.md (page texts in frontmatter, support sections in the body),
 // privacy.md and terms.md (one "##" per section).
 import { getCollection, getEntry } from 'astro:content';
-import AppPage from '../../layouts/oraia/OraiaPage.astro';
-import LegalDoc from '../../components/LegalDoc.astro';
-import { sectionsOf, type SitePage } from '../../lib/sites';
-import { LANG_LABELS, ORAIA_LANGS } from '../../data/sites/langs';
+import AppPage from '../../../layouts/oraia/OraiaPage.astro';
+import LegalDoc from '../../../components/LegalDoc.astro';
+import { sectionsOf, type SitePage } from '../../../lib/sites';
+import { LANG_LABELS, ORAIA_LANGS } from '../../../data/sites/langs';
 
 // App Store page, once it is public.
 const APP_STORE: string | null = 'https://apps.apple.com/app/id6819606251';
 
 export async function getStaticPaths() {
   const pages = await getCollection('sites', ({ data }) => data.app === 'oraia');
-  return pages.map((entry) => ({ params: { path: entry.data.path.replace(/^oraia\/?/, '') || undefined }, props: { entry } }));
+  return pages.map((entry) => ({ params: { path: entry.data.path.replace(/^apps\/oraia\/?/, '') || undefined }, props: { entry } }));
 }
 
 const { entry } = Astro.props as { entry: SitePage };
@@ -26,7 +26,7 @@ const home = (await getEntry('sites', `oraia/${lang}/home`))!;
 const t = home.data.t as any;
 const titleOf = async (p: string) => ((await getEntry('sites', `oraia/${lang}/${p}`))!.data as any).heading as string;
 const d = { privacy: { title: await titleOf('privacy') }, terms: { title: await titleOf('terms') }, index: { title: (home.data as any).support.title } };
-const base = `/oraia/${lang === 'en' ? '' : `${lang}/`}`;
+const base = `/apps/oraia/${lang === 'en' ? '' : `${lang}/`}`;
 const nav = [
   { label: t.privacy, href: `${base}privacy/` },
   { label: t.terms, href: `${base}terms/` },

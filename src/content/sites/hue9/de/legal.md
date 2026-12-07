@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-hub
 lang: de
 page: legal
-path: hue9/de/legal
+path: apps/hue9/de/legal
 title: Hue9 Rechtliches
 description: Datenschutz, Bedingungen und Barrierefreiheit von Hue9.
 t:

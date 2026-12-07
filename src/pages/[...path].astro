@@ -1,22 +1,25 @@
 ---
-// Pages of the apps' own sites (Hue9, Rolo, Oruvi) from src/content/sites/**: each Markdown file
-// says the URL it is served at (`path`). Oraia has its own route in src/pages/oraia/.
-// Every URL follows /<app>/, /<app>/privacy/, /<app>/terms/, with other languages under /<app>/<lang>/.
+// App sites under /apps/<app>/ (Hue9 and Tomely; Oraia has its own route in src/pages/apps/oraia/),
+// built from src/content/sites/**: each Markdown file says the URL it is served at (`path`).
+// Every app follows /apps/<app>/, /apps/<app>/privacy/, /apps/<app>/terms/, with other
+// languages under /apps/<app>/<lang>/.
+// Also builds the redirects from old URLs: each page's previous address without "apps/", and
+// the list in src/data/sites/redirects.ts.
 import { getCollection } from 'astro:content';
 import Hue9Home from '../components/sites/Hue9Home.astro';
 import Hue9Legal from '../components/sites/Hue9Legal.astro';
-import RoloSite from '../components/sites/RoloSite.astro';
-import OruviSite from '../components/sites/OruviSite.astro';
 import TomelySite from '../components/sites/TomelySite.astro';
 import Redirect from '../components/sites/Redirect.astro';
 import { REDIRECTS } from '../data/sites/redirects';
-import type { SitePage } from '../lib/sites';
+import { urlOf, type SitePage } from '../lib/sites';
 
 export async function getStaticPaths() {
-  const pages = await getCollection('sites', ({ data }) => data.app !== 'oraia');
+  const all = await getCollection('sites');
+  const pages = all.filter(({ data }) => data.app !== 'oraia');
+  const moved = Object.fromEntries(all.map(({ data }) => [data.path.replace(/^apps\//, ''), urlOf(data.path)]));
   return [
     ...pages.map((entry) => ({ params: { path: entry.data.path }, props: { entry } })),
-    ...Object.entries(REDIRECTS).map(([path, to]) => ({ params: { path }, props: { to } })),
+    ...Object.entries({ ...moved, ...REDIRECTS }).map(([path, to]) => ({ params: { path }, props: { to } })),
   ];
 }
 
@@ -27,6 +30,4 @@ const kind = entry?.data.kind;
 {to && <Redirect to={to} />}
 {kind === 'hue9-home' && <Hue9Home entry={entry!} />}
 {(kind === 'hue9-hub' || kind === 'hue9-doc') && <Hue9Legal entry={entry!} />}
-{(kind === 'rolo-hub' || kind === 'rolo-doc') && <RoloSite entry={entry!} />}
-{(kind === 'oruvi-hub' || kind === 'oruvi-doc') && <OruviSite entry={entry!} />}
-{(kind === 'tomely-hub' || kind === 'tomely-doc') && <TomelySite entry={entry!} />}
+{kind === 'tomely' && <TomelySite entry={entry!} />}

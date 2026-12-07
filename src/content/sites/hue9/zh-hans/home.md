@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-home
 lang: zh-Hans
 page: home
-path: hue9/zh-hans
+path: apps/hue9/zh-hans
 title: Hue9 辅助功能 — 超越颜色的数独
 description: "了解 Hue9: Color Sudoku 的辅助功能，包括符号模式、VoiceOver、更大字体、增强对比度、深色模式和减弱动态效果。"
 t:

@@ -1334,8 +1334,83 @@ footer p {
   }
 }
 
+/* Dark theme: follows the system, or the light/dark switch in the site's top bar. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
+    & {
+      --ink: #f5f0e7;
+      --ink-soft: #c4beb4;
+      --paper: #1e1d1b;
+      --paper-deep: #272522;
+      --card: rgba(42, 40, 37, 0.84);
+      --line: rgba(255, 255, 255, 0.18);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.26);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 85% 7%, rgba(242, 118, 46, 0.12), transparent 26rem),
+        radial-gradient(circle at 8% 36%, rgba(59, 159, 164, 0.08), transparent 24rem),
+        var(--paper);
+    }
+
+    .site-header {
+      background: rgba(30, 29, 27, 0.86);
+    }
+
+    .language-switcher {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .button.primary {
+      color: #242422;
+      background: #f5f0e7;
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-art {
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.08), rgba(30, 29, 27, 0.08) 58%, transparent 76%);
+    }
+
+    .feature-symbols,
+    .feature-card,
+    .contact-section {
+      background: #2a2825;
+    }
+
+    .mini-board {
+      background:
+        linear-gradient(90deg, transparent 32.9%, var(--ink) 33%, var(--ink) 33.7%, transparent 33.8%, transparent 66.1%, var(--ink) 66.2%, var(--ink) 66.9%, transparent 67%),
+        linear-gradient(transparent 32.9%, var(--ink) 33%, var(--ink) 33.7%, transparent 33.8%, transparent 66.1%, var(--ink) 66.2%, var(--ink) 66.9%, transparent 67%),
+        rgba(255, 255, 255, 0.06);
+    }
+
+    .text-card,
+    .motion-card,
+    .contrast-card {
+      color: #242422;
+    }
+
+    .text-card { background: #d8c49e; }
+    .motion-card { background: #c9dfd9; }
+    .contrast-card { background: #c9c1e7; }
+
+    .text-card .feature-kicker,
+    .text-card > p:not(.feature-kicker),
+    .motion-card .feature-kicker,
+    .motion-card > p:not(.feature-kicker),
+    .contrast-card .feature-kicker,
+    .contrast-card > p:not(.feature-kicker) {
+      color: #514a42;
+    }
+  }
+}
+
+:root[data-theme='dark'] {
+  & {
     --ink: #f5f0e7;
     --ink-soft: #c4beb4;
     --paper: #1e1d1b;

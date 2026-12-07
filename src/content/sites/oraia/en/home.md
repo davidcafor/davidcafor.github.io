@@ -3,7 +3,7 @@ app: oraia
 kind: oraia
 lang: en
 page: home
-path: oraia
+path: apps/oraia
 title: Oraia — A few quiet minutes each day.
 description: Make a little room for prayer. Open the app, pray at your own pace, done. No browsing a library first. Today already has something ready for you.
 support:
@@ -97,8 +97,8 @@ For missing access, use Restore Purchases in the app and check that you are usin
 
 ## Your data
 
-Prayer history, intentions and journal entries remain on your device. You can erase them in Profile → Delete my data. This does not cancel a subscription. Read the [privacy policy](/oraia/privacy/) for details about purchases and service providers.
+Prayer history, intentions and journal entries remain on your device. You can erase them in Profile → Delete my data. This does not cancel a subscription. Read the [privacy policy](/apps/oraia/privacy/) for details about purchases and service providers.
 
 ## Legal information
 
-[Privacy policy](/oraia/privacy/) · [Terms and purchases](/oraia/terms/) · [Información en español](/oraia/es/)
+[Privacy policy](/apps/oraia/privacy/) · [Terms and purchases](/apps/oraia/terms/) · [Información en español](/apps/oraia/es/)

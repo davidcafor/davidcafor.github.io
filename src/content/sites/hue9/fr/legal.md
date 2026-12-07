@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-hub
 lang: fr
 page: legal
-path: hue9/fr/legal
+path: apps/hue9/fr/legal
 title: Mentions légales Hue9
 description: Confidentialité, conditions et accessibilité de Hue9.
 t:

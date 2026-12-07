@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: zh-Hans
 page: terms
-path: hue9/zh-hans/terms
+path: apps/hue9/zh-hans/terms
 title: Hue9 使用条款
 description: 适用于 Hue9、高级版购买及在线功能的条款。
 sections:

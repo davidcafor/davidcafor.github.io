@@ -8,8 +8,6 @@ pricing: "Free · Premium"
 order: 2
 featured: true
 category: "LifestyleApplication"
-site: "/oraia/"
-privacyUrl: "/oraia/privacy/"
 es:
   tagline: "Unos minutos de oración tranquila cada día."
   pricing: "Gratis · Premium"

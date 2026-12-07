@@ -3,7 +3,7 @@ app: oraia
 kind: oraia
 lang: es
 page: home
-path: oraia/es
+path: apps/oraia/es
 title: Oraia — Unos minutos de calma cada día.
 description: "Haz un pequeño espacio para la oración. Abre la app, reza a tu ritmo y listo. No necesitas buscar en la biblioteca: Hoy ya tiene una oración preparada para ti."
 support:
@@ -97,8 +97,8 @@ Si falta tu acceso, utiliza Restaurar compras en la app y comprueba que usas la 
 
 ## Tus datos
 
-El historial de oración, las intenciones y el diario permanecen en tu dispositivo. Puedes borrarlos en Perfil → Borrar mis datos. Esto no cancela una suscripción. Consulta la [política de privacidad](/oraia/es/privacy/) para conocer el tratamiento de las compras y los proveedores.
+El historial de oración, las intenciones y el diario permanecen en tu dispositivo. Puedes borrarlos en Perfil → Borrar mis datos. Esto no cancela una suscripción. Consulta la [política de privacidad](/apps/oraia/es/privacy/) para conocer el tratamiento de las compras y los proveedores.
 
 ## Información legal
 
-[Política de privacidad](/oraia/es/privacy/) · [Condiciones y compras](/oraia/es/terms/) · [Information in English](/oraia/)
+[Política de privacidad](/apps/oraia/es/privacy/) · [Condiciones y compras](/apps/oraia/es/terms/) · [Information in English](/apps/oraia/)

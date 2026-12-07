@@ -627,8 +627,34 @@ footer nav {
   }
 }
 
+/* Dark theme: follows the system, or the light/dark switch in the site's top bar. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
+    & {
+      --paper: #1e1d1b;
+      --paper-deep: #272522;
+      --ink: #f5f0e7;
+      --ink-soft: #c7c0b6;
+      --card: rgba(43, 40, 36, 0.78);
+      --line: rgba(255, 255, 255, 0.17);
+    }
+
+    .site-header {
+      background: rgba(30, 29, 27, 0.88);
+    }
+
+    #language-select {
+      background: #2b2926;
+    }
+
+    .document-notice {
+      background: rgba(59, 159, 164, 0.12);
+    }
+  }
+}
+
+:root[data-theme='dark'] {
+  & {
     --paper: #1e1d1b;
     --paper-deep: #272522;
     --ink: #f5f0e7;

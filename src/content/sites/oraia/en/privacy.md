@@ -3,7 +3,7 @@ app: oraia
 kind: oraia
 lang: en
 page: privacy
-path: oraia/privacy
+path: apps/oraia/privacy
 title: Privacy Policy · Oraia
 description: Oraia — Privacy Policy
 eyebrow: null
@@ -13,7 +13,7 @@ lead: "Last updated: 6 October 2026"
 
 ## Responsible developer and contact
 
-Oraia is provided by an independent developer based in Spain. For privacy questions, rights requests or support, [contact support](mailto:davidcafor@gmail.com?subject=Oraia%20Support). This policy covers the Oraia iPhone app. Public privacy and support information is also available at [davidcafor.github.io/oraia](https://davidcafor.github.io/oraia/).
+Oraia is provided by an independent developer based in Spain. For privacy questions, rights requests or support, [contact support](mailto:davidcafor@gmail.com?subject=Oraia%20Support). This policy covers the Oraia iPhone app. Public privacy and support information is also available at [davidcafor.github.io/apps/oraia](https://davidcafor.github.io/apps/oraia/).
 
 ## Your private prayer content
 

@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-hub
 lang: ja
 page: legal
-path: hue9/ja/legal
+path: apps/hue9/ja/legal
 title: Hue9 法的情報
 description: Hue9のプライバシー、利用規約、アクセシビリティ情報。
 t:

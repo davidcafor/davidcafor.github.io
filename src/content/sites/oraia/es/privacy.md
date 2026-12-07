@@ -3,7 +3,7 @@ app: oraia
 kind: oraia
 lang: es
 page: privacy
-path: oraia/es/privacy
+path: apps/oraia/es/privacy
 title: Política de privacidad · Oraia
 description: Oraia — Política de privacidad
 eyebrow: null
@@ -13,7 +13,7 @@ lead: "Última actualización: 6 de octubre de 2026"
 
 ## Responsable y contacto
 
-Oraia la ofrece un desarrollador independiente con sede en España. Para consultas de privacidad, ejercicio de derechos o soporte, [contacta con soporte](mailto:davidcafor@gmail.com?subject=Oraia%20Support). Esta política cubre la app Oraia para iPhone. La información pública de privacidad y soporte también está disponible en [davidcafor.github.io/oraia](https://davidcafor.github.io/oraia/).
+Oraia la ofrece un desarrollador independiente con sede en España. Para consultas de privacidad, ejercicio de derechos o soporte, [contacta con soporte](mailto:davidcafor@gmail.com?subject=Oraia%20Support). Esta política cubre la app Oraia para iPhone. La información pública de privacidad y soporte también está disponible en [davidcafor.github.io/apps/oraia](https://davidcafor.github.io/apps/oraia/).
 
 ## Tu contenido privado de oración
 

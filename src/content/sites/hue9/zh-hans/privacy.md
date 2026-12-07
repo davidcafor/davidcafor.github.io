@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: zh-Hans
 page: privacy
-path: hue9/zh-hans/privacy
+path: apps/hue9/zh-hans/privacy
 title: Hue9 隐私政策
 description: 了解 Hue9 如何处理游戏、购买、分析和排行榜数据。
 sections:

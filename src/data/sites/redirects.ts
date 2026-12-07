@@ -1,29 +1,28 @@
-// TEMPORARY: old URLs that now redirect to the new pages, so App Store Connect and published
-// app builds keep working while the links are updated. Delete an entry (or this whole list)
-// once nothing links to it. Keys are paths without the leading slash; ?lang= is passed on.
+// Old URLs that the apps, App Store Connect or earlier versions of the site link to. Each one is
+// a small page that sends the visitor on to the page's new home under /apps/<app>/.
+// Keys are paths without the leading slash; ?lang= and #anchors are passed on.
+//
+// Besides this list, every app page also answers at its previous address without "apps/"
+// (/hue9/privacy/ → /apps/hue9/privacy/, /oraia/ → /apps/oraia/, /tomely/terms/ → …): see
+// src/pages/[...path].astro. Delete entries once nothing links to them.
 export const REDIRECTS: Record<string, string> = {
   // Hue9 (the shipped build opens privacy.html and terms.html from Settings)
-  'hue9-legal/privacy.html': '/hue9/privacy/',
-  'hue9-legal/terms.html': '/hue9/terms/',
-  'hue9-legal/index.html': '/hue9/legal/',
-  'hue9-accessibility': '/hue9/',
+  'hue9-legal/privacy.html': '/apps/hue9/privacy/',
+  'hue9-legal/terms.html': '/apps/hue9/terms/',
+  'hue9-legal/index.html': '/apps/hue9/legal/',
+  'hue9-accessibility': '/apps/hue9/',
   // Oraia
-  'oraia-legal/index.html': '/oraia/',
-  'oraia-legal/index-es.html': '/oraia/es/',
-  'oraia-legal/privacy.html': '/oraia/privacy/',
-  'oraia-legal/privacy-es.html': '/oraia/es/privacy/',
-  'oraia-legal/terms.html': '/oraia/terms/',
-  'oraia-legal/terms-es.html': '/oraia/es/terms/',
-  // Rolo
-  'rolo-legal/index.html': '/rolo/',
-  'rolo-legal/index-es.html': '/rolo/es/',
-  'rolo-legal/privacy.html': '/rolo/privacy/',
-  'rolo-legal/privacy-es.html': '/rolo/es/privacy/',
-  'rolo-legal/terms.html': '/rolo/terms/',
-  'rolo-legal/terms-es.html': '/rolo/es/terms/',
-  // Oruvi
-  'oruvi-legal/index.html': '/oruvi/',
-  'oruvi-legal/index-es.html': '/oruvi/es/',
-  'oruvi-legal/privacy.html': '/oruvi/privacy/',
-  'oruvi-legal/privacy-es.html': '/oruvi/es/privacy/',
+  'oraia-legal/index.html': '/apps/oraia/',
+  'oraia-legal/index-es.html': '/apps/oraia/es/',
+  'oraia-legal/privacy.html': '/apps/oraia/privacy/',
+  'oraia-legal/privacy-es.html': '/apps/oraia/es/privacy/',
+  'oraia-legal/terms.html': '/apps/oraia/terms/',
+  'oraia-legal/terms-es.html': '/apps/oraia/es/terms/',
+  // Tomely (first legal pages, December 2026)
+  'tomely-legal/index.html': '/apps/tomely/',
+  'tomely-legal/index-es.html': '/apps/tomely/es/',
+  'tomely-legal/privacy.html': '/apps/tomely/privacy/',
+  'tomely-legal/privacy-es.html': '/apps/tomely/es/privacy/',
+  'tomely-legal/terms.html': '/apps/tomely/terms/',
+  'tomely-legal/terms-es.html': '/apps/tomely/es/terms/',
 };

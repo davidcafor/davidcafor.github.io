@@ -1,16 +1,19 @@
 ---
-// Page shell of Oraia's site (/oraia): terminal-style header with the app nav, language picker and theme toggle.
+// Page shell of Oraia's site (/apps/oraia): the portfolio's top menu, then Oraia's own bar with
+// its nav and language picker, and Oraia's look below.
 import '@fontsource-variable/jetbrains-mono';
 import '../../styles/oraia-base.css';
-import ThemeToggle from '../../components/oraia/ThemeToggle.astro';
+import AppBar from '../../components/sites/AppBar.astro';
 import { site } from '../../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   lang?: string;
-  /** Path shown after ~/davidcafor in the header, e.g. "/hue9". */
-  crumb?: string;
+  /** The app's overview in this language, linked from the app's name. */
+  home?: string;
+  /** Same page in the other of English/Spanish, for the top menu's switch. */
+  alt?: string;
   /** Pages in other languages, for hreflang links. */
   alternates?: { lang: string; href: string }[];
   /** Accent colours for pages that carry an app's own brand. */
@@ -22,7 +25,7 @@ interface Props {
 }
 
 const { title = 'Oraia', description = site.role, lang = 'en', alternates = [], accent, skin, owner = 'Oraia' } = Astro.props;
-const crumb = Astro.props.crumb ?? '';
+const { home = '/apps/oraia/', alt } = Astro.props;
 ---
 
 <!doctype html>
@@ -47,11 +50,11 @@ const crumb = Astro.props.crumb ?? '';
     </script>
   </head>
   <body>
+    <AppBar lang={lang} alt={alt} />
     <header class="wrap top">
-      <a href="/" class="mono home"><span class="prompt">~/</span>{site.handle}{crumb}</a>
+      <a href={home} class="mono home"><span class="prompt">~/</span>{owner.toLowerCase()}</a>
       <nav class="mono">
         <slot name="nav" />
-        <ThemeToggle />
       </nav>
     </header>
     <main class="wrap">

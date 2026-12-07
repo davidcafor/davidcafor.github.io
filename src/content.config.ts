@@ -16,12 +16,6 @@ const apps = defineCollection({
       pricing: z.string().optional(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
-      /** App with its own site already (e.g. /hue9): the card links there, and no /apps/[slug] page is built. */
-      site: z.string().optional(),
-      /** Existing privacy URL the app links to. Must never change. */
-      privacyUrl: z.string().optional(),
-      /** Inline policy, used to build /apps/[slug]/privacy for apps without their own site. */
-      privacyPolicy: z.string().optional(),
       /** Shown as "Secret app": no name, icon or links on the page. */
       secret: z.boolean().default(false),
       /** For a secret app with an icon: what hides it. */
@@ -46,14 +40,14 @@ const blog = defineCollection({
   }),
 });
 
-// Pages of each app's own site (/hue9, /hue9-legal, /oraia, /rolo-legal, /oruvi-legal).
+// Pages of each app's own site under /apps/<app>/ (Hue9, Oraia, Tomely).
 // One Markdown file per page and language: `path` is the exact URL it is served at, the
 // frontmatter holds the page's short texts and the body holds long sections (## per section).
 const sites = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/sites' }),
   schema: z
     .object({
-      app: z.enum(['hue9', 'oraia', 'rolo', 'oruvi', 'tomely']),
+      app: z.enum(['hue9', 'oraia', 'tomely']),
       kind: z.string(),
       lang: z.string(),
       /** Same value in every language of a page, to link translations. */

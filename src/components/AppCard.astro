@@ -11,11 +11,11 @@ interface Props {
 
 const { app, lang = 'en' } = Astro.props;
 const ui = t(lang);
-const { name, icon, platform, site, appStoreUrl, privacyUrl, secret, cover } = app.data;
+const { name, icon, platform, appStoreUrl, secret, cover } = app.data;
 const tagline = (lang === 'es' && app.data.es?.tagline) || app.data.tagline;
 const pricing = (lang === 'es' && app.data.es?.pricing) || app.data.pricing;
-// Apps with their own site link there; the rest get /apps/[slug].
-const href = secret ? null : (site ?? `/apps/${app.id}/`);
+// Every public app has its own site at /apps/<id>/ (Spanish under /apps/<id>/es/).
+const href = secret ? null : `/apps/${app.id}/${lang === 'es' ? 'es/' : ''}`;
 ---
 
 <article class:list={['card', { secret }]} data-spot>
@@ -48,7 +48,7 @@ const href = secret ? null : (site ?? `/apps/${app.id}/`);
       !secret && (
         <p class="links">
           {appStoreUrl ? <a href={appStoreUrl} target="_blank" rel="noopener">{ui.appStore} ↗</a> : <span class="badge">{ui.comingSoon}</span>}
-          {privacyUrl && <a href={privacyUrl}>{ui.privacy}</a>}
+          <a href={`${href}privacy/`}>{ui.privacy}</a>
         </p>
       )
     }

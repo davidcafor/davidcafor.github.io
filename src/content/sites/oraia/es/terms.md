@@ -3,7 +3,7 @@ app: oraia
 kind: oraia
 lang: es
 page: terms
-path: oraia/es/terms
+path: apps/oraia/es/terms
 title: Condiciones y compras · Oraia
 description: Oraia — Condiciones y compras
 eyebrow: null
@@ -31,4 +31,4 @@ Oraia es una ayuda para la oración. Las adaptaciones se identifican en la app y
 
 ## Contacto y privacidad
 
-Desarrollador: un desarrollador independiente con sede en España. [Contactar con soporte](mailto:davidcafor@gmail.com?subject=Oraia%20Support). Consulta la [política de privacidad](/oraia/es/privacy/).
+Desarrollador: un desarrollador independiente con sede en España. [Contactar con soporte](mailto:davidcafor@gmail.com?subject=Oraia%20Support). Consulta la [política de privacidad](/apps/oraia/es/privacy/).

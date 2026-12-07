@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: ja
 page: privacy
-path: hue9/ja/privacy
+path: apps/hue9/ja/privacy
 title: Hue9 プライバシーポリシー
 description: Hue9がゲーム、購入、分析、ランキングのデータをどのように扱うかをご確認ください。
 sections:

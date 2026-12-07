@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-home
 lang: ja
 page: home
-path: hue9/ja
+path: apps/hue9/ja
 title: Hue9のアクセシビリティ — 色を超えた数独
 description: "シンボルモード、VoiceOver、さらに大きな文字、コントラストを上げる、ダークモード、視差効果を減らすなど、Hue9: Color Sudokuのアクセシビリティ機能をご紹介します。"
 t:

@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: en
 page: privacy
-path: hue9/privacy
+path: apps/hue9/privacy
 title: Hue9 Privacy Policy
 description: Learn how Hue9 handles gameplay, purchase, analytics and leaderboard data.
 sections:

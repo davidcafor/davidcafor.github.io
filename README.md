@@ -14,18 +14,19 @@ npm run build    # output in dist/
 - **Blog:** `src/content/blog/*.md`. Posts with `sample: true` are placeholders; delete them when real posts exist. RSS at `/rss.xml`.
 - **App sites:** `src/content/sites/<app>/<lang>/<page>.md`. The frontmatter holds the page's short texts and `path` (the exact URL it is served at); the body holds the long sections, one `##` per section.
 
-## App site URLs
+## App sites
 
-Every app follows the same pattern, with other languages under `/<app>/<lang>/`:
+Every app lives under `/apps/<app>/`, with the site's top menu (home, apps, blog, EN/ES, theme) above the app's own design. Other languages go under `/apps/<app>/<lang>/`.
 
-| App | Overview / support | Privacy | Terms | Other |
+| App | Overview / support | Privacy | Terms | Languages |
 | --- | --- | --- | --- | --- |
-| Hue9 | `/hue9/` | `/hue9/privacy/` | `/hue9/terms/` | `/hue9/legal/` (de, es, fr, ja, zh-hans) |
-| Oraia | `/oraia/` | `/oraia/privacy/` | `/oraia/terms/` | es |
-| Rolo | `/rolo/` | `/rolo/privacy/` | `/rolo/terms/` | es |
-| Oruvi | `/oruvi/` | `/oruvi/privacy/` | (Apple EULA) | es |
+| Hue9 | `/apps/hue9/` | `/apps/hue9/privacy/` | `/apps/hue9/terms/` | en, es, de, fr, ja, zh-hans (+ `/apps/hue9/legal/`) |
+| Oraia | `/apps/oraia/` | `/apps/oraia/privacy/` | `/apps/oraia/terms/` | en, es |
+| Tomely | `/apps/tomely/` | `/apps/tomely/privacy/` | `/apps/tomely/terms/` | en, es |
 
-Each site keeps its own design: templates in `src/components/sites/` (Oraia: `src/pages/oraia/`), styles in `src/styles/sites-*.css`. Old URLs (`/hue9-legal`, `/hue9-accessibility`, `/oraia-legal`, `/rolo-legal`, `/oruvi-legal`) temporarily redirect to the new ones; the list is in `src/data/sites/redirects.ts`. Delete entries once nothing links to them.
+Each app keeps its own look: templates in `src/components/sites/` (Oraia: `src/pages/apps/oraia/`), styles in `src/styles/sites-*.css`, loaded with `?url` so they never leak into other pages. The top menu is `src/components/sites/AppBar.astro`.
+
+Old URLs keep working as redirects: every page's previous address without `apps/` (`/hue9/privacy/`, `/oraia/`, `/tomely/terms/`…) and the list in `src/data/sites/redirects.ts` (`/hue9-legal/privacy.html`, `/hue9-accessibility/`, `/oraia-legal/…`, `/tomely-legal/…`), which the published apps and App Store Connect link to.
 
 ## Other
 
