@@ -6,7 +6,7 @@ path: apps/oraia
 title: "Oraia: Daily Prayer App with the Rosary and Stations of the Cross"
 description: "Oraia is a daily prayer app for iPhone: a prayer ready each day, the Rosary and the Stations of the Cross step by step, guided paths and a private prayer journal."
 tagline: A few quiet minutes of prayer each day.
-image: ../../../../assets/sites/oraia.png
+image: ../../../../assets/sites/oraia-en.png
 imageAlt: The Today screen of Oraia on a tilted iPhone, with the morning prayer card and a Start button.
 facts:
   - t: Prayers

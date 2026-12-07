@@ -6,7 +6,7 @@ path: apps/hue9/es
 title: "Hue9: Sudoku de colores para iPhone y iPad"
 description: "Hue9 es un sudoku de colores para iPhone y iPad: nueve colores en vez de números, reto diario, modo zen y un modo símbolos para jugar con daltonismo."
 tagline: Sudoku con nueve colores en lugar de números.
-image: ../../../../assets/sites/hue9.png
+image: ../../../../assets/sites/hue9-es.png
 imageAlt: Un tablero de Hue9 en modo símbolos en un iPhone inclinado, con nueve colores y una forma distinta para cada uno.
 facts:
   - t: Colores y formas

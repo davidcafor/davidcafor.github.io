@@ -4,8 +4,8 @@ lang: en
 page: home
 path: apps/tomely
 hidden: true
-image: ../../../../assets/sites/tomely.png
-imageAlt: The Tomely launch screen on a tilted iPhone, with book covers around the wordmark.
+image: ../../../../assets/sites/tomely-en.png
+imageAlt: The Reading screen of Tomely on a tilted iPhone, with the book in progress, page 312 of 544, and a Start reading button.
 title: Tomely · Reading timer for your books
 description: Tomely is a reading timer for iPhone. Start and stop a reading session with one tap, from Siri, the Lock Screen or a widget, and see how much you read.
 tagline: Start and stop reading with one tap.

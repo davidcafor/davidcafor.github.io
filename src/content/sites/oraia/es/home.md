@@ -6,7 +6,7 @@ path: apps/oraia/es
 title: "Oraia: app para rezar cada día, con el Rosario y el Via Crucis"
 description: "Oraia es una app para rezar cada día en iPhone: una oración diaria, el Rosario y el Via Crucis paso a paso, caminos guiados y un diario de oración privado."
 tagline: Unos minutos de oración tranquila cada día.
-image: ../../../../assets/sites/oraia.png
+image: ../../../../assets/sites/oraia-es.png
 imageAlt: La pantalla de inicio de Oraia en un iPhone inclinado, con la tarjeta de la oración de la mañana y un botón para comenzar.
 facts:
   - t: Oraciones

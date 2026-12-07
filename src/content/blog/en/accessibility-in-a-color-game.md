@@ -4,7 +4,7 @@ description: "How Hue9 stays playable when color is the whole game: a three-stat
 pubDate: 2026-11-18
 updatedDate: 2026-12-06
 tags: ["Accessibility", "SwiftUI", "Hue9", "iOS"]
-image: ../../../assets/sites/hue9.png
+image: ../../../assets/sites/hue9-en.png
 imageAlt: A Hue9 board in Symbol Mode on an iPhone, nine colors each paired with its own shape.
 ---
 **In short:** Hue9 replaces the digits of a Sudoku with nine colors. If color carries all the information, color can never be the only channel. This is how that rule turned into code: a three-state setting, a handful of SwiftUI environment values, one function that describes each cell to VoiceOver, and tests that fail when someone breaks it.
