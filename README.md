@@ -26,7 +26,7 @@ Every app lives under `/apps/<app>/`, with the site's top menu (home, apps, blog
 
 Each app keeps its own look: templates in `src/components/sites/` (Oraia: `src/pages/apps/oraia/`), styles in `src/styles/sites-*.css`, loaded with `?url` so they never leak into other pages. The top menu is `src/components/sites/AppBar.astro`.
 
-Old URLs keep working as redirects: every page's previous address without `apps/` (`/hue9/privacy/`, `/oraia/`, `/tomely/terms/`…) and the list in `src/data/sites/redirects.ts` (`/hue9-legal/privacy.html`, `/hue9-accessibility/`, `/oraia-legal/…`, `/tomely-legal/…`), which the published apps and App Store Connect link to.
+Old URLs of the published apps keep working as redirects: every Hue9 and Oraia page's previous address without `apps/` (`/hue9/privacy/`, `/oraia/`…) and the list in `src/data/sites/redirects.ts` (`/hue9-legal/privacy.html`, `/hue9-accessibility/`, `/oraia-legal/…`), which the apps and App Store Connect link to. Tomely is new and only has its `/apps/tomely/` URLs.
 
 ## Other
 
