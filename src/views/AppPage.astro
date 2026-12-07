@@ -125,7 +125,7 @@ if (!hidden && app && !app.data.secret) {
                 {l.appStore} ↗
               </a>
             ) : (
-              <span class="badge">{l.soon}</span>
+              !hidden && <span class="badge">{l.soon}</span>
             )}
             {href('privacy') && <a href={href('privacy')}>{l.privacy}</a>}
             {href('terms') && <a href={href('terms')}>{l.terms}</a>}
