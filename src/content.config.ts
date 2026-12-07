@@ -40,24 +40,34 @@ const blog = defineCollection({
   }),
 });
 
-// Pages of each app's own site under /apps/<app>/ (Hue9, Oraia, Tomely).
-// One Markdown file per page and language: `path` is the exact URL it is served at, the
-// frontmatter holds the page's short texts and the body holds long sections (## per section).
+// Pages of each app's site under /apps/<app>/: the overview (home.md), privacy.md and terms.md,
+// one file per language in src/content/sites/<app>/<lang>/. `path` is the URL it is served at.
+// The body is plain Markdown, one "##" per section.
+const item = z.object({ t: z.string(), d: z.string() });
 const sites = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/sites' }),
-  schema: z
-    .object({
+  schema: ({ image }) =>
+    z.object({
       app: z.enum(['hue9', 'oraia', 'tomely']),
-      kind: z.string(),
       lang: z.string(),
-      /** Same value in every language of a page, to link translations. */
-      page: z.string(),
-      /** URL path without leading slash; a path ending in .html is written as that file. */
+      page: z.enum(['home', 'privacy', 'terms']),
       path: z.string(),
       title: z.string(),
       description: z.string(),
-    })
-    .passthrough(),
+      /** Not linked anywhere and kept out of search engines (an app that is still secret). */
+      hidden: z.boolean().default(false),
+      // Overview
+      tagline: z.string().optional(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      facts: z.array(item).default([]),
+      // Privacy and terms
+      heading: z.string().optional(),
+      lead: z.string().optional(),
+      intro: z.string().optional(),
+      summary: z.array(item).default([]),
+      notice: z.string().optional(),
+    }),
 });
 
 // The "about me" text on the home page, one file per language (en.md, es.md). In the body,

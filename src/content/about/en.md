@@ -15,16 +15,11 @@ pills:
     text: A prayer ready for you every day, the Rosary and the Stations of the Cross step by step, guided paths and a private prayer diary.
     href: https://apps.apple.com/app/id6819606251
     hrefLabel: App Store ↗
-  tomely:
-    title: Tomely
-    text: A reading timer and library. Start and stop with one tap, from Siri, the Lock Screen or a widget. Coming soon to the App Store.
-    href: /apps/tomely/
-    hrefLabel: See it
   secret:
-    title: Secret app
-    text: One more app, still behind the mist. Its name gets shuffled on the apps page. Try clicking it.
+    title: Secret apps
+    text: Two more apps, still behind the mist. Their names get shuffled on the apps page. Try clicking one.
     href: /apps/
-    hrefLabel: See it
+    hrefLabel: See them
   access:
     title: Accessibility
     text: A second channel for anything that carries meaning. Symbols next to colors, real VoiceOver labels, motion that respects your settings.
@@ -37,6 +32,6 @@ pills:
 
 Hi! I make apps for a living, for fun, and sometimes at hours I really should not, from [A Coruña](pill:coruna), where it rains just enough to remove any excuse for going out.
 
-I like small ideas done properly. [Hue9](pill:hue9) turns Sudoku into a game of colors, [Oraia](pill:oraia) is a quiet corner for daily prayer, [Tomely](pill:tomely) keeps the time while you read, and [one more](pill:secret) is cooking behind the fog.
+I like small ideas done properly. [Hue9](pill:hue9) turns Sudoku into a game of colors, [Oraia](pill:oraia) is a quiet corner for daily prayer, and [a couple more](pill:secret) are cooking behind the fog.
 
 I'm a bit obsessive about [accessibility](pill:access) and about apps that do not shout for your attention. When I figure something out the hard way, I write it down on [the blog](pill:blog) so you do not have to.

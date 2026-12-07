@@ -15,16 +15,11 @@ pills:
     text: Una oración lista cada día, el Rosario y el Via Crucis paso a paso, caminos guiados y un diario de oración privado.
     href: https://apps.apple.com/app/id6819606251
     hrefLabel: App Store ↗
-  tomely:
-    title: Tomely
-    text: Un cronómetro de lectura y una biblioteca. Empieza y para con un toque, desde Siri, la pantalla de bloqueo o un widget. Muy pronto en el App Store.
-    href: /apps/tomely/es/
-    hrefLabel: Verla
   secret:
-    title: App secreta
-    text: Una app más, todavía tras la niebla. Su nombre aparece desordenado en la página de apps. Prueba a pulsarlo.
+    title: Apps secretas
+    text: Dos apps más, todavía tras la niebla. Sus nombres aparecen desordenados en la página de apps. Prueba a pulsar uno.
     href: /es/apps/
-    hrefLabel: Verla
+    hrefLabel: Verlas
   access:
     title: Accesibilidad
     text: Un segundo canal para todo lo que transmite significado. Símbolos junto a los colores, etiquetas reales de VoiceOver, movimiento que respeta tus ajustes.
@@ -37,6 +32,6 @@ pills:
 
 ¡Hola! Hago apps para ganarme la vida, por gusto y, a veces, a horas a las que no debería, desde [A Coruña](pill:coruna), donde llueve lo justo para quitarte cualquier excusa para salir.
 
-Me gustan las ideas pequeñas bien hechas. [Hue9](pill:hue9) convierte el Sudoku en un juego de colores, [Oraia](pill:oraia) es un rincón tranquilo para la oración diaria, [Tomely](pill:tomely) lleva el tiempo mientras lees, y [una más](pill:secret) se está cocinando detrás de la niebla.
+Me gustan las ideas pequeñas bien hechas. [Hue9](pill:hue9) convierte el Sudoku en un juego de colores, [Oraia](pill:oraia) es un rincón tranquilo para la oración diaria, y [un par más](pill:secret) se están cocinando detrás de la niebla.
 
 Soy un poco maniático con la [accesibilidad](pill:access) y con las apps que no te gritan para llamar tu atención. Cuando averiguo algo por las malas, lo apunto en [el blog](pill:blog) para que tú no tengas que hacerlo.

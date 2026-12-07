@@ -1,14 +1,12 @@
 ---
 app: oraia
-kind: oraia
 lang: en
 page: terms
 path: apps/oraia/terms
 title: Terms and purchases · Oraia
 description: Oraia — Terms and purchases
-eyebrow: null
 heading: Terms and purchases
-lead: "Last updated: 6 October 2026"
+lead: 'Last updated: 6 October 2026'
 ---
 
 ## App licence

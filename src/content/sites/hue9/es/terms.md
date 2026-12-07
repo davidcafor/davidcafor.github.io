@@ -1,46 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: es
 page: terms
 path: apps/hue9/es/terms
 title: Términos de uso de Hue9
 description: Términos que regulan Hue9, la compra prémium y sus funciones en línea.
-sections:
-  - id: agreement
-    toc: Acuerdo
-  - id: license
-    toc: Licencia
-  - id: premium
-    toc: Compra prémium
-  - id: rankings
-    toc: Juego y clasificaciones
-  - id: availability
-    toc: Disponibilidad y actualizaciones
-  - id: use
-    toc: Uso aceptable
-  - id: services
-    toc: Servicios de terceros
-  - id: liability
-    toc: Garantías y responsabilidad
-  - id: termination
-    toc: Terminación
-  - id: changes
-    toc: Términos legales y contacto
-t:
-  heroEyebrow: Hue9 · Términos
-  heroTitle: Términos,<br>sin letra pequeña.
-  heroIntro: Las reglas para usar Hue9, comprar prémium y participar en sus retos en línea, escritas para entenderse.
-  updated: Última actualización · 31 de julio de 2026
-  oneTime: Prémium es una compra única
-  applies: Aplicable a Hue9 para iPhone y iPad
-  summary1Title: Licencia, no venta.
-  summary1Body: Hue9 es para tu uso personal y no comercial conforme a estos términos y los de Apple.
-  summary2Title: Una compra. Sin suscripción.
-  summary2Body: Apple procesa la compra prémium opcional y los reembolsos que correspondan.
-  summary3Title: Juega limpio.
-  summary3Body: Los retos y clasificaciones dependen del juego honesto y de los servicios en línea.
-  notice: Estos términos complementan el EULA estándar de Apple. Tus derechos obligatorios como consumidor siguen vigentes.
+heading: Términos, sin letra pequeña.
+lead: Última actualización · 31 de julio de 2026
+intro: Las reglas para usar Hue9, comprar prémium y participar en sus retos en línea, escritas para entenderse.
+summary:
+- t: Licencia, no venta.
+  d: Hue9 es para tu uso personal y no comercial conforme a estos términos y los de Apple.
+- t: Una compra. Sin suscripción.
+  d: Apple procesa la compra prémium opcional y los reembolsos que correspondan.
+- t: Juega limpio.
+  d: Los retos y clasificaciones dependen del juego honesto y de los servicios en línea.
+notice: Estos términos complementan el EULA estándar de Apple. Tus derechos obligatorios como consumidor siguen vigentes.
 ---
 
 ## Acuerdo y capacidad

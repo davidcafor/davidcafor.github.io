@@ -1,46 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: zh-Hans
 page: terms
 path: apps/hue9/zh-hans/terms
 title: Hue9 使用条款
 description: 适用于 Hue9、高级版购买及在线功能的条款。
-sections:
-  - id: agreement
-    toc: 同意
-  - id: license
-    toc: 许可
-  - id: premium
-    toc: 高级版购买
-  - id: rankings
-    toc: 游戏与排行榜
-  - id: availability
-    toc: 可用性与更新
-  - id: use
-    toc: 可接受的使用
-  - id: services
-    toc: 第三方服务
-  - id: liability
-    toc: 保证与责任
-  - id: termination
-    toc: 终止
-  - id: changes
-    toc: 适用条款与联系
-t:
-  heroEyebrow: Hue9 · 条款
-  heroTitle: 条款，<br>清楚说明。
-  heroIntro: 以易于理解的方式说明使用 Hue9、购买高级版和参与在线挑战的规则。
-  updated: 最后更新 · 2026年7月31日
-  oneTime: 高级版为一次性购买
-  applies: 适用于 iPhone 和 iPad 版 Hue9
-  summary1Title: 许可使用，并非出售。
-  summary1Body: Hue9 仅供您根据本条款及 Apple 适用条款进行个人、非商业使用。
-  summary2Title: 一次购买，无需订阅。
-  summary2Body: 可选高级版购买及符合条件的退款由 Apple 处理。
-  summary3Title: 公平游戏。
-  summary3Body: 挑战和排行榜取决于诚实游戏及在线服务的可用性。
-  notice: 本条款是 Apple 标准最终用户许可协议的补充。您所在地区的强制性消费者权利仍然适用。
+heading: 条款，清楚说明。
+lead: 最后更新 · 2026年7月31日
+intro: 以易于理解的方式说明使用 Hue9、购买高级版和参与在线挑战的规则。
+summary:
+- t: 许可使用，并非出售。
+  d: Hue9 仅供您根据本条款及 Apple 适用条款进行个人、非商业使用。
+- t: 一次购买，无需订阅。
+  d: 可选高级版购买及符合条件的退款由 Apple 处理。
+- t: 公平游戏。
+  d: 挑战和排行榜取决于诚实游戏及在线服务的可用性。
+notice: 本条款是 Apple 标准最终用户许可协议的补充。您所在地区的强制性消费者权利仍然适用。
 ---
 
 ## 同意与使用资格

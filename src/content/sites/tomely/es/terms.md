@@ -1,13 +1,13 @@
 ---
 app: tomely
-kind: tomely
 lang: es
 page: terms
 path: apps/tomely/es/terms
 title: Condiciones de uso · Tomely
 description: Las condiciones para usar Tomely y comprar Tomely Pro.
+hidden: true
 heading: Condiciones de uso
-lead: "Última actualización: 7 de diciembre de 2026"
+lead: 'Última actualización: 7 de diciembre de 2026'
 ---
 
 ## Sobre estas condiciones

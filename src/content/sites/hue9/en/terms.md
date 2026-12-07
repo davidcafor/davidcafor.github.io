@@ -1,46 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: en
 page: terms
 path: apps/hue9/terms
 title: Hue9 Terms of Use
 description: The terms that govern use of Hue9, its premium purchase and online features.
-sections:
-  - id: agreement
-    toc: Agreement
-  - id: license
-    toc: License
-  - id: premium
-    toc: Premium purchase
-  - id: rankings
-    toc: Gameplay and rankings
-  - id: availability
-    toc: Availability and updates
-  - id: use
-    toc: Acceptable use
-  - id: services
-    toc: Third-party services
-  - id: liability
-    toc: Warranties and liability
-  - id: termination
-    toc: Termination
-  - id: changes
-    toc: Legal terms and contact
-t:
-  heroEyebrow: Hue9 · Terms
-  heroTitle: Terms,<br>clearly stated.
-  heroIntro: The rules for using Hue9, buying premium and taking part in its online challenges—written to be understood.
-  updated: Last updated · 31 July 2026
-  oneTime: Premium is a one-time purchase
-  applies: Applies to Hue9 for iPhone and iPad
-  summary1Title: Licensed, not sold.
-  summary1Body: Hue9 is for your personal, non-commercial use under these terms and Apple’s applicable terms.
-  summary2Title: One purchase. No subscription.
-  summary2Body: Apple processes the optional premium purchase and any eligible refund.
-  summary3Title: Play fair.
-  summary3Body: Challenges and rankings depend on honest play and the availability of online services.
-  notice: These terms complement Apple’s Standard EULA. Mandatory consumer rights in your country continue to apply.
+heading: Terms, clearly stated.
+lead: Last updated · 31 July 2026
+intro: The rules for using Hue9, buying premium and taking part in its online challenges—written to be understood.
+summary:
+- t: Licensed, not sold.
+  d: Hue9 is for your personal, non-commercial use under these terms and Apple’s applicable terms.
+- t: One purchase. No subscription.
+  d: Apple processes the optional premium purchase and any eligible refund.
+- t: Play fair.
+  d: Challenges and rankings depend on honest play and the availability of online services.
+notice: These terms complement Apple’s Standard EULA. Mandatory consumer rights in your country continue to apply.
 ---
 
 ## Agreement and eligibility

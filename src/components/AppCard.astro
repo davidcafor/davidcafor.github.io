@@ -48,7 +48,6 @@ const href = secret ? null : `/apps/${app.id}/${lang === 'es' ? 'es/' : ''}`;
       !secret && (
         <p class="links">
           {appStoreUrl ? <a href={appStoreUrl} target="_blank" rel="noopener">{ui.appStore} ↗</a> : <span class="badge">{ui.comingSoon}</span>}
-          <a href={`${href}privacy/`}>{ui.privacy}</a>
         </p>
       )
     }

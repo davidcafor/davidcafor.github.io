@@ -1,44 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: ja
 page: privacy
 path: apps/hue9/ja/privacy
 title: Hue9 プライバシーポリシー
 description: Hue9がゲーム、購入、分析、ランキングのデータをどのように扱うかをご確認ください。
-sections:
-  - id: data
-    toc: 処理するデータ
-  - id: storage
-    toc: 保存先と提供者
-  - id: use
-    toc: 利用目的
-  - id: sharing
-    toc: 共有
-  - id: analytics
-    toc: 分析とトラッキング
-  - id: retention
-    toc: 保持と削除
-  - id: choices
-    toc: 選択肢と権利
-  - id: children
-    toc: 子ども
-  - id: changes
-    toc: 変更と連絡先
-t:
-  heroEyebrow: Hue9 · プライバシー
-  heroTitle: プライバシーを、<br>見えるかたちに。
-  heroIntro: Hue9が扱うデータ、その必要性、保存先、そして利用者が選べることを明確に説明します。
-  updated: 最終更新 · 2026年7月31日
-  noTracking: アプリをまたぐトラッキングなし
-  applies: iPhone・iPad版Hue9に適用
-  summary1Title: データを販売しません。
-  summary1Body: Hue9は個人データを販売せず、第三者広告にも使用しません。
-  summary2Title: 進行状況を役立てます。
-  summary2Body: 進行状況は端末に保存され、iCloudで同期できます。オンライン結果はチャレンジとランキングに使用されます。
-  summary3Title: 分析でアプリを改善します。
-  summary3Body: 操作状況と技術情報は、信頼性や機能利用の把握に使用します。トラッキングには使用しません。
-  notice: 本ポリシーはApp Storeで提供中のHue9の現行バージョンにおける取扱いを示します。Appleおよび第三者サービスは各自の方針に基づいてデータを処理する場合があります。
+heading: プライバシーを、見えるかたちに。
+lead: 最終更新 · 2026年7月31日
+intro: Hue9が扱うデータ、その必要性、保存先、そして利用者が選べることを明確に説明します。
+summary:
+- t: データを販売しません。
+  d: Hue9は個人データを販売せず、第三者広告にも使用しません。
+- t: 進行状況を役立てます。
+  d: 進行状況は端末に保存され、iCloudで同期できます。オンライン結果はチャレンジとランキングに使用されます。
+- t: 分析でアプリを改善します。
+  d: 操作状況と技術情報は、信頼性や機能利用の把握に使用します。トラッキングには使用しません。
+notice: 本ポリシーはApp Storeで提供中のHue9の現行バージョンにおける取扱いを示します。Appleおよび第三者サービスは各自の方針に基づいてデータを処理する場合があります。
 ---
 
 ## Hue9が処理するデータ
@@ -58,7 +35,7 @@ t:
 - **RevenueCat：**購入レシート、取引情報、Premium権利状態。
 - **Apple Game Center：**使用時の認証、スコア送信、ランキング。
 
-<div class="provider-links"><a href="https://policies.google.com/privacy?hl=ja">Googleプライバシー</a> <a href="https://www.revenuecat.com/privacy-policy">RevenueCatプライバシー</a> <a href="https://www.apple.com/jp/legal/privacy/">Appleプライバシー</a></div>
+[Googleプライバシー](https://policies.google.com/privacy?hl=ja) · [RevenueCatプライバシー](https://www.revenuecat.com/privacy-policy) · [Appleプライバシー](https://www.apple.com/jp/legal/privacy/)
 
 ## 利用目的
 

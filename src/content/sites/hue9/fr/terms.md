@@ -1,46 +1,21 @@
 ---
 app: hue9
-kind: hue9-doc
 lang: fr
 page: terms
 path: apps/hue9/fr/terms
 title: Conditions d’utilisation de Hue9
 description: Les conditions applicables à Hue9, à l’achat premium et aux fonctions en ligne.
-sections:
-  - id: agreement
-    toc: Acceptation
-  - id: license
-    toc: Licence
-  - id: premium
-    toc: Achat premium
-  - id: rankings
-    toc: Jeu et classements
-  - id: availability
-    toc: Disponibilité et mises à jour
-  - id: use
-    toc: Utilisation acceptable
-  - id: services
-    toc: Services tiers
-  - id: liability
-    toc: Garanties et responsabilité
-  - id: termination
-    toc: Résiliation
-  - id: changes
-    toc: Règles juridiques et contact
-t:
-  heroEyebrow: Hue9 · Conditions
-  heroTitle: Des conditions,<br>clairement énoncées.
-  heroIntro: Les règles d’utilisation de Hue9, de l’achat premium et des défis en ligne, écrites pour être comprises.
-  updated: Dernière mise à jour · 31 juillet 2026
-  oneTime: Premium est un achat unique
-  applies: S’applique à Hue9 sur iPhone et iPad
-  summary1Title: Sous licence, non vendu.
-  summary1Body: Hue9 est destiné à votre usage personnel et non commercial selon ces conditions et celles d’Apple.
-  summary2Title: Un achat. Aucun abonnement.
-  summary2Body: Apple traite l’achat premium facultatif et les remboursements éligibles.
-  summary3Title: Jouez franc jeu.
-  summary3Body: Les défis et classements dépendent d’un jeu honnête et de la disponibilité des services.
-  notice: Ces conditions complètent le CLUF standard d’Apple. Vos droits impératifs de consommateur restent applicables.
+heading: Des conditions, clairement énoncées.
+lead: Dernière mise à jour · 31 juillet 2026
+intro: Les règles d’utilisation de Hue9, de l’achat premium et des défis en ligne, écrites pour être comprises.
+summary:
+- t: Sous licence, non vendu.
+  d: Hue9 est destiné à votre usage personnel et non commercial selon ces conditions et celles d’Apple.
+- t: Un achat. Aucun abonnement.
+  d: Apple traite l’achat premium facultatif et les remboursements éligibles.
+- t: Jouez franc jeu.
+  d: Les défis et classements dépendent d’un jeu honnête et de la disponibilité des services.
+notice: Ces conditions complètent le CLUF standard d’Apple. Vos droits impératifs de consommateur restent applicables.
 ---
 
 ## Acceptation et capacité
