@@ -5,39 +5,41 @@ pubDate: 2026-11-18
 updatedDate: 2026-12-06
 tags: ["Accesibilidad", "Hue9", "iOS"]
 ---
-**En breve:** Hue9 es un sudoku con nueve colores en lugar de números. Si el color es todo el juego, el color no puede ser la única forma de jugarlo. Por eso cada color tiene una segunda pista, y le dediqué más tiempo a eso que a cualquier otra cosa.
+**En breve:** Hue9 es un sudoku con nueve colores en lugar de números. Si el color es todo el juego, el color no puede ser la única forma de jugarlo. Por eso cada color tiene una segunda pista, y le dediqué más tiempo a eso que a casi cualquier otra cosa.
 
 ## La pregunta que no podía saltarme
 
-La idea de Hue9 era sencilla: coger el sudoku y cambiar los números por colores. El tablero deja de parecer una hoja de cálculo y pasa a parecer un dibujo.
+La idea era sencilla: coger el sudoku y cambiar los números por colores. El tablero deja de parecer una hoja de cálculo y pasa a parecer un dibujo.
 
 Y entonces, la pregunta obvia: ¿qué pasa con alguien que no distingue dos de esos colores? Aproximadamente uno de cada doce hombres tiene alguna forma de daltonismo. En un juego donde todo el tablero es color, eso no es un caso raro. Es mucha gente que abriría la app, vería una cuadrícula borrosa y la cerraría.
 
-Decidí pronto que esto no era una función para añadir al final. Tenía que marcar el diseño desde el primer boceto.
+Decidí pronto que esto no era algo para añadir al final. Tenía que marcar el diseño desde el primer boceto.
 
 ## Una regla: el color nunca va solo
 
-La regla que me puse es fácil de decir y difícil de cumplir: **todo lo que muestra el color tiene que mostrarse también de otra forma.** Una forma, una posición, un sonido o una palabra.
+La regla que me puse es fácil de decir y difícil de cumplir: **todo lo que muestra el color tiene que mostrarse también de otra forma.** Una forma, una posición, un sonido o una palabra. Y se convirtió en esto:
 
-Esa regla se convirtió en un conjunto de funciones:
-
-- **Modo símbolos.** Cada color tiene su propia forma. Un toque y el tablero se lee en símbolos. El puzle es exactamente el mismo; solo cambia cómo se representa. Es la función que hace Hue9 jugable con daltonismo.
-- **VoiceOver que de verdad lee el tablero.** Cada casilla se lee en voz alta con su fila, su columna y sus notas, algo como «fila 3, columna 5, coral», en vez de un «botón» perdido.
-- **Tamaño de letra dinámico.** El texto crece con el tamaño que hayas elegido en iOS, y el diseño crece con él.
-- **Reducir movimiento.** Si le pides a tu iPhone menos movimiento, Hue9 cambia sus animaciones por fundidos suaves.
+- **Modo símbolos.** Cada uno de los nueve colores tiene su propia forma: círculo, cruz, rombo, doble barra, más, barra diagonal, cuadrado, estrella y triángulo. El puzle es exactamente el mismo; solo cambia cómo se representa. Además se activa solo si tu iPhone tiene activado *Diferenciar sin color* en los ajustes de accesibilidad, así que quien lo necesita no tiene que ir a buscarlo.
+- **Errores que no son solo rojos.** Con los símbolos activados, un movimiento incorrecto no se marca solo con un tinte rojo, y VoiceOver lo dice en voz alta: «Movimiento incorrecto. La celda permanece vacía».
+- **Un tablero que VoiceOver puede leer.** Cada casilla se anuncia con su posición, «Fila 3, columna 5», y después su contenido: «Vacía», «Valor 4, símbolo círculo», o «fijo» si venía con el puzle. Dice si la casilla está seleccionada, en una zona resaltada o con el mismo valor que la que elegiste. También lee las notas a lápiz, con el nombre de sus símbolos.
+- **Tamaño de letra dinámico.** Con los tamaños de texto de accesibilidad más grandes, el diseño cambia en lugar de cortarse, y las acciones del final de la partida siguen al alcance.
+- **Más contraste.** Cuando le pides a iOS más contraste, las zonas táctiles se hacen más grandes. Aparte, los colores de texto y botones de los cuatro temas se comprueban con tests unitarios contra la relación de contraste 4,5:1 para texto normal.
+- **Reducir movimiento.** Las animaciones dan paso a fundidos suaves.
 - **Modo zen.** Sin cronómetro, sin puntos y sin contador de errores, para los días en que la presión es la barrera.
 
-Lo probé todo con VoiceOver, texto grande y más contraste, en iPhone y en iPad. No una vez al final: durante todo el desarrollo.
+## Probarlo de verdad
+
+No quería decir nada de esto sin comprobarlo, así que forma parte del proyecto. Hay tests unitarios de cómo el tablero se describe a VoiceOver, tests del contraste de los temas y 14 tests de interfaz que pasan la auditoría de accesibilidad de Apple por las pantallas principales: el menú, los ajustes, la bienvenida, la pausa, las partidas guardadas y las pantallas de victoria y derrota. También hay un test con el tamaño de letra más grande. Y lo jugué con VoiceOver activado, que me enseñó más que cualquier test.
 
 ## Lo que no esperaba
 
-La accesibilidad mejoró el juego para todos. El modo símbolos acabó gustando también a gente con visión del color perfecta, porque las formas se escanean más rápido que los tonos. Las etiquetas claras de VoiceOver me obligaron a ponerle nombre a cada parte del tablero, y eso simplificó toda la interfaz. El movimiento tranquilo hizo que el juego se sintiera más tranquilo.
+La accesibilidad mejoró el juego para todos. El modo símbolos gusta también a gente con visión del color perfecta, porque las formas se escanean más rápido que los tonos. Ponerle nombre a cada parte del tablero para VoiceOver me hizo simplificar la interfaz. El movimiento más tranquilo hizo que el juego se sintiera más tranquilo.
 
-Eso es lo que le diría a cualquier desarrollador indie: no haces accesibilidad *para* un grupo pequeño perdiendo algo para el resto. Normalmente acabas con un producto mejor.
+Eso es lo que le diría a cualquier desarrollador indie: no haces accesibilidad *para* un grupo pequeño a costa del resto. Normalmente acabas con un producto mejor.
 
 ## Si quieres probarlo
 
-Hue9 es gratis, con un desbloqueo único, en iPhone y iPad. Activa el modo símbolos desde los ajustes y mira cómo cambia el mismo tablero.
+Hue9 es gratis, con un desbloqueo único, en iPhone y iPad. Activa el modo símbolos en Ajustes y mira cómo cambia el mismo tablero.
 
 [Ver Hue9 →](/apps/hue9/es/)
 
