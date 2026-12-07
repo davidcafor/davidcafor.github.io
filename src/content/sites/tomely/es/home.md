@@ -4,8 +4,8 @@ lang: es
 page: home
 path: apps/tomely/es
 hidden: true
-image: ../../../../assets/sites/tomely.png
-imageAlt: La pantalla de inicio de Tomely en un iPhone inclinado, con portadas de libros alrededor del logotipo.
+image: ../../../../assets/sites/tomely-es.png
+imageAlt: La pantalla de lectura de Tomely en un iPhone inclinado, con el libro en curso, página 312 de 544, y un botón para empezar a leer.
 title: Tomely · Cronómetro de lectura para tus libros
 description: Tomely es un cronómetro de lectura para iPhone. Empieza y termina una sesión de lectura con un toque, desde Siri, la pantalla de bloqueo o un widget, y mira cuánto lees.
 tagline: Empieza y termina de leer con un toque.

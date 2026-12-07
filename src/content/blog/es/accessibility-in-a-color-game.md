@@ -4,7 +4,7 @@ description: "Cómo Hue9 sigue siendo jugable cuando el color es todo el juego: 
 pubDate: 2026-11-18
 updatedDate: 2026-12-06
 tags: ["Accesibilidad", "SwiftUI", "Hue9", "iOS"]
-image: ../../../assets/sites/hue9.png
+image: ../../../assets/sites/hue9-es.png
 imageAlt: Un tablero de Hue9 en modo símbolos en un iPhone, con nueve colores y una forma distinta para cada uno.
 ---
 **En breve:** Hue9 cambia los números de un sudoku por nueve colores. Si el color lleva toda la información, el color nunca puede ser el único canal. Así se convirtió esa regla en código: un ajuste de tres estados, un puñado de valores de entorno de SwiftUI, una función que describe cada celda a VoiceOver y tests que fallan si alguien lo rompe.

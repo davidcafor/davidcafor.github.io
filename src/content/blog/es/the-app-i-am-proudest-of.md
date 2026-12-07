@@ -3,7 +3,7 @@ title: "La mejor app que he hecho casi no tiene usuarios"
 description: "Un recorrido técnico por Oraia: calendario litúrgico con enteros, contenido validado, SwiftData con iCloud, y por qué una buena app de oración no se encuentra."
 pubDate: 2026-12-05
 tags: ["Oraia", "SwiftData", "ASO", "Indie"]
-image: ../../../assets/sites/oraia.png
+image: ../../../assets/sites/oraia-es.png
 imageAlt: Oraia en un iPhone después de rezar, con la pregunta del día y un botón para escribir en el diario.
 ---
 **En breve:** Oraia es la app en la que más ingeniería he puesto y la que creo que mejor está hecha. Casi no tiene usuarios. Este artículo tiene dos mitades: cómo funciona por dentro y por qué creo que la buena ingeniería nunca iba a bastar para que la encuentren.
