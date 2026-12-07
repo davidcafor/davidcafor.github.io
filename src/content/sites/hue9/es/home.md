@@ -3,8 +3,8 @@ app: hue9
 lang: es
 page: home
 path: apps/hue9/es
-title: Hue9 · Sudoku de colores
-description: Hue9 es un Sudoku con nueve colores en lugar de números, para iPhone y iPad. Los símbolos, VoiceOver y un movimiento más tranquilo hacen que el color nunca sea la única forma de jugar.
+title: "Hue9: Sudoku de colores para iPhone y iPad"
+description: "Hue9 es un sudoku de colores para iPhone y iPad: nueve colores en vez de números, reto diario, modo zen y un modo símbolos para jugar con daltonismo."
 tagline: Sudoku con nueve colores en lugar de números.
 image: ../../../../assets/sites/hue9.png
 imageAlt: Un tablero de Hue9 en modo símbolos en un iPhone, con nueve colores y una forma distinta para cada uno.
@@ -13,8 +13,8 @@ facts:
     d: iPhone y iPad, iOS 17.6 o posterior
   - t: Hecha con
     d: Swift 6, SwiftUI
-  - t: Servicios
-    d: Game Center, Firebase, RevenueCat
+  - t: Accesibilidad
+    d: VoiceOver, modo símbolos, texto grande, menos movimiento
   - t: Idiomas
     d: Inglés, español, alemán, francés, japonés, chino
   - t: Precio
@@ -23,11 +23,21 @@ facts:
     d: Enero de 2026
 ---
 
-## Qué es
+## Qué es Hue9
 
-Hue9 es un Sudoku en el que cada uno de los nueve valores es un color en lugar de un número. Las mismas reglas y la misma lógica, pero el tablero se lee como un dibujo y no como una hoja de cálculo. Tiene cuatro dificultades, una cuadrícula diaria que todo el mundo juega el mismo día y un modo zen sin cronómetro, sin puntos y sin contador de errores.
+Hue9 es un sudoku de colores: cada uno de los nueve valores es un color en lugar de un número. Las mismas reglas y la misma lógica, pero el tablero se lee como un dibujo y no como una hoja de cálculo. Tiene cuatro dificultades, una cuadrícula diaria que todo el mundo juega el mismo día y un modo zen sin cronómetro, sin puntos y sin contador de errores.
 
-El color nunca es la única forma de jugar. El modo símbolos da a cada color su propia forma, VoiceOver lee cada casilla con su fila, su columna y sus notas, el texto crece con el tamaño de letra del sistema y, con Reducir movimiento, las animaciones se cambian por fundidos suaves.
+El color nunca es la única forma de jugar. El modo símbolos da a cada color su propia forma, VoiceOver lee cada casilla con su fila, su columna y sus notas, el texto crece con el tamaño de letra del sistema y, con Reducir movimiento, las animaciones se cambian por fundidos suaves. Por eso es un sudoku que también se puede jugar con daltonismo.
+
+## Accesibilidad
+
+Le dediqué más trabajo que a cualquier otra cosa de Hue9, y está dentro del juego en lugar de añadida por encima.
+
+- **Modo símbolos:** cada uno de los nueve colores tiene su propia forma. También se activa solo cuando está activado *Diferenciar sin color* en iOS.
+- **VoiceOver:** cada celda se lee con su fila, su columna, su valor y sus notas, y un movimiento incorrecto se anuncia.
+- **Tamaño de letra dinámico:** el diseño se adapta a los tamaños de texto de accesibilidad más grandes.
+- **Más contraste, Reducir movimiento** y un modo zen sin cronómetro ni puntos.
+- Comprobado con tests unitarios, 14 tests de interfaz con la auditoría de accesibilidad y mucho juego con VoiceOver activado. Lo conté en [Un juego hecho de colores y los jugadores que no los distinguen](/es/blog/accessibility-in-a-color-game/).
 
 ## Cómo la hice
 

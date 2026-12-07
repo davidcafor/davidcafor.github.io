@@ -3,8 +3,8 @@ app: oraia
 lang: es
 page: home
 path: apps/oraia/es
-title: Oraia · Unos minutos de oración tranquila
-description: Oraia es una app tranquila para la oración cristiana diaria en iPhone. Una oración lista cada día, el Rosario y el Via Crucis paso a paso, caminos guiados y un diario de oración privado.
+title: "Oraia: app para rezar cada día, con el Rosario y el Via Crucis"
+description: "Oraia es una app para rezar cada día en iPhone: una oración diaria, el Rosario y el Via Crucis paso a paso, caminos guiados y un diario de oración privado."
 tagline: Unos minutos de oración tranquila cada día.
 image: ../../../../assets/sites/oraia.png
 imageAlt: Oraia en un iPhone después de rezar, con la pregunta del día y un botón para escribir en el diario.
@@ -23,9 +23,9 @@ facts:
     d: Septiembre de 2026
 ---
 
-## Qué es
+## Qué es Oraia
 
-Oraia hace un pequeño hueco para la oración. La abres y hoy ya tiene una oración esperándote, elegida según el momento del día y el tiempo del año. Rezas a tu ritmo y listo.
+Oraia es una app para rezar que hace un pequeño hueco para la oración cada día. La abres y hoy ya tiene una oración esperándote, elegida según el momento del día y el tiempo del año. Rezas a tu ritmo y listo.
 
 Cuando quieres más, el Rosario y el Via Crucis se explican y se rezan paso a paso, los caminos guiados llevan unos minutos al día y puedes decirle a Oraia cómo te sientes para encontrar la oración adecuada para ese momento. Después de rezar, un diario privado guarda lo que se te quedó. Tu historial de oración, tus intenciones y tu diario se quedan en tu iPhone.
 

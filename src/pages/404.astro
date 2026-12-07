@@ -1,0 +1,27 @@
+---
+// GitHub Pages serves this for any address that doesn't exist, so a lost visitor still
+// finds the apps instead of GitHub's generic error page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found · Página no encontrada" description="This page doesn't exist." noindex>
+  <h1>404</h1>
+  <p>This page doesn't exist. · Esta página no existe.</p>
+  <ul>
+    <li><a href="/apps/hue9/">Hue9</a> · <span class="muted">Color Sudoku · Sudoku de colores</span></li>
+    <li><a href="/apps/oraia/">Oraia</a> · <span class="muted">Daily prayer · Oración diaria</span></li>
+    <li><a href="/apps/">Apps</a></li>
+    <li><a href="/">Home · Inicio</a></li>
+  </ul>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 2rem;
+  }
+  ul {
+    padding-left: 1.1rem;
+    line-height: 1.9;
+  }
+</style>

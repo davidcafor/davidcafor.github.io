@@ -2,7 +2,7 @@
 // One page of an app's site (/apps/<app>/, privacy/, terms/), with the same layout, menu and width
 // as the rest of the site. Texts come from src/content/sites/<app>/<lang>/<page>.md, the app's
 // name, icon and App Store link from src/content/apps/<app>.md.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { t, localePath, type Lang } from '../i18n/ui';
@@ -45,6 +45,50 @@ const translations = Object.keys(APP_LANGS)
 const overview = hidden ? undefined : href('home');
 const mail = `${SUPPORT}?subject=${encodeURIComponent(`${name} Support`)}`;
 const { tagline, image, imageAlt, facts, heading, lead, intro, summary, notice } = entry.data;
+
+// --- Search engines and link previews ---
+const abs = (path: string) => new URL(path, Astro.site).href;
+const pageUrl = abs(urlOf(entry.data.path));
+// Every language of this page, for hreflang (Hue9's legal pages have six).
+const alternates = hidden
+  ? undefined
+  : translations.map((s) => ({ hreflang: APP_LANGS[s.data.lang].html, href: abs(urlOf(s.data.path)) }));
+// Smaller JPEG copy of the screenshot for social cards (the original PNG is too heavy).
+const ogImage = image ? (await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 })).src : undefined;
+const appStoreId = appStore?.match(/id(\d+)/)?.[1];
+const appsUrl = abs(localePath(menuLang, '/apps/'));
+const homeUrl = here('home') ? abs(urlOf(here('home')!.data.path)) : undefined;
+const jsonLd: object[] = [];
+if (!hidden && app && !app.data.secret) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui.apps, item: appsUrl },
+      { '@type': 'ListItem', position: 2, name, item: homeUrl ?? pageUrl },
+      ...(page === 'home' ? [] : [{ '@type': 'ListItem', position: 3, name: page === 'privacy' ? l.privacy : l.terms, item: pageUrl }]),
+    ],
+  });
+  if (page === 'home') {
+    const os = facts.find((f) => /^(Platforms?|Plataformas?)$/.test(f.t))?.d.match(/iOS [\d.]+/)?.[0];
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      name,
+      alternateName: tagline ? `${name}: ${tagline.replace(/\.$/, '')}` : undefined,
+      description,
+      url: pageUrl,
+      inLanguage: APP_LANGS[lang]?.html ?? lang,
+      applicationCategory: app.data.category,
+      operatingSystem: os ?? 'iOS',
+      ...(icon && { image: abs((await getImage({ src: icon, width: 512 })).src) }),
+      ...(ogImage && { screenshot: abs(ogImage) }),
+      ...(appStore && { installUrl: appStore, downloadUrl: appStore, sameAs: [appStore] }),
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      author: { '@type': 'Person', alternateName: 'davidcafor', url: abs('/') },
+    });
+  }
+}
 ---
 
 <BaseLayout
@@ -54,7 +98,12 @@ const { tagline, image, imageAlt, facts, heading, lead, intro, summary, notice }
   htmlLang={APP_LANGS[lang]?.html}
   alt={alt}
   noindex={hidden}
-  image={image?.src}
+  image={ogImage}
+  imageAlt={imageAlt}
+  bareTitle={page === 'home'}
+  alternates={alternates}
+  appStoreId={page === 'home' ? appStoreId : undefined}
+  jsonLd={jsonLd}
 >
   <article class="app">
     {

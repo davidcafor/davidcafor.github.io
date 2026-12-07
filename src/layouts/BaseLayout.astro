@@ -23,17 +23,38 @@ interface Props {
   htmlLang?: string;
   /** Keep the page out of search engines. */
   noindex?: boolean;
+  /** Use `title` as the whole <title>, without the site name after it (app pages, where the app is the brand). */
+  bareTitle?: boolean;
+  /** Text describing `image`, for social cards. */
+  imageAlt?: string;
+  /** Every language version of this page, for hreflang (overrides the en/es pair taken from `alt`). */
+  alternates?: { hreflang: string; href: string }[];
+  /** App Store id: shows Safari's Smart App Banner on iPhone and iPad. */
+  appStoreId?: string;
 }
 
-const { title, description, image, type = 'website', jsonLd, wide, lang = 'en', alt, htmlLang, noindex } = Astro.props;
+const { title, description, image, imageAlt, type = 'website', jsonLd, wide, lang = 'en', alt, htmlLang, noindex, bareTitle, alternates, appStoreId } = Astro.props;
 const ui = t(lang);
 const desc = description ?? ui.role;
 const other = lang === 'en' ? 'es' : 'en';
 const absolute = (path: string) => new URL(path, Astro.site).href;
-const fullTitle = title ? `${title} · ${site.handle}` : site.handle;
+const fullTitle = title ? (bareTitle ? title : `${title} · ${site.handle}`) : site.handle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image && new URL(image, Astro.site);
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// hreflang: the full list when the page has one, otherwise the English/Spanish pair.
+const hreflangs =
+  alternates ??
+  (alt
+    ? [
+        { hreflang: lang, href: canonical.href },
+        { hreflang: other, href: absolute(alt) },
+      ]
+    : []);
+const xDefault = hreflangs.find((h) => h.hreflang === 'en')?.href;
+const OG_LOCALES: Record<string, string> = { en: 'en_US', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', ja: 'ja_JP', 'zh-Hans': 'zh_CN' };
+const ogLocale = OG_LOCALES[htmlLang ?? ui.htmlLang] ?? ui.ogLocale;
+const ogAlternates = hreflangs.map((h) => OG_LOCALES[h.hreflang]).filter((l) => l && l !== ogLocale);
 ---
 
 <!doctype html>
@@ -46,15 +67,18 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={type} />
-    <meta property="og:locale" content={ui.ogLocale} />
-    {alt && <link rel="alternate" hreflang={lang} href={canonical} />}
-    {alt && <link rel="alternate" hreflang={other} href={absolute(alt)} />}
-    {alt && <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : absolute(alt)} />}
+    <meta property="og:locale" content={ogLocale} />
+    {ogAlternates.map((l) => <meta property="og:locale:alternate" content={l} />)}
+    {hreflangs.map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+    {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
     <meta property="og:site_name" content={site.handle} />
     <meta property="og:title" content={title ?? site.handle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:site" content={`@${site.handle}`} />
     <meta name="twitter:title" content={title ?? site.handle} />
@@ -77,11 +101,18 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         } catch (e) {}
         var alt = d.dataset.alt;
         if (!alt) return;
+        // Never for search engines, so each language version gets indexed, nor for someone who
+        // arrived from another site (a search result or a link): they chose this language.
+        if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+        var ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).host : ''; } catch (e) {}
+        var external = ref && ref !== location.host;
         var pref = null;
         var m = document.cookie.match(/(?:^|; )lang=(en|es)/);
         if (m) pref = m[1];
         try { pref = pref || localStorage.getItem('lang'); } catch (e) {}
         if (pref !== 'en' && pref !== 'es') {
+          if (external) return;
           // No saved choice: Spanish for browsers set to Spanish or located in a Spanish-speaking country.
           var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
           var tz = '';

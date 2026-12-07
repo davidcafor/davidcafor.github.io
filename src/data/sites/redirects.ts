@@ -11,10 +11,7 @@ export const REDIRECTS: Record<string, string> = {
   'hue9-legal/terms.html': '/apps/hue9/terms/',
   'hue9-legal/index.html': '/apps/hue9/',
   'hue9-accessibility': '/apps/hue9/',
-  // Hue9's overview and legal hub used to exist in every language; now the overview is in
-  // English and Spanish, and the privacy policy and terms keep all six languages.
-  ...Object.fromEntries(['de', 'fr', 'ja', 'zh-hans'].map((l) => [`hue9/${l}`, '/apps/hue9/'])),
-  ...Object.fromEntries(['', 'es/', 'de/', 'fr/', 'ja/', 'zh-hans/'].map((l) => [`hue9/${l}legal`, `/apps/hue9/${l.startsWith('es') ? 'es/' : ''}`])),
+  ...Object.fromEntries(['', 'es/'].map((l) => [`hue9/${l}legal`, `/apps/hue9/${l}`])),
   // Oraia
   'oraia-legal/index.html': '/apps/oraia/',
   'oraia-legal/index-es.html': '/apps/oraia/es/',
