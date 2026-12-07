@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import { site } from '../data/site';
@@ -16,7 +17,9 @@ const slug = postSlug(post.id);
 const siblings = await getCollection('blog');
 const translated = siblings.some((p) => p.id === `${otherLang(lang)}/${slug}`);
 const alt = translated ? localePath(otherLang(lang), `/blog/${slug}/`) : localePath(otherLang(lang), '/blog/');
-const { title, description, pubDate, updatedDate, tags, sample } = post.data;
+const { title, description, pubDate, updatedDate, tags, sample, image, imageAlt } = post.data;
+// 1200 px JPEG for link previews: the original PNG is too heavy for social cards.
+const ogImage = image ? (await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 })).src : undefined;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
 const jsonLd = {
@@ -29,11 +32,12 @@ const jsonLd = {
   url,
   mainEntityOfPage: url,
   keywords: tags.join(', '),
+  ...(ogImage && { image: new URL(ogImage, Astro.site).href }),
   author: { '@type': 'Person', name: site.handle, url: Astro.site?.href },
 };
 ---
 
-<BaseLayout title={title} description={description} type="article" jsonLd={jsonLd} lang={lang} alt={alt} noindex={sample}>
+<BaseLayout title={title} description={description} type="article" jsonLd={jsonLd} lang={lang} alt={alt} noindex={sample} image={ogImage} imageAlt={imageAlt}>
   <div class="progress" aria-hidden="true"></div>
   <article class="post">
     <header>

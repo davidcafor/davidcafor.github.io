@@ -28,8 +28,11 @@ const apps = defineCollection({
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
+    /** Picture for link previews (X, YouTube community posts, chat apps). */
+    image: image().optional(),
+    imageAlt: z.string().optional(),
     description: z.string().max(170),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

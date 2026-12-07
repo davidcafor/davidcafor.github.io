@@ -7,16 +7,22 @@ title: "Hue9: Color Sudoku for iPhone and iPad"
 description: "Hue9 is a color Sudoku for iPhone and iPad: nine colors instead of digits, a Daily Grid, a Zen mode and a Symbol Mode for color-blind players."
 tagline: Sudoku with nine colors instead of digits.
 image: ../../../../assets/sites/hue9.png
-imageAlt: A Hue9 board in Symbol Mode on an iPhone, nine colors each paired with its own shape.
+imageAlt: A Hue9 board in Symbol Mode on a tilted iPhone, nine colors each paired with its own shape.
 facts:
+  - t: Colors and shapes
+    d: 9 colors, each with its own shape
+  - t: Difficulties
+    d: 4, plus a Daily Grid and Zen mode
+  - t: Themes
+    d: 4, all checked for 4.5:1 contrast
+  - t: Accessibility tests
+    d: 14 audits, plus large-text tests
+  - t: Languages in the app
+    d: "6"
   - t: Platforms
     d: iPhone and iPad, iOS 17.6 or later
   - t: Built with
     d: Swift 6, SwiftUI
-  - t: Accessibility
-    d: VoiceOver, Symbol Mode, Dynamic Type, Reduce Motion
-  - t: Languages
-    d: English, Spanish, German, French, Japanese, Chinese
   - t: Price
     d: Free, with a one-time unlock
   - t: Since
@@ -25,9 +31,9 @@ facts:
 
 ## What Hue9 is
 
-Hue9 is a color Sudoku: each of the nine values is a color instead of a digit. Same rules, same logic, but the board reads like a pattern rather than a spreadsheet. There are four difficulties, a Daily Grid that everyone plays on the same day, and a Zen mode with no timer, no score and no mistakes counter.
+Hue9 is a color Sudoku: each of the nine values is a color instead of a digit. Same rules, same logic, but the board reads like a pattern rather than a spreadsheet. Sudoku apps tend to be crowded with numbers, timers and ads, and I wanted one that feels calm and that anyone can play, including people who cannot tell colors apart.
 
-Color is never the only way to play. Symbol Mode pairs every color with its own shape, VoiceOver reads each cell aloud with its row, column and notes, text grows with Dynamic Type, and Reduce Motion swaps animations for quiet fades. That makes it a Sudoku you can also play with color blindness.
+There are four difficulties, a Daily Grid that everyone plays on the same day, and a Zen mode with no timer, no score and no mistakes counter. You can use pencil notes, hints and undo, and every board has exactly one solution.
 
 ## Accessibility
 
@@ -37,13 +43,13 @@ I put more work into this than into anything else in Hue9, and it is built into 
 - **VoiceOver:** every cell is read with its row, its column, its value and its notes, and a wrong move is announced.
 - **Dynamic Type:** layouts adapt to the largest accessibility text sizes.
 - **Increased contrast, Reduce Motion** and a Zen mode with no timer or score.
-- Checked with unit tests, 14 accessibility-audit UI tests and a lot of play with VoiceOver on. I wrote about it in [A game made of colors, and the players who can't tell them apart](/blog/accessibility-in-a-color-game/).
+- Checked with unit tests, 14 accessibility-audit UI tests and a lot of play with VoiceOver on. I wrote about it in [Accessibility in a color game: Symbol Mode and VoiceOver in SwiftUI](/blog/accessibility-in-a-color-game/).
 
 ## How I made it
 
-I started Hue9 in January 2026 as a small evening project and kept polishing it until it felt calm to play. Boards are generated on the device and checked to have exactly one solution, so there is always a fair puzzle waiting, even offline.
+I started Hue9 in January 2026 as a small evening project and kept polishing it, over 150 commits so far, until it felt calm to play. Boards are generated on the device with a bitmask solver that fills the grid and removes cells while checking that exactly one solution remains, so there is always a fair puzzle waiting, even offline. The layouts of the clues are rotationally symmetric, which is what makes a grid look pleasant.
 
-Accessibility shaped the design from the first sketch: every state that color shows also has a second cue, a shape, a position, a sound or a word. I tested it with VoiceOver, large text and increased contrast on iPhone and iPad.
+Accessibility shaped the design from the first sketch: every state that color shows also has a second cue, a shape, a position, a sound or a word. The four themes (Rams, Vanguard, Obsidian and Spectrum) are tested so that text keeps a 4.5:1 contrast ratio in each of them.
 
 ## What it uses
 
