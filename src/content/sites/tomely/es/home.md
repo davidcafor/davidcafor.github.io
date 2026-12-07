@@ -4,18 +4,26 @@ lang: es
 page: home
 path: apps/tomely/es
 hidden: true
+image: ../../../../assets/sites/tomely.png
+imageAlt: La pantalla de inicio de Tomely en un iPhone inclinado, con portadas de libros alrededor del logotipo.
 title: Tomely · Cronómetro de lectura para tus libros
 description: Tomely es un cronómetro de lectura para iPhone. Empieza y termina una sesión de lectura con un toque, desde Siri, la pantalla de bloqueo o un widget, y mira cuánto lees.
 tagline: Empieza y termina de leer con un toque.
 facts:
+  - t: Empezar una sesión
+    d: 1 toque, Siri, pantalla de bloqueo, widget o Centro de control
+  - t: Estantes
+    d: 3, Leídos, Leyendo y Quiero leer
+  - t: Estadísticas
+    d: Hoy, esta semana, este mes
+  - t: Añadir un libro
+    d: Buscar, escanear el ISBN o a mano
+  - t: Textos de la app
+    d: 664 cadenas traducidas
   - t: Plataforma
     d: iPhone, iOS 17 o posterior
   - t: Hecha con
     d: Swift 6, SwiftUI, SwiftData
-  - t: Servicios
-    d: RevenueCat, Open Library
-  - t: Idiomas
-    d: Inglés, español
   - t: Precio
     d: Gratis, con Tomely Pro
   - t: Desde
@@ -24,11 +32,20 @@ facts:
 
 ## Qué es
 
+La mayoría de las apps de lectura te piden que las abras, busques tu libro y pulses un botón, y para entonces ya has dejado de leer. Tomely parte de la idea contraria: empezar a leer debería costar un toque.
+
 Tomely es un cronómetro de lectura. Eliges un libro una vez y, desde entonces, empiezas y terminas una sesión de lectura con un toque, con una palabra a Siri, desde la pantalla de bloqueo o desde un widget. Tomely guarda el tiempo y te enseña cuánto lees.
 
 Tus libros viven en tres estantes: Leídos, Leyendo y Quiero leer. Puedes añadir un libro buscándolo, escaneando su ISBN o a mano con una foto. Al terminar, dices en qué página o en qué porcentaje te has quedado y Tomely guarda la sesión. Las estadísticas muestran hoy, esta semana y este mes.
 
 Tomely gratis mantiene un libro en el estante Leyendo a la vez. Tomely Pro permite tener varios y añade un calendario de lectura, rachas, tu ritmo y una estimación de cuándo terminarás.
+
+## Qué lleva dentro
+
+- **Un toque para empezar y terminar**, también desde Siri, la pantalla de bloqueo, un widget, el Centro de control y una Live Activity: 5 formas de empezar una sesión sin abrir la app.
+- **3 estantes** para tus libros y 3 formas de añadir uno: buscar, escanear el ISBN o a mano.
+- **Estadísticas** de hoy, esta semana y este mes y, con Pro, calendario de lectura, rachas, tu ritmo y una estimación de cuándo terminarás.
+- **664 cadenas** traducidas al español y al inglés.
 
 ## Cómo la hice
 
