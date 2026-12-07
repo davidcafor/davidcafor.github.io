@@ -11,7 +11,7 @@ const apps = defineCollection({
       name: z.string(),
       tagline: z.string(),
       icon: image().optional(),
-      appStoreUrl: z.string().url().nullable().optional(),
+      appStoreUrl: z.url().nullable().optional(),
       platform: z.string().optional(),
       pricing: z.string().optional(),
       order: z.number().default(99),
@@ -60,4 +60,17 @@ const sites = defineCollection({
     .passthrough(),
 });
 
-export const collections = { apps, blog, sites };
+// The "about me" text on the home page, one file per language (en.md, es.md). In the body,
+// [word](pill:id) marks a highlighted word that opens the card `pills.<id>` from the frontmatter.
+const about = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/about' }),
+  schema: z.object({
+    closing: z.string(),
+    pills: z.record(
+      z.string(),
+      z.object({ title: z.string(), text: z.string(), href: z.string().optional(), hrefLabel: z.string().optional() }),
+    ),
+  }),
+});
+
+export const collections = { apps, blog, sites, about };

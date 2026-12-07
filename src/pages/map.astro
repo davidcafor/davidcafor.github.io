@@ -2,7 +2,10 @@
 import '@fontsource-variable/jetbrains-mono';
 import Base from '../layouts/BaseLayout.astro';
 import { buildGrid, COLS, countryName, toCell } from '../lib/worldGrid';
-import sales from '../data/sales.json';
+import salesData from '../data/sales.json';
+
+// scripts/fetch-sales.mjs adds `error: true` when RevenueCat could not be reached.
+const sales: typeof salesData & { error?: boolean } = salesData;
 import { appStoreCountries } from '../data/appStoreCountries';
 
 const HOME = { label: 'A Coruña · home', lon: -8.41, lat: 43.37 };

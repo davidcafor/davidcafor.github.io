@@ -23,7 +23,16 @@ const { entry } = Astro.props as { entry: SitePage };
 const lang = entry.data.lang as 'en' | 'es';
 const page = entry.data.page === 'home' ? '' : `${entry.data.page}/`;
 const home = (await getEntry('sites', `oraia/${lang}/home`))!;
-const t = home.data.t as any;
+type Pair = [string, string];
+const t = home.data.t as Record<string, any> & {
+  feelings: string[];
+  extras: Pair[];
+  premiumList: string[];
+  premiumPlans: Pair[];
+  rosary: Pair;
+  stations: Pair;
+  litany: Pair;
+};
 const titleOf = async (p: string) => ((await getEntry('sites', `oraia/${lang}/${p}`))!.data as any).heading as string;
 const d = { privacy: { title: await titleOf('privacy') }, terms: { title: await titleOf('terms') }, index: { title: (home.data as any).support.title } };
 const base = `/apps/oraia/${lang === 'en' ? '' : `${lang}/`}`;

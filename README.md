@@ -6,10 +6,12 @@ Personal site built with [Astro](https://astro.build) and published to GitHub Pa
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # output in dist/
+npm run check    # type-check every page and content file
 ```
 
 ## Content (all Markdown)
 
+- **About me (home page):** `src/content/about/{en,es}.md`. In the text, `[word](pill:id)` highlights a word that opens the card `pills.id` from the frontmatter.
 - **Apps on the home page:** `src/content/apps/*.md`.
 - **Blog:** `src/content/blog/*.md`. Posts with `sample: true` are placeholders; delete them when real posts exist. RSS at `/rss.xml`.
 - **App sites:** `src/content/sites/<app>/<lang>/<page>.md`. The frontmatter holds the page's short texts and `path` (the exact URL it is served at); the body holds the long sections, one `##` per section.

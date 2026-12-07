@@ -24,7 +24,7 @@ const href = secret ? null : `/apps/${app.id}/${lang === 'es' ? 'es/' : ''}`;
       // A secret app's icon shows through a mist that thins on hover. The file itself is already soft.
       <span class:list={['icon', 'peek', `peek-${cover}`]} role="img" aria-label="Secret app">
         <Image class="peek-img" src={icon} alt="" width={64} height={64} densities={[1, 2, 3]} />
-                <span class="mist" aria-hidden="true" />
+        <span class="mist" aria-hidden="true" />
       </span>
     ) : secret || !icon ? (
       <span class="icon placeholder" aria-hidden="true">?</span>

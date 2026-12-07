@@ -9,8 +9,6 @@ import { hrefTo, translationsOf, urlOf, type SitePage } from '../../lib/sites';
 
 interface Props {
   entry: SitePage;
-  /** Serve the English page at another URL too (the old /hue9-accessibility/). */
-  canonicalEntry?: SitePage;
 }
 
 const { entry } = Astro.props;
@@ -74,7 +72,7 @@ const redirect = lang === 'en' ? { key: 'hue9-language', urls: Object.fromEntrie
           </div>
 
           <div class="hero-art" aria-hidden="true">
-            <img class="hero-symbol-art" src="/images/hue9/hue9-accessibility-hero-nolines.png" alt="" width="1148" height="1370">
+            <img class="hero-symbol-art" src="/images/hue9/hue9-accessibility-hero-nolines.webp" alt="" width="1148" height="1370">
             <div class="orbit orbit-one"></div>
             <div class="orbit orbit-two"></div>
             <div class="symbol-cloud">
@@ -117,7 +115,7 @@ const redirect = lang === 'en' ? { key: 'hue9-language', urls: Object.fromEntrie
             </div>
             <figure class="real-board-shot">
               <div class="real-board-window">
-                <img src="/images/hue9/hue9-symbol-mode-board.png" alt={t.symbolScreenshotAlt} width="1170" height="2532" loading="lazy">
+                <img src="/images/hue9/hue9-symbol-mode-board.webp" alt={t.symbolScreenshotAlt} width="1170" height="2532" loading="lazy">
               </div>
               <figcaption>
                 <span><Fragment set:html={t.symbolScreenshotLabel} /></span>

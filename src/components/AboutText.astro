@@ -1,7 +1,7 @@
 ---
 // The "about me" text: a few lines with highlighted words that open a small card on hover.
 import Pill from './Pill.astro';
-import { bio } from '../data/bio';
+import { getEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -11,19 +11,35 @@ interface Props {
 }
 
 const { lang, from = 0 } = Astro.props;
-const b = bio[lang];
+// Texts in src/content/about/<lang>.md: paragraphs in the body, [word](pill:id) opens a card.
+const about = (await getEntry('about', lang))!;
+const { pills, closing } = about.data;
+type Segment = string | { pill: string; label: string };
+const paragraphs: Segment[][] = (about.body ?? '')
+  .trim()
+  .split(/\n\s*\n/)
+  .map((para) =>
+    para
+      .replace(/\s*\n\s*/g, ' ')
+      .split(/(\[[^\]]+\]\(pill:[\w-]+\))/)
+      .filter(Boolean)
+      .map((part) => {
+        const m = part.match(/^\[([^\]]+)\]\(pill:([\w-]+)\)$/);
+        return m ? { pill: m[2], label: m[1] } : part;
+      }),
+  );
 let n = from;
 ---
 
 <div class="about">
   {
-    b.paragraphs.map((p) => (
+    paragraphs.map((p) => (
       <p class="reveal" style={`--i: ${++n}`}>
-        {p.map((seg) => (typeof seg === 'string' ? seg : <Pill id={seg.pill} {...b.pills[seg.pill]}>{seg.label}</Pill>))}
+        {p.map((seg) => (typeof seg === 'string' ? seg : <Pill id={seg.pill} {...pills[seg.pill]}>{seg.label}</Pill>))}
       </p>
     ))
   }
-  <p class="closing muted reveal" style={`--i: ${++n}`}>{b.closing}</p>
+  <p class="closing muted reveal" style={`--i: ${++n}`}>{closing}</p>
 </div>
 
 <style>
