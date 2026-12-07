@@ -18,7 +18,7 @@ const isSamplePost = (page) => {
 
 // GitHub Pages user site: served from the domain root, so no `base` is needed.
 export default defineConfig({
-  site: 'https://davidcafor.github.io',
+  site: 'https://davidcafor.com',
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [
