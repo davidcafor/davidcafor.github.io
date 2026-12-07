@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: fr
 page: terms
-path: hue9/fr/terms
+path: apps/hue9/fr/terms
 title: Conditions d’utilisation de Hue9
 description: Les conditions applicables à Hue9, à l’achat premium et aux fonctions en ligne.
 sections:

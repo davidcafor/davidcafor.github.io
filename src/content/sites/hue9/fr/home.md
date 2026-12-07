@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-home
 lang: fr
 page: home
-path: hue9/fr
+path: apps/hue9/fr
 title: Accessibilité de Hue9 — Le sudoku au-delà des couleurs
 description: "Découvrez les fonctions d’accessibilité de Hue9: Color Sudoku, dont le mode Symboles, VoiceOver, le texte agrandi, le contraste renforcé, le mode sombre et Réduire les animations."
 t:

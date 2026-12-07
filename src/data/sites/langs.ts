@@ -9,5 +9,3 @@ export const LANG_LABELS: Record<string, string> = {
 
 export const HUE9_LANGS = ['en', 'es', 'de', 'fr', 'ja', 'zh-Hans'];
 export const ORAIA_LANGS = ['en', 'es'];
-export const ROLO_LANGS = ['en', 'es'];
-export const ORUVI_LANGS = ['en', 'es'];

@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-home
 lang: de
 page: home
-path: hue9/de
+path: apps/hue9/de
 title: Barrierefreiheit in Hue9 — Sudoku jenseits von Farbe
 description: "Entdecke die Bedienungshilfen in Hue9: Color Sudoku, darunter Symbolmodus, VoiceOver, größerer Text, erhöhter Kontrast, Dunkelmodus und Bewegung reduzieren."
 t:

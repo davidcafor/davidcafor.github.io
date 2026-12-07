@@ -28,14 +28,14 @@ const jsonLd = [
   },
   ...apps
     .filter((a) => !a.data.secret)
-    .map(({ data }) => ({
+    .map(({ id, data }) => ({
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: data.name,
       description: (lang === 'es' && data.es?.tagline) || data.tagline,
       applicationCategory: data.category,
       operatingSystem: data.platform,
-      url: new URL(data.site ?? '/', Astro.site).href,
+      url: new URL(`/apps/${id}/`, Astro.site).href,
       ...(data.appStoreUrl && { downloadUrl: data.appStoreUrl }),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     })),

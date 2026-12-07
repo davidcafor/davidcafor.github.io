@@ -3,7 +3,7 @@ app: oraia
 kind: oraia
 lang: en
 page: terms
-path: oraia/terms
+path: apps/oraia/terms
 title: Terms and purchases · Oraia
 description: Oraia — Terms and purchases
 eyebrow: null
@@ -31,4 +31,4 @@ Oraia is a devotional aid. Adaptations are identified in the app; they are not p
 
 ## Contact and privacy
 
-Developer: an independent developer based in Spain. [Contact support](mailto:davidcafor@gmail.com?subject=Oraia%20Support). Read the [privacy policy](/oraia/privacy/).
+Developer: an independent developer based in Spain. [Contact support](mailto:davidcafor@gmail.com?subject=Oraia%20Support). Read the [privacy policy](/apps/oraia/privacy/).

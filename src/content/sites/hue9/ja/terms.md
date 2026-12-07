@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: ja
 page: terms
-path: hue9/ja/terms
+path: apps/hue9/ja/terms
 title: Hue9 利用規約
 description: Hue9、プレミアム購入、オンライン機能に適用される規約です。
 sections:

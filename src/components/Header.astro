@@ -12,7 +12,8 @@ const { lang = 'en', alt } = Astro.props;
 const ui = t(lang);
 const path = Astro.url.pathname;
 const home = localePath(lang, '/');
-const is = (p: string) => path.startsWith(localePath(lang, p));
+// App sites live under /apps/<app>/ in every language, so they count as Apps too.
+const is = (p: string) => path.startsWith(localePath(lang, p)) || path.startsWith(`${p}/`);
 ---
 
 <header class="wrap header">

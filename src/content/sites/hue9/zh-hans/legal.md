@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-hub
 lang: zh-Hans
 page: legal
-path: hue9/zh-hans/legal
+path: apps/hue9/zh-hans/legal
 title: Hue9 法律信息
 description: Hue9 的隐私、条款和辅助功能信息。
 t:

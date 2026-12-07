@@ -11,17 +11,11 @@ const apps = defineCollection({
       name: z.string(),
       tagline: z.string(),
       icon: image().optional(),
-      appStoreUrl: z.string().url().nullable().optional(),
+      appStoreUrl: z.url().nullable().optional(),
       platform: z.string().optional(),
       pricing: z.string().optional(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
-      /** App with its own site already (e.g. /hue9): the card links there, and no /apps/[slug] page is built. */
-      site: z.string().optional(),
-      /** Existing privacy URL the app links to. Must never change. */
-      privacyUrl: z.string().optional(),
-      /** Inline policy, used to build /apps/[slug]/privacy for apps without their own site. */
-      privacyPolicy: z.string().optional(),
       /** Shown as "Secret app": no name, icon or links on the page. */
       secret: z.boolean().default(false),
       /** For a secret app with an icon: what hides it. */
@@ -46,14 +40,14 @@ const blog = defineCollection({
   }),
 });
 
-// Pages of each app's own site (/hue9, /hue9-legal, /oraia, /rolo-legal, /oruvi-legal).
+// Pages of each app's own site under /apps/<app>/ (Hue9, Oraia, Tomely).
 // One Markdown file per page and language: `path` is the exact URL it is served at, the
 // frontmatter holds the page's short texts and the body holds long sections (## per section).
 const sites = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/sites' }),
   schema: z
     .object({
-      app: z.enum(['hue9', 'oraia', 'rolo', 'oruvi', 'tomely']),
+      app: z.enum(['hue9', 'oraia', 'tomely']),
       kind: z.string(),
       lang: z.string(),
       /** Same value in every language of a page, to link translations. */
@@ -66,4 +60,17 @@ const sites = defineCollection({
     .passthrough(),
 });
 
-export const collections = { apps, blog, sites };
+// The "about me" text on the home page, one file per language (en.md, es.md). In the body,
+// [word](pill:id) marks a highlighted word that opens the card `pills.<id>` from the frontmatter.
+const about = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/about' }),
+  schema: z.object({
+    closing: z.string(),
+    pills: z.record(
+      z.string(),
+      z.object({ title: z.string(), text: z.string(), href: z.string().optional(), hrefLabel: z.string().optional() }),
+    ),
+  }),
+});
+
+export const collections = { apps, blog, sites, about };

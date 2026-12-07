@@ -1,7 +1,9 @@
 ---
-// HTML document for an app's own site. Each site brings its own header, footer and styles.
+// HTML document for an app's own site (/apps/<app>/…): the portfolio's top menu, then the app's
+// own header, content, footer and styles.
 import type { SitePage } from '../lib/sites';
 import { urlOf } from '../lib/sites';
+import AppBar from '../components/sites/AppBar.astro';
 
 interface Props {
   entry: SitePage;
@@ -20,6 +22,9 @@ interface Props {
 const { entry, alternates, htmlLang, icon, image, themeColor, langRedirect, bodyClass } = Astro.props;
 const { title, description, lang, path } = entry.data;
 const canonical = new URL(urlOf(path), Astro.site);
+// The menu's EN/ES switch goes to this page in the other of the two languages (?lang=en so the
+// automatic language choice of the English page respects the pick).
+const other = alternates.find((a) => a.data.lang === (lang === 'es' ? 'en' : 'es'));
 ---
 
 <!doctype html>
@@ -27,6 +32,12 @@ const canonical = new URL(urlOf(path), Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
     {
       langRedirect && (
         <script is:inline define:vars={{ r: langRedirect }}>
@@ -63,6 +74,7 @@ const canonical = new URL(urlOf(path), Astro.site);
     <slot name="head" />
   </head>
   <body class={bodyClass}>
+    <AppBar lang={lang} alt={other && urlOf(other.data.path) + (other.data.lang === 'en' ? '?lang=en' : '')} />
     <slot />
   </body>
 </html>

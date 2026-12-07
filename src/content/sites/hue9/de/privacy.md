@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: de
 page: privacy
-path: hue9/de/privacy
+path: apps/hue9/de/privacy
 title: Hue9 Datenschutzerklärung
 description: Erfahre, wie Hue9 Spiel-, Kauf-, Analyse- und Ranglistendaten verarbeitet.
 sections:

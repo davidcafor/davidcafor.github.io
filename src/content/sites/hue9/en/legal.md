@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-hub
 lang: en
 page: legal
-path: hue9/legal
+path: apps/hue9/legal
 title: Hue9 Legal
 description: Privacy, terms and accessibility information for Hue9.
 t:

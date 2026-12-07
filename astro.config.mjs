@@ -8,8 +8,9 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [
-    // Rolo and Oruvi are not announced yet, and redirects are not pages.
-    sitemap({ filter: (page) => !/\/(rolo|oruvi|hue9-legal|hue9-accessibility|oraia-legal|rolo-legal|oruvi-legal)\//.test(page) }),
+    // Only real pages: the app sites live under /apps/, everything else at the root is a page
+    // of the portfolio or a redirect from an old URL (src/data/sites/redirects.ts).
+    sitemap({ filter: (page) => !/^https:\/\/[^/]+\/(hue9|oraia|hue9-legal|hue9-accessibility|oraia-legal)(\/|$)/.test(page) }),
     htmlFiles(),
   ],
 });

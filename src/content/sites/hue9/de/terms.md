@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: de
 page: terms
-path: hue9/de/terms
+path: apps/hue9/de/terms
 title: Hue9 Nutzungsbedingungen
 description: Bedingungen für Hue9, Premium-Kauf und Online-Funktionen.
 sections:

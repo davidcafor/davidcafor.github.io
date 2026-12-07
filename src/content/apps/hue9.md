@@ -8,8 +8,6 @@ pricing: "Free · One-time unlock"
 order: 1
 featured: true
 category: "GameApplication"
-site: "/hue9/"
-privacyUrl: "/hue9/privacy/"
 es:
   tagline: "Sudoku con nueve colores en lugar de números."
   pricing: "Gratis · Desbloqueo único"

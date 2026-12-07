@@ -3,7 +3,7 @@ app: hue9
 kind: hue9-doc
 lang: es
 page: terms
-path: hue9/es/terms
+path: apps/hue9/es/terms
 title: Términos de uso de Hue9
 description: Términos que regulan Hue9, la compra prémium y sus funciones en línea.
 sections:
