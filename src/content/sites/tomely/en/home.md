@@ -7,7 +7,7 @@ image: ../../../../assets/sites/tomely-en.png
 imageAlt: The Reading screen of Tomely on a tilted iPhone, with the book in progress, page 312 of 544, and a Start reading button.
 title: Tomely · The reading companion for your books
 description: Tomely is a reading companion for iPhone. You read on paper or on your e-reader, and Tomely times your sessions, blocks distracting apps and plays ambient sound to help you focus.
-tagline: The reading companion for your paper books and your e-reader.
+tagline: The best companion for your paper books and your e-reader.
 facts:
   - t: Start a session
     d: 1 tap, Siri, Lock Screen, widget or Control Center
@@ -33,13 +33,17 @@ facts:
 
 ## What it is
 
-You don't read in Tomely. You read where you always have, a paper book or your e-reader, and Tomely stays next to you on your iPhone. It times how long you read, keeps distracting apps blocked while you do and can play ambient sound, like rain, to help you focus.
+Tomely is the companion for the books you already read, on paper or on your e-reader. Open it, tap once, and read. Tomely keeps the time, quiets the rest of your phone and shows you how much you really read.
 
-Starting costs one tap: you pick a book once, and from then on you start and stop a session with a word to Siri, from the Lock Screen or from a widget. Tomely keeps the time and shows you how much you read.
+**Start in one tap.** From the app, with a word to Siri, from the Lock Screen, a widget or Control Center. The time keeps running on the Lock Screen while you read, and when you finish you note the page or the percentage.
 
-Your books live on three shelves: Read, Currently reading and Want to read. You can add a book by searching for it, by scanning its ISBN or by hand with a photo. When you stop, you say which page you reached, or the percentage, and Tomely keeps the session. Statistics show today, this week and this month.
+**Read without interruptions.** Tomely+ blocks the apps that pull you away, like WhatsApp, Instagram or TikTok, while you read and opens them again when you stop. It can also play ambient sound, like steady rain, so you can focus.
 
-Free Tomely keeps one book on the Reading shelf at a time. Tomely+ lets you keep several, blocks the apps that distract you, plays ambient sound and adds a reading calendar, streaks, your pace and an estimate of when you will finish.
+**Know your habit.** Statistics for today, this week and this month, plus a reading calendar with the covers of what you read, streaks, your pace and an estimate of when you will finish the book.
+
+**Your library in a moment.** Search, scan the ISBN or add a book by hand with a photo. Your books live on three shelves: Read, Currently reading and Want to read.
+
+Tomely is free, with one book in Currently reading at a time. Tomely+ adds several books at once, the full statistics, app blocking and ambient sound.
 
 ## What is inside
 

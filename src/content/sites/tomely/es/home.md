@@ -7,7 +7,7 @@ image: ../../../../assets/sites/tomely-es.png
 imageAlt: La pantalla de lectura de Tomely en un iPhone inclinado, con el libro en curso, página 312 de 544, y un botón para empezar a leer.
 title: Tomely · El compañero de lectura de tus libros
 description: Tomely es un compañero de lectura para iPhone. Lees en papel o en tu e-reader, y Tomely cronometra tus sesiones, bloquea las apps que te distraen y pone sonido ambiente para que te concentres.
-tagline: El compañero de lectura de tus libros en papel y tu e-reader.
+tagline: El mejor compañero para tus libros en papel y tu e-reader.
 facts:
   - t: Empezar una sesión
     d: 1 toque, Siri, pantalla de bloqueo, widget o Centro de control
@@ -33,13 +33,17 @@ facts:
 
 ## Qué es
 
-En Tomely no se lee. Lees donde siempre, en un libro de papel o en tu e-reader, y Tomely te acompaña desde el iPhone. Cronometra cuánto lees, mantiene bloqueadas las apps que te distraen mientras lo haces y puede poner sonido ambiente, como lluvia, para que te concentres.
+Tomely es el compañero de los libros que ya lees, en papel o en tu e-reader. Lo abres, pulsas una vez y lees. Tomely guarda el tiempo, silencia el resto del móvil y te enseña cuánto lees de verdad.
 
-Empezar cuesta un toque: eliges un libro una vez y, desde entonces, empiezas y terminas una sesión con una palabra a Siri, desde la pantalla de bloqueo o desde un widget. Tomely guarda el tiempo y te enseña cuánto lees.
+**Empieza con un toque.** Desde la app, con una palabra a Siri, desde la pantalla de bloqueo, un widget o el Centro de control. El tiempo sigue corriendo en la pantalla de bloqueo mientras lees y, al terminar, anotas la página o el porcentaje.
 
-Tus libros viven en tres estantes: Leídos, Leyendo y Quiero leer. Puedes añadir un libro buscándolo, escaneando su ISBN o a mano con una foto. Al terminar, dices en qué página o en qué porcentaje te has quedado y Tomely guarda la sesión. Las estadísticas muestran hoy, esta semana y este mes.
+**Lee sin interrupciones.** Tomely+ bloquea las apps que te distraen, como WhatsApp, Instagram o TikTok, mientras lees y las abre de nuevo cuando terminas. También puede poner sonido ambiente, como lluvia constante, para que te concentres.
 
-Tomely gratis mantiene un libro en el estante Leyendo a la vez. Tomely+ permite tener varios, bloquea las apps que te distraen, pone sonido ambiente y añade un calendario de lectura, rachas, tu ritmo y una estimación de cuándo terminarás.
+**Conoce tu hábito.** Estadísticas de hoy, de la semana y del mes, y un calendario de lectura con las portadas de lo que leíste, rachas, tu ritmo y una estimación de cuándo terminarás el libro.
+
+**Tu biblioteca, en un momento.** Busca, escanea el ISBN o añade un libro a mano con una foto. Tus libros viven en tres estantes: Leídos, Leyendo y Quiero leer.
+
+Tomely es gratis, con un libro en Leyendo a la vez. Tomely+ añade varios libros a la vez, las estadísticas completas, el bloqueo de apps y el sonido ambiente.
 
 ## Qué lleva dentro
 
