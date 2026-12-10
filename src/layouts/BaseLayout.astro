@@ -86,6 +86,7 @@ const ogAlternates = hreflangs.map((h) => OG_LOCALES[h.hreflang]).filter((l) => 
     <meta name="theme-color" content="#ededeb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${site.handle} · Blog`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
