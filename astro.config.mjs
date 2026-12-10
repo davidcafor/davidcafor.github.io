@@ -26,7 +26,7 @@ export default defineConfig({
     // of the portfolio or a redirect from an old URL (src/data/sites/redirects.ts).
     sitemap({
       filter: (page) =>
-        !/^https:\/\/[^/]+\/(hue9|oraia|tomely|hue9-legal|hue9-accessibility|oraia-legal|apps\/tomely)(\/|$)/.test(page) && !isSamplePost(page),
+        !/^https:\/\/[^/]+\/(hue9|oraia|tomely|hue9-legal|hue9-accessibility|oraia-legal)(\/|$)/.test(page) && !isSamplePost(page),
     }),
     htmlFiles(),
   ],

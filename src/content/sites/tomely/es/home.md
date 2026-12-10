@@ -3,7 +3,6 @@ app: tomely
 lang: es
 page: home
 path: apps/tomely/es
-hidden: true
 image: ../../../../assets/sites/tomely-es.png
 imageAlt: La pantalla de lectura de Tomely en un iPhone inclinado, con el libro en curso, página 312 de 544, y un botón para empezar a leer.
 title: Tomely · Cronómetro de lectura para tus libros
@@ -25,7 +24,7 @@ facts:
   - t: Hecha con
     d: Swift 6, SwiftUI, SwiftData
   - t: Precio
-    d: Gratis, con Tomely Pro
+    d: Gratis, con Tomely+
   - t: Desde
     d: Octubre de 2026
 ---
@@ -38,13 +37,13 @@ Tomely es un cronómetro de lectura. Eliges un libro una vez y, desde entonces, 
 
 Tus libros viven en tres estantes: Leídos, Leyendo y Quiero leer. Puedes añadir un libro buscándolo, escaneando su ISBN o a mano con una foto. Al terminar, dices en qué página o en qué porcentaje te has quedado y Tomely guarda la sesión. Las estadísticas muestran hoy, esta semana y este mes.
 
-Tomely gratis mantiene un libro en el estante Leyendo a la vez. Tomely Pro permite tener varios y añade un calendario de lectura, rachas, tu ritmo y una estimación de cuándo terminarás.
+Tomely gratis mantiene un libro en el estante Leyendo a la vez. Tomely+ permite tener varios y añade un calendario de lectura, rachas, tu ritmo y una estimación de cuándo terminarás.
 
 ## Qué lleva dentro
 
 - **Un toque para empezar y terminar**, también desde Siri, la pantalla de bloqueo, un widget, el Centro de control y una Live Activity: 5 formas de empezar una sesión sin abrir la app.
 - **3 estantes** para tus libros y 3 formas de añadir uno: buscar, escanear el ISBN o a mano.
-- **Estadísticas** de hoy, esta semana y este mes y, con Pro, calendario de lectura, rachas, tu ritmo y una estimación de cuándo terminarás.
+- **Estadísticas** de hoy, esta semana y este mes y, con Tomely+, calendario de lectura, rachas, tu ritmo y una estimación de cuándo terminarás.
 - **664 cadenas** traducidas al español y al inglés.
 
 ## Cómo la hice
@@ -59,7 +58,7 @@ Las sesiones se guardan como marcas de tiempo, no como un cronómetro en marcha,
 - **App Intents**, **ActivityKit** y **WidgetKit** para Siri, la Live Activity, el widget y el Centro de control.
 - **VisionKit** para escanear el ISBN de un libro.
 - **Open Library** para buscar títulos y portadas.
-- **RevenueCat** con StoreKit para Tomely Pro.
+- **RevenueCat** con StoreKit para Tomely+.
 
 Tu lectura se queda en tu iPhone: no hay cuenta ni servidores.
 

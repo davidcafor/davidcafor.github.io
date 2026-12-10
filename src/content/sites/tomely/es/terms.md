@@ -4,8 +4,7 @@ lang: es
 page: terms
 path: apps/tomely/es/terms
 title: Condiciones de uso · Tomely
-description: Las condiciones para usar Tomely y comprar Tomely Pro.
-hidden: true
+description: Las condiciones para usar Tomely y comprar Tomely+.
 heading: Condiciones de uso
 lead: 'Última actualización: 7 de diciembre de 2026'
 ---
@@ -18,13 +17,13 @@ Estas condiciones se aplican a la app Tomely para iPhone y iPad, creada por un d
 
 Te concedemos una licencia personal, no exclusiva e intransferible para usar Tomely en dispositivos Apple que poseas o controles, según lo que permiten las normas del App Store. No puedes copiar, modificar, vender ni redistribuir la app, ni intentar hacerle ingeniería inversa, salvo cuando la ley lo permita.
 
-## Funciones gratuitas y Tomely Pro
+## Funciones gratuitas y Tomely+
 
-Tomely es gratis de descargar y usar, con un libro en el estante Leyendo, el cronómetro de lectura, Siri, los widgets y las estadísticas básicas. Tomely Pro desbloquea más libros a la vez, las estadísticas completas, el bloqueo de apps mientras lees, los resúmenes de saga y la importación y exportación de Goodreads. Pro se ofrece como suscripción mensual o anual, o como compra única de por vida. Los precios se muestran en la app antes de comprar, en tu moneda, y pueden variar según el país.
+Tomely es gratis de descargar y usar, con un libro en el estante Leyendo, el cronómetro de lectura, Siri, los widgets y las estadísticas básicas. Tomely+ desbloquea más libros a la vez, las estadísticas completas, el bloqueo de apps mientras lees, los resúmenes de saga y la importación y exportación de Goodreads. Se ofrece como suscripción mensual o anual, o como compra única de por vida. Los precios se muestran en la app antes de comprar, en tu moneda, y pueden variar según el país.
 
 ## Pagos, renovaciones y cancelación
 
-Todas las compras las realiza y cobra Apple a través de tu cuenta de Apple. Las suscripciones se renuevan automáticamente al final de cada periodo, al precio indicado, salvo que las canceles al menos 24 horas antes de que termine. Puedes gestionarlas o cancelarlas en Ajustes del iPhone → tu nombre → Suscripciones; al cancelar se detiene la siguiente renovación y conservas Pro hasta el final del periodo ya pagado. Si se ofrece una prueba gratuita, pasa a ser una suscripción de pago salvo que la canceles antes de que acabe. La compra de por vida se paga una vez y no se renueva.
+Todas las compras las realiza y cobra Apple a través de tu cuenta de Apple. Las suscripciones se renuevan automáticamente al final de cada periodo, al precio indicado, salvo que las canceles al menos 24 horas antes de que termine. Puedes gestionarlas o cancelarlas en Ajustes del iPhone → tu nombre → Suscripciones; al cancelar se detiene la siguiente renovación y conservas Tomely+ hasta el final del periodo ya pagado. Si se ofrece una prueba gratuita, pasa a ser una suscripción de pago salvo que la canceles antes de que acabe. La compra de por vida se paga una vez y no se renueva.
 
 ## Reembolsos y restaurar compras
 
