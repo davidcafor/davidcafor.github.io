@@ -5,7 +5,6 @@ page: privacy
 path: apps/tomely/privacy
 title: Privacy Policy · Tomely
 description: How Tomely handles your data. Your reading stays on your iPhone, there is no account and there are no servers.
-hidden: true
 heading: Privacy Policy
 lead: 'Last updated: 7 December 2026'
 summary:
@@ -33,7 +32,7 @@ Some features need to ask a service on the internet. Each request carries only w
 
 - **Finding books and covers.** When you search, scan a barcode or photograph a shelf, the search text, ISBN or the titles read from the photo are sent to [Open Library](https://openlibrary.org) (a project of the Internet Archive) and to Apple’s search service for Apple Books. Covers are then downloaded from those services.
 - **“Before you read it” (series recap).** To find a book’s series and the earlier books, the book’s title and author are looked up on [Wikidata and Wikipedia](https://wikimediafoundation.org) (Wikimedia Foundation). The summary is then written on your device.
-- **Purchases.** See “Tomely Pro and purchases” below.
+- **Purchases.** See “Tomely+ and purchases” below.
 
 The photo itself, your library and your reading history are never sent anywhere.
 
@@ -49,9 +48,9 @@ Siri phrases, Shortcuts, the Lock Screen timer, widgets and the Control Center c
 
 If you turn on “No distractions”, Tomely uses Apple’s Screen Time framework. iOS only gives Tomely anonymous tokens for the apps you pick, not their names or how you use them. The tokens stay on your device and are only used to block and unblock those apps during a session.
 
-## Tomely Pro and purchases
+## Tomely+ and purchases
 
-Payments are made through Apple’s App Store; we never see your payment details. To check what you have bought and unlock Pro, Tomely uses [RevenueCat](https://www.revenuecat.com/privacy), a payments provider acting on our behalf. RevenueCat receives a random, anonymous app user ID created on your device, App Store transaction and receipt information (product, price, currency, dates, status), and basic technical data such as the app version, device model, operating system, country or region of your App Store account and IP address. RevenueCat never receives your books or what you read. We use this information only to provide and restore purchases, handle billing questions and prevent fraud.
+Payments are made through Apple’s App Store; we never see your payment details. To check what you have bought and unlock Tomely+, Tomely uses [RevenueCat](https://www.revenuecat.com/privacy), a payments provider acting on our behalf. RevenueCat receives a random, anonymous app user ID created on your device, App Store transaction and receipt information (product, price, currency, dates, status), and basic technical data such as the app version, device model, operating system, country or region of your App Store account and IP address. RevenueCat never receives your books or what you read. We use this information only to provide and restore purchases, handle billing questions and prevent fraud.
 
 ## Support emails
 

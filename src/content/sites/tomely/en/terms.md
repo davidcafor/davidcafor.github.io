@@ -4,8 +4,7 @@ lang: en
 page: terms
 path: apps/tomely/terms
 title: Terms of Use · Tomely
-description: The terms for using Tomely and buying Tomely Pro.
-hidden: true
+description: The terms for using Tomely and buying Tomely+.
 heading: Terms of Use
 lead: 'Last updated: 7 December 2026'
 ---
@@ -18,13 +17,13 @@ These terms apply to the Tomely app for iPhone and iPad, made by an independent 
 
 We give you a personal, non-exclusive, non-transferable licence to use Tomely on Apple devices that you own or control, as allowed by the App Store rules. You may not copy, modify, sell or redistribute the app, or try to reverse engineer it, except where the law allows it.
 
-## Free features and Tomely Pro
+## Free features and Tomely+
 
-Tomely is free to download and use, with one book on the Reading shelf, the reading timer, Siri, widgets and basic statistics. Tomely Pro unlocks more books at once, full statistics, app blocking while you read, series recaps, and Goodreads import and export. Pro is offered as a monthly or yearly subscription, or as a one-time lifetime purchase. Prices are shown in the app before you buy, in your currency, and may vary by country.
+Tomely is free to download and use, with one book on the Reading shelf, the reading timer, Siri, widgets and basic statistics. Tomely+ unlocks more books at once, full statistics, app blocking while you read, series recaps, and Goodreads import and export. It is offered as a monthly or yearly subscription, or as a one-time lifetime purchase. Prices are shown in the app before you buy, in your currency, and may vary by country.
 
 ## Payments, renewals and cancellation
 
-All purchases are made and charged by Apple through your Apple Account. Subscriptions renew automatically at the end of each period, at the price shown, unless you cancel at least 24 hours before the period ends. You can manage or cancel them in the iPhone’s Settings → your name → Subscriptions; cancelling stops the next renewal and you keep Pro until the end of the period already paid. If a free trial is offered, it turns into a paid subscription unless you cancel before it ends. A lifetime purchase is paid once and has no renewals.
+All purchases are made and charged by Apple through your Apple Account. Subscriptions renew automatically at the end of each period, at the price shown, unless you cancel at least 24 hours before the period ends. You can manage or cancel them in the iPhone’s Settings → your name → Subscriptions; cancelling stops the next renewal and you keep Tomely+ until the end of the period already paid. If a free trial is offered, it turns into a paid subscription unless you cancel before it ends. A lifetime purchase is paid once and has no renewals.
 
 ## Refunds and restoring purchases
 
