@@ -5,16 +5,16 @@ page: home
 path: apps/tomely
 image: ../../../../assets/sites/tomely-en.png
 imageAlt: The Reading screen of Tomely on a tilted iPhone, with the book in progress, page 312 of 544, and a Start reading button.
-title: Tomely · The reading companion for your books
-description: Tomely is a reading companion for iPhone. You read on paper or on your e-reader, and Tomely times your sessions, blocks distracting apps and plays ambient sound to help you focus.
-tagline: The best companion for your paper books and your e-reader.
+title: Tomely · Reading tracker for paper books and e-books
+description: Tomely records your reading sessions, on paper or on an e-reader. Start a session with one tap, block social apps and play brown noise, pink noise, rain or waves to focus.
+tagline: Track your reading sessions and read without distractions.
 facts:
   - t: Start a session
     d: 1 tap, Siri, Lock Screen, widget or Control Center
   - t: Shelves
     d: 3, Read, Currently reading and Want to read
   - t: Focus
-    d: Block distracting apps, ambient sound
+    d: Block social apps, brown and pink noise, rain, waves
   - t: Statistics
     d: Today, this week, this month
   - t: Add a book
@@ -33,22 +33,24 @@ facts:
 
 ## What it is
 
-Tomely is the companion for the books you already read, on paper or on your e-reader. Open it, tap once, and read. Tomely keeps the time, quiets the rest of your phone and shows you how much you really read.
+Tomely is an app to track your reading sessions. You take your book, on paper or on an e-reader, open Tomely and start a session. Tomely counts the time while you read and, when you finish, you note the page or the percentage you reached.
 
-**Start in one tap.** From the app, with a word to Siri, from the Lock Screen, a widget or Control Center. The time keeps running on the Lock Screen while you read, and when you finish you note the page or the percentage.
+**Start in one tap.** From the app, from a widget, Control Center or the Dynamic Island, or with a word to Siri: "Hey Siri, read Sapiens in Tomely". The time keeps running on the Lock Screen.
 
-**Read without interruptions.** Tomely+ blocks the apps that pull you away, like WhatsApp, Instagram or TikTok, while you read and opens them again when you stop. It can also play ambient sound, like steady rain, so you can focus.
+**Read without distractions.** With Tomely+ you choose the apps that pull you away, like WhatsApp, Instagram or TikTok. Tomely blocks them while you read and opens them again when you stop.
 
-**Know your habit.** Statistics for today, this week and this month, plus a reading calendar with the covers of what you read, streaks, your pace and an estimate of when you will finish the book.
+**Sound to focus.** Play brown noise, pink noise, rain or waves while you read. Also part of Tomely+.
 
-**Your library in a moment.** Search, scan the ISBN or add a book by hand with a photo. Your books live on three shelves: Read, Currently reading and Want to read.
+**See how much you really read.** Time for today, this week and this month, a calendar with the covers of what you read each day, streaks, your pace and an estimate of when you will finish the book.
 
-Tomely is free, with one book in Currently reading at a time. Tomely+ adds several books at once, the full statistics, app blocking and ambient sound.
+**Your books, in order.** Search for a book, scan its ISBN or add it by hand with a photo. Three shelves keep them tidy: Read, Currently reading and Want to read.
+
+Tomely is free, with one book in Currently reading at a time. Tomely+ adds several books at once, the full statistics, app blocking and sound.
 
 ## What is inside
 
 - **One tap to start and stop**, also from Siri, the Lock Screen, a widget, Control Center and a Live Activity: 5 ways to begin a session without opening the app.
-- **Fewer distractions** with Tomely+: WhatsApp, Instagram or TikTok stay blocked while you read, and ambient sound helps you focus.
+- **Focus** with Tomely+: social apps stay blocked while you read, with brown noise, pink noise, rain or waves to concentrate.
 - **3 shelves** for your books, and 3 ways to add one: search, ISBN scan or by hand.
 - **Statistics** for today, this week and this month, and with Tomely+ a reading calendar, streaks, your pace and an estimate of when you will finish.
 - **664 strings** translated into English and Spanish.
@@ -63,7 +65,7 @@ Sessions are stored as timestamps, not as a running timer, so the time stays rig
 
 - **SwiftUI** and **SwiftData**, written in **Swift 6** with strict concurrency checking.
 - **App Intents**, **ActivityKit** and **WidgetKit** for Siri, the Live Activity, the widget and Control Center.
-- **FamilyControls** and **ManagedSettings** to block apps while you read, and **AVFoundation** for the ambient sound.
+- **FamilyControls** and **ManagedSettings** to block apps while you read, and **AVFoundation** for the sounds.
 - **VisionKit** to scan the ISBN of a book.
 - **Open Library** to look up titles and covers.
 - **RevenueCat** with StoreKit for Tomely+.
