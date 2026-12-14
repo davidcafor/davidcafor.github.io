@@ -12,13 +12,6 @@ export const REDIRECTS: Record<string, string> = {
   'hue9-legal/index.html': '/apps/hue9/',
   'hue9-accessibility': '/apps/hue9/',
   ...Object.fromEntries(['', 'es/'].map((l) => [`hue9/${l}legal`, `/apps/hue9/${l}`])),
-  // Tomely: the addresses App Store Connect has for it (still secret, so these pages are noindex)
-  tomely: '/apps/tomely/',
-  'tomely/privacy': '/apps/tomely/privacy/',
-  'tomely/terms': '/apps/tomely/terms/',
-  'tomely/es': '/apps/tomely/es/',
-  'tomely/es/privacy': '/apps/tomely/es/privacy/',
-  'tomely/es/terms': '/apps/tomely/es/terms/',
   // Oraia
   'oraia-legal/index.html': '/apps/oraia/',
   'oraia-legal/index-es.html': '/apps/oraia/es/',

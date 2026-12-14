@@ -51,7 +51,7 @@ const sites = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/sites' }),
   schema: ({ image }) =>
     z.object({
-      app: z.enum(['hue9', 'oraia', 'tomely']),
+      app: z.enum(['hue9', 'oraia', 'readmode']),
       lang: z.string(),
       page: z.enum(['home', 'privacy', 'terms']),
       path: z.string(),

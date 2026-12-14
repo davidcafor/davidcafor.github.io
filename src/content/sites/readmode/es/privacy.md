@@ -1,30 +1,30 @@
 ---
-app: tomely
+app: readmode
 lang: es
 page: privacy
-path: apps/tomely/es/privacy
-title: Política de privacidad · Tomely
-description: Cómo trata Tomely tus datos. Tu lectura se queda en tu iPhone, no hay cuenta y no hay servidores.
+path: apps/readmode/es/privacy
+title: Política de privacidad · Readmode
+description: Cómo trata Readmode tus datos. Tu lectura se queda en tu iPhone, no hay cuenta y no hay servidores.
 heading: Política de privacidad
 lead: 'Última actualización: 7 de diciembre de 2026'
 summary:
 - t: Sin cuenta ni servidores
   d: Tus libros, sesiones, notas y portadas se guardan solo en tu iPhone.
 - t: Sin anuncios ni rastreo
-  d: Tomely no tiene publicidad ni analítica y no te rastrea entre apps o webs.
+  d: Readmode no tiene publicidad ni analítica y no te rastrea entre apps o webs.
 - t: Solo lo que cada función necesita
   d: Una búsqueda va a los catálogos de libros; una compra va a Apple y a RevenueCat. Nada más sale de tu móvil.
 ---
 
 ## Responsable
 
-Tomely la crea y la ofrece un desarrollador independiente con sede en España («nosotros»), responsable del tratamiento descrito aquí. Esta política cubre la app Tomely para iPhone y iPad, sus widgets y sus Live Activities. Para cualquier consulta o solicitud de privacidad, usa el botón Contactar con soporte de esta página.
+Readmode la crea y la ofrece un desarrollador independiente con sede en España («nosotros»), responsable del tratamiento descrito aquí. Esta política cubre la app Readmode para iPhone y iPad, sus widgets y sus Live Activities. Para cualquier consulta o solicitud de privacidad, usa el botón Contactar con soporte de esta página.
 
 ## Lo que se queda en tu iPhone
 
-Todo lo que guardas en Tomely se almacena de forma local, en el espacio propio de la app en tu dispositivo: tus libros y estantes, sesiones y tiempos de lectura, páginas y progreso, valoraciones, notas, portadas y fotos que añadas, estadísticas, recordatorios, ajustes, las apps que eliges bloquear mientras lees y los resúmenes que Tomely prepara para ti. No tenemos servidores ni sistema de cuentas, así que nunca recibimos esta información y no podemos verla, recuperarla ni borrarla por ti.
+Todo lo que guardas en Readmode se almacena de forma local, en el espacio propio de la app en tu dispositivo: tus libros y estantes, sesiones y tiempos de lectura, páginas y progreso, valoraciones, notas, portadas y fotos que añadas, estadísticas, recordatorios, ajustes, las apps que eliges bloquear mientras lees y los resúmenes que Readmode prepara para ti. No tenemos servidores ni sistema de cuentas, así que nunca recibimos esta información y no podemos verla, recuperarla ni borrarla por ti.
 
-Tomely no sincroniza con iCloud. Como los datos de cualquier app, pueden incluirse en las copias de seguridad de tu dispositivo (copia en iCloud o en un ordenador), según tus propios ajustes de Apple.
+Readmode no sincroniza con iCloud. Como los datos de cualquier app, pueden incluirse en las copias de seguridad de tu dispositivo (copia en iCloud o en un ordenador), según tus propios ajustes de Apple.
 
 ## Lo que sale de tu iPhone, y por qué
 
@@ -32,13 +32,13 @@ Algunas funciones necesitan consultar un servicio de internet. Cada petición ll
 
 - **Buscar libros y portadas.** Cuando buscas, escaneas un código de barras o fotografías una estantería, el texto de búsqueda, el ISBN o los títulos leídos en la foto se envían a [Open Library](https://openlibrary.org) (un proyecto de Internet Archive) y al servicio de búsqueda de Apple para Apple Books. Después las portadas se descargan de esos servicios.
 - **«Antes de leerlo» (resumen de saga).** Para encontrar la saga de un libro y los anteriores, se buscan el título y el autor en [Wikidata y Wikipedia](https://wikimediafoundation.org) (Fundación Wikimedia). El resumen se escribe después en tu dispositivo.
-- **Compras.** Consulta «Tomely+ y compras» más abajo.
+- **Compras.** Consulta «readmode+ y compras» más abajo.
 
 La foto en sí, tu biblioteca y tu historial de lectura nunca se envían a ningún sitio.
 
 ## Cámara, fotos e inteligencia en el dispositivo
 
-Tomely usa la cámara solo cuando decides escanear un código de barras o una estantería. Los códigos y el texto se reconocen en tu dispositivo con los frameworks de Apple y, cuando está disponible, Apple Intelligence funciona en tu iPhone para pulir los títulos leídos y condensar los argumentos del resumen de saga. Las fotos se quedan en tu iPhone y no se suben.
+Readmode usa la cámara solo cuando decides escanear un código de barras o una estantería. Los códigos y el texto se reconocen en tu dispositivo con los frameworks de Apple y, cuando está disponible, Apple Intelligence funciona en tu iPhone para pulir los títulos leídos y condensar los argumentos del resumen de saga. Las fotos se quedan en tu iPhone y no se suben.
 
 ## Siri, Live Activities, widgets y recordatorios
 
@@ -46,15 +46,15 @@ Las frases de Siri, los Atajos, el cronómetro de la pantalla de bloqueo, los wi
 
 ## Bloquear apps mientras lees
 
-Si activas «Sin distracciones», Tomely usa el framework Tiempo de uso de Apple. iOS solo da a Tomely identificadores anónimos de las apps que eliges, no sus nombres ni cómo las usas. Esos identificadores se quedan en tu dispositivo y solo sirven para bloquear y desbloquear esas apps durante una sesión.
+Si activas «Sin distracciones», Readmode usa el framework Tiempo de uso de Apple. iOS solo da a Readmode identificadores anónimos de las apps que eliges, no sus nombres ni cómo las usas. Esos identificadores se quedan en tu dispositivo y solo sirven para bloquear y desbloquear esas apps durante una sesión.
 
-## Tomely+ y compras
+## readmode+ y compras
 
-Los pagos se hacen a través del App Store de Apple; nunca vemos tus datos de pago. Para comprobar lo que has comprado y desbloquear Tomely+, Tomely usa [RevenueCat](https://www.revenuecat.com/privacy), un proveedor de pagos que actúa por cuenta nuestra. RevenueCat recibe un identificador de usuario aleatorio y anónimo creado en tu dispositivo, la información de la transacción y el recibo del App Store (producto, precio, moneda, fechas, estado) y datos técnicos básicos como la versión de la app, el modelo del dispositivo, el sistema operativo, el país o región de tu cuenta del App Store y la dirección IP. RevenueCat nunca recibe tus libros ni lo que lees. Usamos esta información solo para ofrecer y restaurar compras, atender dudas de facturación y prevenir el fraude.
+Los pagos se hacen a través del App Store de Apple; nunca vemos tus datos de pago. Para comprobar lo que has comprado y desbloquear readmode+, Readmode usa [RevenueCat](https://www.revenuecat.com/privacy), un proveedor de pagos que actúa por cuenta nuestra. RevenueCat recibe un identificador de usuario aleatorio y anónimo creado en tu dispositivo, la información de la transacción y el recibo del App Store (producto, precio, moneda, fechas, estado) y datos técnicos básicos como la versión de la app, el modelo del dispositivo, el sistema operativo, el país o región de tu cuenta del App Store y la dirección IP. RevenueCat nunca recibe tus libros ni lo que lees. Usamos esta información solo para ofrecer y restaurar compras, atender dudas de facturación y prevenir el fraude.
 
 ## Correos de soporte
 
-Si nos escribes (por ejemplo desde Ajustes → Tomely), recibimos tu dirección de correo, tu mensaje y los datos que la app añade para ayudarnos (versión de la app, versión de iOS y modelo del dispositivo). Los usamos solo para responderte y borramos la conversación cuando ya no hace falta, normalmente en un plazo de dos años.
+Si nos escribes (por ejemplo desde Ajustes → Readmode), recibimos tu dirección de correo, tu mensaje y los datos que la app añade para ayudarnos (versión de la app, versión de iOS y modelo del dispositivo). Los usamos solo para responderte y borramos la conversación cuando ya no hace falta, normalmente en un plazo de dos años.
 
 ## Exportar y compartir
 
@@ -78,7 +78,7 @@ Según dónde vivas, puedes solicitar acceso, rectificación, supresión, limita
 
 ## Menores
 
-Tomely no está dirigida a menores de 13 años y no recopilamos a sabiendas datos personales de ellos.
+Readmode no está dirigida a menores de 13 años y no recopilamos a sabiendas datos personales de ellos.
 
 ## Esta web
 

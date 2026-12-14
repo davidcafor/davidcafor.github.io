@@ -13,7 +13,7 @@ import { urlOf, type SitePage } from '../lib/sites';
 export async function getStaticPaths() {
   const pages = await getCollection('sites');
   const moved = Object.fromEntries(
-    pages.filter(({ data }) => data.app !== 'tomely').map(({ data }) => [data.path.replace(/^apps\//, ''), urlOf(data.path)]),
+    pages.filter(({ data }) => data.app !== 'readmode').map(({ data }) => [data.path.replace(/^apps\//, ''), urlOf(data.path)]),
   );
   return [
     ...pages.map((entry) => ({ params: { path: entry.data.path }, props: { entry } })),

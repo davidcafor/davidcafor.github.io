@@ -24,7 +24,7 @@ Every public app has a page at `/apps/<app>/` with the same menu, width and look
 | --- | --- | --- |
 | Hue9 | en, es | en, es, de, fr, ja, zh-hans |
 | Oraia | en, es | en, es |
-| Tomely (secret) | none | en, es, hidden from the site and search engines |
+| Readmode | en, es | en, es |
 
 - Texts: `src/content/sites/<app>/<lang>/{home,privacy,terms}.md`. Images: `src/assets/sites/`.
 - Template: `src/views/AppPage.astro`. Labels in other languages: `src/i18n/apps.ts`.
