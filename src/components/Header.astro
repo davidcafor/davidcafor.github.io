@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitch from './LangSwitch.astro';
+import HomeMark from './HomeMark.astro';
 import { t, localePath, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -17,7 +18,7 @@ const is = (p: string) => path.startsWith(localePath(lang, p)) || path.startsWit
 ---
 
 <header class="wrap header">
-  <a href={home} class="name">{ui.home}</a>
+  <a href={home} class="name" aria-label={ui.home} title={ui.home}><HomeMark /></a>
   <nav aria-label="Main">
     <a href={localePath(lang, '/apps/')} aria-current={is('/apps') ? 'page' : undefined}>{ui.apps}</a>
     <a href={localePath(lang, '/blog/')} aria-current={is('/blog') ? 'page' : undefined}>{ui.blog}</a>
@@ -35,17 +36,17 @@ const is = (p: string) => path.startsWith(localePath(lang, p)) || path.startsWit
     padding-top: 2rem;
     padding-bottom: 2rem;
   }
-  .name,
+  .name {
+    display: inline-grid;
+    place-items: center;
+    height: 1.5rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
   nav a:not(.lang-switch) {
-    /* One line box for the brand and the links, so they sit on the same baseline. */
     display: inline-block;
     line-height: 1.5;
     font-size: 0.95rem;
-  }
-  .name {
-    font-weight: 600;
-    text-decoration: none;
-    letter-spacing: -0.01em;
   }
   nav {
     display: flex;
