@@ -5,8 +5,8 @@ export const APP_LANGS: Record<string, { name: string; html: string }> = {
 };
 
 const labels = {
-  en: { privacy: 'Privacy', terms: 'Terms', contact: 'Contact support', appStore: 'App Store', soon: 'Coming soon', facts: 'At a glance' },
-  es: { privacy: 'Privacidad', terms: 'Condiciones', contact: 'Contactar con soporte', appStore: 'App Store', soon: 'Próximamente', facts: 'De un vistazo' },
+  en: { privacy: 'Privacy', terms: 'Terms', contact: 'Contact support', appStore: 'App Store', download: 'Download on the App Store', soon: 'Coming soon', facts: 'At a glance' },
+  es: { privacy: 'Privacidad', terms: 'Condiciones', contact: 'Contactar con soporte', appStore: 'App Store', download: 'Descargar en App Store', soon: 'Próximamente', facts: 'De un vistazo' },
 };
 
 export const appLabels = (lang: string) => labels[lang as keyof typeof labels] ?? labels.en;

@@ -8,6 +8,7 @@ pricing: "Free · readmode+"
 order: 3
 featured: true
 category: "LifestyleApplication"
+subcategory: "Books"
 es:
   tagline: "Registra tus sesiones de lectura y lee sin distracciones."
   pricing: "Gratis · readmode+"

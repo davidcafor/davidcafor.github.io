@@ -83,6 +83,7 @@ if (!hidden && app && !app.data.secret) {
       operatingSystem: os ?? 'iOS',
       ...(icon && { image: abs((await getImage({ src: icon, width: 512 })).src) }),
       ...(ogImage && { screenshot: abs(ogImage) }),
+      ...(app.data.subcategory && { applicationSubCategory: app.data.subcategory }),
       ...(appStore && { installUrl: appStore, downloadUrl: appStore, sameAs: [appStore] }),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       author: { '@type': 'Person', alternateName: 'davidcafor', url: abs('/') },
@@ -121,8 +122,8 @@ if (!hidden && app && !app.data.secret) {
           </header>
           <p class="links reveal" style="--i: 2">
             {appStore ? (
-              <a href={appStore} target="_blank" rel="noopener">
-                {l.appStore} ↗
+              <a class="cta" href={appStore} target="_blank" rel="noopener">
+                {l.download} ↗
               </a>
             ) : (
               !hidden && <span class="badge">{l.soon}</span>
@@ -132,7 +133,14 @@ if (!hidden && app && !app.data.secret) {
           </p>
           {image && (
             <figure class="shot reveal" style="--i: 3">
-              <Image src={image} alt={imageAlt ?? ''} widths={[720, 1080, 1440]} sizes="(max-width: 720px) 100vw, 672px" />
+              <Image
+                src={image}
+                alt={imageAlt ?? ''}
+                widths={[720, 1080, 1440]}
+                sizes="(max-width: 720px) 100vw, 672px"
+                loading="eager"
+                fetchpriority="high"
+              />
             </figure>
           )}
           {facts.length > 0 && (
@@ -247,6 +255,23 @@ if (!hidden && app && !app.data.secret) {
   }
   .links a:hover {
     color: var(--fg);
+  }
+  /* Main call to action, above the fold on a phone: most visitors come from a link on social media. */
+  .links .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .links .cta:hover {
+    color: var(--bg);
+    opacity: 0.85;
   }
   .shot {
     margin: 2rem 0 0;

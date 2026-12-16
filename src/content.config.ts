@@ -21,6 +21,8 @@ const apps = defineCollection({
       /** For a secret app with an icon: what hides it. */
       cover: z.enum(['fog']).optional(),
       category: z.string().default('GameApplication'),
+      /** schema.org applicationSubCategory, e.g. the App Store genre. */
+      subcategory: z.string().optional(),
       /** Spanish versions of the short texts. */
       es: z.object({ tagline: z.string(), pricing: z.string().optional() }).optional(),
     }),

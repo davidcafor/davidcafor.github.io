@@ -71,7 +71,7 @@ const ogAlternates = hreflangs.map((h) => OG_LOCALES[h.hreflang]).filter((l) => 
     {ogAlternates.map((l) => <meta property="og:locale:alternate" content={l} />)}
     {hreflangs.map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href} />)}
     {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
-    {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
+    {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}, app-argument=${canonical.href}`} />}
     <meta property="og:site_name" content={site.handle} />
     <meta property="og:title" content={title ?? site.handle} />
     <meta property="og:description" content={desc} />
