@@ -5,8 +5,8 @@ page: home
 path: apps/readmode
 image: ../../../../assets/sites/readmode-en.png
 imageAlt: The Reading screen of Readmode on a tilted iPhone, with the book in progress, page 312 of 544, and a Start reading button.
-title: Readmode · Reading tracker for paper books and e-books
-description: Readmode records your reading sessions, on paper or on an e-reader. Start a session with one tap, block social apps and play brown noise, pink noise, rain or waves to focus.
+title: 'Readmode: reading tracker to read without distractions'
+description: Track your reading sessions on paper or an e-reader and build a reading habit. Start in one tap, block social apps and play brown noise or rain to focus.
 tagline: Track your reading sessions and read without distractions.
 facts:
   - t: Start a session
@@ -41,7 +41,7 @@ Readmode is an app to track your reading sessions. You take your book, on paper 
 
 **Sound to focus.** Play brown noise, pink noise, rain or waves while you read. Also part of readmode+.
 
-**See how much you really read.** Time for today, this week and this month, a calendar with the covers of what you read each day, streaks, your pace and an estimate of when you will finish the book.
+**See how much you really read.** Time for today, this week and this month, a calendar with the covers of what you read each day, streaks, your pace and an estimate of when you will finish the book. Small daily sessions add up to a reading habit.
 
 **Your books, in order.** Search for a book, scan its ISBN or add it by hand with a photo. Three shelves keep them tidy: Read, Currently reading and Want to read.
 

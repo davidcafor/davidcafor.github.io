@@ -5,8 +5,8 @@ page: home
 path: apps/readmode/es
 image: ../../../../assets/sites/readmode-es.png
 imageAlt: La pantalla de lectura de Readmode en un iPhone inclinado, con el libro en curso, página 312 de 544, y un botón para empezar a leer.
-title: Readmode · Registro de lectura para libros en papel y electrónicos
-description: Readmode registra tus sesiones de lectura, en papel o en un e-reader. Empieza una sesión con un toque, bloquea las apps sociales y pon ruido marrón, rosa, lluvia u olas para concentrarte.
+title: 'Readmode: registro de lectura para leer sin distracciones'
+description: Registra tus sesiones de lectura en papel o e-reader y crea el hábito lector. Empieza con un toque, bloquea las apps sociales y concéntrate con ruido marrón o lluvia.
 tagline: Registra tus sesiones de lectura y lee sin distracciones.
 facts:
   - t: Empezar una sesión
@@ -41,7 +41,7 @@ Readmode es una app para registrar tus sesiones de lectura. Coges tu libro, en p
 
 **Sonido para concentrarte.** Pon ruido marrón, ruido rosa, lluvia u olas mientras lees. También forma parte de readmode+.
 
-**Mira cuánto lees de verdad.** El tiempo de hoy, de la semana y del mes, un calendario con las portadas de lo que leíste cada día, rachas, tu ritmo y una estimación de cuándo terminarás el libro.
+**Mira cuánto lees de verdad.** El tiempo de hoy, de la semana y del mes, un calendario con las portadas de lo que leíste cada día, rachas, tu ritmo y una estimación de cuándo terminarás el libro. Pequeñas sesiones diarias se convierten en hábito lector.
 
 **Tus libros, en orden.** Busca un libro, escanea su ISBN o añádelo a mano con una foto. Tres estantes los mantienen ordenados: Leídos, Leyendo y Quiero leer.
 
