@@ -35,6 +35,12 @@ Hue9 is a color Sudoku: each of the nine values is a color instead of a digit. S
 
 There are four difficulties, a Daily Grid that everyone plays on the same day, and a Zen mode with no timer, no score and no mistakes counter. You can use pencil notes, hints and undo, and every board has exactly one solution.
 
+## How to play Sudoku with colors
+
+The rules are the ones you know. Fill the 9×9 grid so that every row, every column and every 3×3 box contains each of the nine colors exactly once. Tap an empty cell, then tap a color. No math is involved, in this Sudoku or in any other.
+
+If it is your first one, start with [How to play color Sudoku](/blog/how-to-play-color-sudoku/), a short guide with the two moves that solve most easy boards.
+
 ## Accessibility
 
 I put more work into this than into anything else in Hue9, and it is built into the game rather than added on top.
@@ -58,6 +64,28 @@ Accessibility shaped the design from the first sketch: every state that color sh
 - **Firebase** (Analytics, Remote Config and App Check) to understand which features are used and to keep the daily challenge fair.
 - **RevenueCat** with StoreKit for the one-time unlock.
 - **iCloud** to keep preferences and progress in sync between devices.
+
+## Common questions
+
+### Can I play if I am color-blind?
+
+Yes. Turn on Symbol Mode and each color also shows its own shape, so you can solve the whole board without telling colors apart. There is more in [Sudoku for color-blind players](/blog/sudoku-for-color-blind-players/).
+
+### Does Hue9 have ads?
+
+No. There are no ads in any part of the game.
+
+### Does it work offline?
+
+Yes. The boards for the four difficulties are generated on your device. The Daily Grid does need a connection, because everyone gets the same puzzle and the rankings are shared.
+
+### Is there a subscription?
+
+No. The Easy level is included with the download. Hue9 Pro is a one-time purchase that adds the Medium, Hard and Expert levels, the Daily Grid, and more themes and board styles.
+
+### Can I play without a timer?
+
+Yes. Zen mode removes the timer, the score and the mistakes counter.
 
 ## Support
 

@@ -35,6 +35,12 @@ Hue9 es un sudoku de colores: cada uno de los nueve valores es un color en lugar
 
 Tiene cuatro dificultades, una cuadrícula diaria que todo el mundo juega el mismo día y un modo zen sin cronómetro, sin puntos y sin contador de errores. Puedes usar notas a lápiz, pistas y deshacer, y cada tablero tiene una única solución.
 
+## Cómo se juega a un sudoku con colores
+
+Las reglas son las de siempre. Hay que rellenar la cuadrícula de 9×9 para que cada fila, cada columna y cada caja de 3×3 contenga los nueve colores una sola vez. Toca una casilla vacía y luego un color. No hay que hacer cuentas, ni en este sudoku ni en ninguno.
+
+Si es el primero que haces, empieza por [Cómo jugar al sudoku de colores](/es/blog/how-to-play-color-sudoku/), una guía corta con los dos movimientos que resuelven la mayoría de tableros fáciles.
+
 ## Accesibilidad
 
 Es en lo que más trabajo he puesto de todo Hue9, y está integrada en el juego en vez de añadida encima.
@@ -58,6 +64,28 @@ La accesibilidad marcó el diseño desde el primer boceto: todo estado que muest
 - **Firebase** (Analytics, Remote Config y App Check) para saber qué funciones se usan y mantener justo el reto diario.
 - **RevenueCat** con StoreKit para el desbloqueo único.
 - **iCloud** para mantener las preferencias y el progreso sincronizados entre dispositivos.
+
+## Preguntas frecuentes
+
+### ¿Puedo jugar si soy daltónico?
+
+Sí. Activa el modo símbolos y cada color muestra también su propia forma, así que puedes resolver el tablero entero sin distinguir los colores. Lo explico en [Sudoku para personas con daltonismo](/es/blog/sudoku-for-color-blind-players/).
+
+### ¿Hue9 tiene anuncios?
+
+No. No hay anuncios en ninguna parte del juego.
+
+### ¿Funciona sin conexión?
+
+Sí. Los tableros de las cuatro dificultades se generan en tu dispositivo. La cuadrícula diaria sí necesita conexión, porque todo el mundo recibe el mismo puzle y las clasificaciones son compartidas.
+
+### ¿Hay que pagar una suscripción?
+
+No. El nivel Fácil viene incluido con la descarga. Hue9 Pro es una compra única que añade los niveles Medio, Difícil y Experto, la cuadrícula diaria y más temas y estilos de tablero.
+
+### ¿Se puede jugar sin cronómetro?
+
+Sí. El modo zen quita el cronómetro, los puntos y el contador de errores.
 
 ## Soporte
 
