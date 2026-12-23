@@ -12,7 +12,7 @@ facts:
   - t: Colores y formas
     d: 9 colores, cada uno con su forma
   - t: Dificultades
-    d: 4, más cuadrícula diaria y modo zen
+    d: 4, más reto diario y modo zen
   - t: Temas
     d: 5, con Atelier para jugar con poca luz
   - t: Pruebas de accesibilidad
@@ -33,7 +33,7 @@ facts:
 
 Hue9 es un sudoku de colores: cada uno de los nueve valores es un color en lugar de un número. Las mismas reglas y la misma lógica, pero el tablero se lee como un dibujo y no como una hoja de cálculo. Las apps de sudoku suelen estar llenas de números, cronómetros y anuncios, y yo quería una que se sintiera tranquila y que pudiera jugar cualquiera, también quien no distingue bien los colores.
 
-Tiene cuatro dificultades, una cuadrícula diaria que todo el mundo juega el mismo día y un modo zen sin cronómetro, sin puntos y sin contador de errores. Puedes usar notas a lápiz, pistas y deshacer, y cada tablero tiene una única solución.
+Tiene cuatro dificultades, un reto diario que todo el mundo juega el mismo día y un modo zen sin cronómetro, sin puntos y sin contador de errores. Puedes usar notas a lápiz, pistas y deshacer, y cada tablero tiene una única solución.
 
 ## Cómo se juega a un sudoku con colores
 
@@ -46,9 +46,10 @@ Si es el primero que haces, empieza por [Cómo jugar al sudoku de colores](/es/b
 La descarga incluye el nivel Fácil, el modo zen, el modo símbolos, tu racha y la opción de compartir un tablero terminado. Hue9 Pro es una compra única, sin suscripción. Añade:
 
 - Los niveles Medio, Difícil y Experto.
-- La cuadrícula diaria y sus clasificaciones.
+- El reto diario y sus clasificaciones.
 - Cuatro temas más: Vanguard, Obsidian, Spectrum y Atelier, cuyo modo oscuro está pensado para jugar con poca luz.
 - Los estilos de tablero Air y Zen.
+- Dos protecciones de racha al mes en vez de una.
 
 Hay 54 logros de Game Center. Para algunos hace falta Hue9 Pro.
 
@@ -71,7 +72,7 @@ La accesibilidad marcó el diseño desde el primer boceto: todo estado que muest
 ## Qué usa
 
 - **SwiftUI** para toda la interfaz, escrita en **Swift 6**.
-- **Game Center** para los logros, las clasificaciones y los rankings de la cuadrícula diaria.
+- **Game Center** para los logros, las clasificaciones y los rankings del reto diario.
 - **Firebase** (Analytics, Remote Config y App Check) para saber qué funciones se usan y mantener justo el reto diario.
 - **RevenueCat** con StoreKit para el desbloqueo único.
 - **iCloud** para mantener las preferencias y el progreso sincronizados entre dispositivos.
@@ -88,11 +89,11 @@ No. No hay anuncios en ninguna parte del juego.
 
 ### ¿Funciona sin conexión?
 
-Sí. Los tableros de las cuatro dificultades se generan en tu dispositivo. La cuadrícula diaria sí necesita conexión, porque todo el mundo recibe el mismo puzle y las clasificaciones son compartidas.
+Sí. Los tableros de las cuatro dificultades se generan en tu dispositivo. El reto diario sí necesita conexión, porque todo el mundo recibe el mismo puzle y las clasificaciones son compartidas.
 
 ### ¿Hay que pagar una suscripción?
 
-No. El nivel Fácil viene incluido con la descarga. Hue9 Pro es una compra única que añade los niveles Medio, Difícil y Experto, la cuadrícula diaria y más temas y estilos de tablero.
+No. El nivel Fácil viene incluido con la descarga. Hue9 Pro es una compra única que añade los niveles Medio, Difícil y Experto, el reto diario y más temas y estilos de tablero.
 
 ### ¿Se puede jugar sin cronómetro?
 

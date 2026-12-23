@@ -49,6 +49,7 @@ The download includes the Easy level, Zen mode, Symbol Mode, your streak and the
 - The Daily Grid and its rankings.
 - Four more themes: Vanguard, Obsidian, Spectrum and Atelier, whose dark mode is made for playing in low light.
 - The Air and Zen board styles.
+- Two streak freezes a month instead of one.
 
 There are 54 Game Center achievements. Some of them need Hue9 Pro.
 
