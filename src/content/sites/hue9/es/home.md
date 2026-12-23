@@ -14,7 +14,7 @@ facts:
   - t: Dificultades
     d: 4, más cuadrícula diaria y modo zen
   - t: Temas
-    d: 4, todos con contraste mínimo de 4,5:1
+    d: 5, con Atelier para jugar con poca luz
   - t: Pruebas de accesibilidad
     d: 14 auditorías, más pruebas con texto grande
   - t: Idiomas de la app
@@ -24,7 +24,7 @@ facts:
   - t: Hecha con
     d: Swift 6, SwiftUI
   - t: Precio
-    d: Gratis, con un desbloqueo único
+    d: Nivel Fácil incluido, compra única de Hue9 Pro
   - t: Desde
     d: Enero de 2026
 ---
@@ -41,6 +41,17 @@ Las reglas son las de siempre. Hay que rellenar la cuadrícula de 9×9 para que 
 
 Si es el primero que haces, empieza por [Cómo jugar al sudoku de colores](/es/blog/how-to-play-color-sudoku/), una guía corta con los dos movimientos que resuelven la mayoría de tableros fáciles.
 
+## Qué añade Hue9 Pro
+
+La descarga incluye el nivel Fácil, el modo zen, el modo símbolos, tu racha y la opción de compartir un tablero terminado. Hue9 Pro es una compra única, sin suscripción. Añade:
+
+- Los niveles Medio, Difícil y Experto.
+- La cuadrícula diaria y sus clasificaciones.
+- Cuatro temas más: Vanguard, Obsidian, Spectrum y Atelier, cuyo modo oscuro está pensado para jugar con poca luz.
+- Los estilos de tablero Air y Zen.
+
+Hay 54 logros de Game Center. Para algunos hace falta Hue9 Pro.
+
 ## Accesibilidad
 
 Es en lo que más trabajo he puesto de todo Hue9, y está integrada en el juego en vez de añadida encima.
@@ -55,12 +66,12 @@ Es en lo que más trabajo he puesto de todo Hue9, y está integrada en el juego 
 
 Empecé Hue9 en enero de 2026 como un pequeño proyecto de tardes y lo fui puliendo, con más de 150 commits hasta ahora, hasta que se sintió tranquilo de jugar. Los tableros se generan en el dispositivo con un resolvedor con máscaras de bits que rellena la cuadrícula y quita casillas comprobando que queda exactamente una solución, así que siempre hay un puzle justo esperando, incluso sin conexión. Las pistas iniciales tienen simetría rotacional, que es lo que hace agradable un tablero.
 
-La accesibilidad marcó el diseño desde el primer boceto: todo estado que muestra el color tiene también una segunda señal, una forma, una posición, un sonido o una palabra. Los cuatro temas (Rams, Vanguard, Obsidian y Spectrum) se prueban para que el texto mantenga un contraste de 4,5:1 en cada uno.
+La accesibilidad marcó el diseño desde el primer boceto: todo estado que muestra el color tiene también una segunda señal, una forma, una posición, un sonido o una palabra. Los cinco temas (Rams, Vanguard, Obsidian, Spectrum y Atelier) se prueban para que el texto mantenga un contraste de 4,5:1 en cada uno.
 
 ## Qué usa
 
 - **SwiftUI** para toda la interfaz, escrita en **Swift 6**.
-- **Game Center** para las clasificaciones y los rankings de la cuadrícula diaria.
+- **Game Center** para los logros, las clasificaciones y los rankings de la cuadrícula diaria.
 - **Firebase** (Analytics, Remote Config y App Check) para saber qué funciones se usan y mantener justo el reto diario.
 - **RevenueCat** con StoreKit para el desbloqueo único.
 - **iCloud** para mantener las preferencias y el progreso sincronizados entre dispositivos.

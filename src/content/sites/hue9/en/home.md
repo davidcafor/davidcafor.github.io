@@ -14,7 +14,7 @@ facts:
   - t: Difficulties
     d: 4, plus a Daily Grid and Zen mode
   - t: Themes
-    d: 4, all checked for 4.5:1 contrast
+    d: 5, including Atelier for low light
   - t: Accessibility tests
     d: 14 audits, plus large-text tests
   - t: Languages in the app
@@ -24,7 +24,7 @@ facts:
   - t: Built with
     d: Swift 6, SwiftUI
   - t: Price
-    d: Free, with a one-time unlock
+    d: Easy included, one-time purchase for Hue9 Pro
   - t: Since
     d: January 2026
 ---
@@ -41,6 +41,17 @@ The rules are the ones you know. Fill the 9×9 grid so that every row, every col
 
 If it is your first one, start with [How to play color Sudoku](/blog/how-to-play-color-sudoku/), a short guide with the two moves that solve most easy boards.
 
+## What Hue9 Pro adds
+
+The download includes the Easy level, Zen mode, Symbol Mode, your streak and the option to share a finished board. Hue9 Pro is a single purchase, with no subscription. It adds:
+
+- The Medium, Hard and Expert levels.
+- The Daily Grid and its rankings.
+- Four more themes: Vanguard, Obsidian, Spectrum and Atelier, whose dark mode is made for playing in low light.
+- The Air and Zen board styles.
+
+There are 54 Game Center achievements. Some of them need Hue9 Pro.
+
 ## Accessibility
 
 I put more work into this than into anything else in Hue9, and it is built into the game rather than added on top.
@@ -55,12 +66,12 @@ I put more work into this than into anything else in Hue9, and it is built into 
 
 I started Hue9 in January 2026 as a small evening project and kept polishing it, over 150 commits so far, until it felt calm to play. Boards are generated on the device with a bitmask solver that fills the grid and removes cells while checking that exactly one solution remains, so there is always a fair puzzle waiting, even offline. The layouts of the clues are rotationally symmetric, which is what makes a grid look pleasant.
 
-Accessibility shaped the design from the first sketch: every state that color shows also has a second cue, a shape, a position, a sound or a word. The four themes (Rams, Vanguard, Obsidian and Spectrum) are tested so that text keeps a 4.5:1 contrast ratio in each of them.
+Accessibility shaped the design from the first sketch: every state that color shows also has a second cue, a shape, a position, a sound or a word. The five themes (Rams, Vanguard, Obsidian, Spectrum and Atelier) are tested so that text keeps a 4.5:1 contrast ratio in each of them.
 
 ## What it uses
 
 - **SwiftUI** for the whole interface, written in **Swift 6**.
-- **Game Center** for leaderboards and the Daily Grid rankings.
+- **Game Center** for achievements, leaderboards and the Daily Grid rankings.
 - **Firebase** (Analytics, Remote Config and App Check) to understand which features are used and to keep the daily challenge fair.
 - **RevenueCat** with StoreKit for the one-time unlock.
 - **iCloud** to keep preferences and progress in sync between devices.
